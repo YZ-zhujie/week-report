@@ -5,7 +5,9 @@ import { OverallRankRoutingModule } from './overall-rank-routing.module';
 import { IndexComponent } from './index/index.component';
 import { DetailComponent } from './detail/detail.component';
 
-
+/**
+ * 总排名模块
+ */
 @NgModule({
   declarations: [
     IndexComponent,
