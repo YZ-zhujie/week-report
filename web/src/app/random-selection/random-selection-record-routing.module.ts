@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import {RandomSelectionComponent} from "./random-selection.component";
+import {IndexComponent} from "./index/index.component";
 
 const routes: Routes = [
   {
     path: '',
-    component: RandomSelectionComponent
+    component: IndexComponent
   }
 ];
 
@@ -13,4 +13,4 @@ const routes: Routes = [
   imports: [RouterModule.forChild(routes)],
   exports: [RouterModule]
 })
-export class RandomSelectionRoutingModule { }
+export class RandomSelectionRecordRoutingModule { }

@@ -1,8 +1,8 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { WeekReportComponent } from './week-report.component';
 import {RouterLink} from "@angular/router";
 import {WeekReportRoutingModule} from "./week-report-routing.module";
+import { IndexComponent } from './index/index.component';
 
 
 /**
@@ -10,7 +10,7 @@ import {WeekReportRoutingModule} from "./week-report-routing.module";
  */
 @NgModule({
   declarations: [
-    WeekReportComponent
+    IndexComponent
   ],
   imports: [
     CommonModule,

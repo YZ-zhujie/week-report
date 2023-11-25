@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import {IndexComponent} from "./index/index.component";
 import {DialogEntryComponent} from "../../../common/dialog-entry/dialog-entry-component";
 import {VoteComponent} from "./vote/vote.component";
+import {RandomSelectionComponent} from "./random-selection/random-selection.component";
 
 const routes: Routes = [
   {
@@ -14,6 +15,13 @@ const routes: Routes = [
         component: DialogEntryComponent,
         data: {
           component: VoteComponent
+        }
+      },
+      {
+        path: 'randomSelection',
+        component: DialogEntryComponent,
+        data: {
+          component: RandomSelectionComponent
         }
       }
     ]

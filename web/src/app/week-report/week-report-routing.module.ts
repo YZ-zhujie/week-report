@@ -1,6 +1,6 @@
 import {RouterModule, Routes} from "@angular/router";
 import {NgModule} from "@angular/core";
-import {WeekReportComponent} from "./week-report.component";
+import {IndexComponent} from "./index/index.component";
 
 /**
  * 周汇报路由模块
@@ -8,7 +8,7 @@ import {WeekReportComponent} from "./week-report.component";
 const routes: Routes = [
   {
     path: '',
-    component: WeekReportComponent
+    component: IndexComponent
   }
 ];
 
