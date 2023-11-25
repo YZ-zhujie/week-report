@@ -6,7 +6,9 @@ import { VoteComponent } from './vote/vote.component';
 import {DialogEntryModule} from "../../../common/dialog-entry/dialog-entry.module";
 import { RandomSelectionComponent } from './random-selection/random-selection.component';
 
-
+/**
+ * 周汇报详情模块
+ */
 @NgModule({
   declarations: [ IndexComponent, VoteComponent, RandomSelectionComponent],
   imports: [
