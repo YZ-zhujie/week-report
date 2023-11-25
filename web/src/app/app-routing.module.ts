@@ -30,7 +30,7 @@ const routes: Routes = [
       },
       {
         path: 'randomSelection',
-        loadChildren: () => import('./random-selection/random-selection.module').then(m => m.RandomSelectionModule)
+        loadChildren: () => import('./random-selection/random-selection-record.module').then(m => m.RandomSelectionRecordModule)
       },
       {
         path: 'member',

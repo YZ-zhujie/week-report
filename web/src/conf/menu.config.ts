@@ -23,12 +23,6 @@ export const menus: Array<BaseMenu> = [
     defaultShow: true,
   },
   {
-    name: '随机选人',
-    url: 'randomSelection',
-    icon: '',
-    defaultShow: true,
-  },
-  {
     name: '成员管理',
     url: 'member',
     icon: '',
@@ -37,6 +31,12 @@ export const menus: Array<BaseMenu> = [
   {
     name: '投票记录',
     url: 'vote',
+    icon: '',
+    defaultShow: true,
+  },
+  {
+    name: '选人记录',
+    url: 'randomSelection',
     icon: '',
     defaultShow: true,
   },

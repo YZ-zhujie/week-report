@@ -1,15 +1,18 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { DetailRoutingModule } from './detail-routing.module';
-import {DetailComponent} from "./detail.component";
+import { IndexComponent } from './index/index.component';
+import { VoteComponent } from './vote/vote.component';
+import {DialogEntryModule} from "../../../common/dialog-entry/dialog-entry.module";
+import { RandomSelectionComponent } from './random-selection/random-selection.component';
 
 
 @NgModule({
-  declarations: [DetailComponent],
+  declarations: [ IndexComponent, VoteComponent, RandomSelectionComponent],
   imports: [
     CommonModule,
-    DetailRoutingModule
+    DetailRoutingModule,
+    DialogEntryModule
   ]
 })
 export class DetailModule { }
