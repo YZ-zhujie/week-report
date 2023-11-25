@@ -1,0 +1,98 @@
+package com.mengyunzhi.weekReport.entity;
+
+import com.fasterxml.jackson.annotation.JsonView;
+import lombok.Getter;
+import org.hibernate.annotations.SQLDelete;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import javax.persistence.*;
+import java.util.*;
+
+@Table(
+        uniqueConstraints = {
+                @UniqueConstraint(columnNames = {"username", "deleteAt"})
+        }
+)
+@Entity
+@SQLDelete(sql = "update `user` set deleted = 1, delete_at = UNIX_TIMESTAMP() where id = ?")
+public class User extends BaseEntity<Long> implements UserDetails {
+    public static String ROLE_ADMIN = "role_admin";
+    public static String ROLE_USER = "role_user";
+
+    private String username;
+
+    @JsonView(PasswordJsonView.class)
+    private String password;
+
+    private String role;
+
+    @Getter
+    private static PasswordEncoder passwordEncoder;
+
+
+    public static void setPasswordEncoder(PasswordEncoder passwordEncoder) {
+        User.passwordEncoder = passwordEncoder;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        SimpleGrantedAuthority authority = null;
+
+        if (null != this.role) {
+            authority = new SimpleGrantedAuthority(this.role);
+        }
+        return Collections.singleton(authority);
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        if (User.passwordEncoder == null) {
+            throw new RuntimeException("未设置User实体的passwordEncoder，请调用set方法设置");
+        }
+        this.password = User.passwordEncoder.encode(password);
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    private interface PasswordJsonView {}
+}
