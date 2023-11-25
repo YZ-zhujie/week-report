@@ -126,7 +126,7 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
-                    <mainClass>com.mengyunzhi.dentistry.DentistryApplication</mainClass>
+                    <mainClass>com.mengyunzhi.weekReport.WeekReportApplication</mainClass>
                 </configuration>
             </plugin>
         </plugins>
