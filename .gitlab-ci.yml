@@ -20,8 +20,7 @@ stages:
   - build
   - deploy
 
-
-  # 设置自动执行的管道名称
+ # 设置自动执行的管道名称
 angular-test:
   # 前台使用docker来构建
   tags:
@@ -59,7 +58,7 @@ api-test:
       alias: mysql
       variables:
         MYSQL_ROOT_PASSWORD: root
-        MYSQL_DATABASE: humanResources
+        MYSQL_DATABASE: weekReport
       command: ['mysqld', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci']
   cache:
     - key:
