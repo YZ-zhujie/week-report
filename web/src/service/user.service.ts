@@ -8,26 +8,29 @@ import {User} from "../entity/user";
   providedIn: 'root'
 })
 export class UserService {
-  
+
   constructor(private httpClient: HttpClient,
-              protected router: Router) {
+              private router: Router) {
+    if (!this.router.url.startsWith(`/login`)) {
+      this.initCurrentLoginUser();
+    }
   }
-  
+
   currentLoginUser$ = new ReplaySubject<User>(1);
-  
+
   setCurrentLoginUser(user: User): void {
     this.currentLoginUser$.next(user);
   }
-  
+
   getCurrentLoginUser$(): Observable<User> {
     return this.currentLoginUser$
   }
-  
-  
+
+
   login(user: { username: string; password: string }): Observable<User> {
     user = user as User;
     let headers = new HttpHeaders();
-    
+
     headers = headers.append('Content-Type', 'application/x-www-form-urlencoded')
     headers = headers.append('Authorization',
       'Basic ' + btoa(user.username + ':' + encodeURIComponent(user.password)));
@@ -35,7 +38,7 @@ export class UserService {
     return this.httpClient.get<User>(`/user/login`, {headers})
       .pipe(tap(data => this.setCurrentLoginUser(data)));
   }
-  
+
   initCurrentLoginUser(callback?: () => void) {
     setTimeout(() => {
       this.httpClient.get<User>('/user/currentLoginUser')
@@ -52,7 +55,7 @@ export class UserService {
         })
     })
   }
-  
+
   logout(): Observable<void> {
     return this.httpClient.get<void>(`/user/logout`).pipe(map(() => {
       this.setCurrentLoginUser(null);

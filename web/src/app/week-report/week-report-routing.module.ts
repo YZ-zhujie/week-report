@@ -1,7 +1,6 @@
 import {RouterModule, Routes} from "@angular/router";
 import {NgModule} from "@angular/core";
 import {WeekReportComponent} from "./week-report.component";
-import {DetailComponent} from "./detail/detail.component";
 
 /**
  * 周汇报路由模块
