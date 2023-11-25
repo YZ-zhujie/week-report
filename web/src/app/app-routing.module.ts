@@ -19,6 +19,26 @@ const routes: Routes = [
       {
         path: 'dashboard',
         loadChildren: () => import('./dashboard/dashboard.module').then(m => m.DashboardModule),
+      },
+      {
+        path: 'weekReport',
+        loadChildren: () => import('./week-report/week-report.module').then(m => m.WeekReportModule)
+      },
+      {
+        path: 'weekReport/detail',
+        loadChildren: () => import('./week-report/detail/detail.module').then(m => m.DetailModule)
+      },
+      {
+        path: 'randomSelection',
+        loadChildren: () => import('./random-selection/random-selection.module').then(m => m.RandomSelectionModule)
+      },
+      {
+        path: 'member',
+        loadChildren: () => import('./member/member.module').then(m => m.MemberModule)
+      },
+      {
+        path: 'overallRank',
+        loadChildren: () => import('./overall-rank/overall-rank.module').then(m => m.OverallRankModule)
       }
     ]
   }

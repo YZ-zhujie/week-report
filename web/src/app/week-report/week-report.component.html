@@ -1,5 +1,5 @@
 <div class="row">
-  <div class="col-6 text-right">
+  <div class="col-12 text-right">
     <a class="btn btn-primary" routerLink="add"><i class="bi bi-plus-square"></i>新建周汇报</a>
   </div>
 </div>
@@ -10,6 +10,7 @@
     <th>序号</th>
     <th>创建日期</th>
     <th>汇报日期</th>
+    <th>创建人</th>
     <th>操作</th>
   </tr>
   </thead>
@@ -18,8 +19,9 @@
     <td>1</td>
     <td>2023.10.11</td>
     <td>2023.10.18</td>
+    <td>teacherPan</td>
     <td>
-      <a class="text-success mr-3 ">查看</a>
+      <a class="text-success mr-3 " routerLink="detail">查看</a>
       <a class="text-primary mr-3">编辑</a>
       <a class="text-danger mr-3">删除</a>
     </td>
