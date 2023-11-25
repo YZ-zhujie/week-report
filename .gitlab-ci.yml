@@ -15,12 +15,13 @@ variables:
 
 # 设置步骤（步骤间串行）
 stages:
-  # 测试 发布
+  # 测试，发布，通知
   - unit-test
   - build
-  - deploy
+  - deploy-cd
+  - notify
 
- # 设置自动执行的管道名称
+  # 设置自动执行的管道名称
 angular-test:
   # 前台使用docker来构建
   tags:
@@ -47,7 +48,7 @@ angular-test:
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
 
-api-test:
+spring-test:
   # 后台使用docker来构建
   tags:
     - docker
@@ -62,7 +63,7 @@ api-test:
       command: ['mysqld', '--character-set-server=utf8mb4', '--collation-server=utf8mb4_unicode_ci']
   cache:
     - key:
-        files:
+       files:
           - api/pom.xml
       paths:
         - /root/.m2
@@ -72,10 +73,9 @@ api-test:
   script:
     - env
     - mvn -v
-    - mvn --batch-mode package
+    - mvn package
   rules:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
-    # - if: $CI_COMMIT_TAG != null
 
 angular-build:
   tags:
@@ -101,37 +101,39 @@ angular-build:
   rules:
     - if: $CI_COMMIT_TAG != null
 
-api-build:
+spring-build:
   tags:
     - docker
   stage: build
-  rules:
-    - if: $CI_COMMIT_TAG != null
-  image: chenyingzhou/jdk17-mvn-git
   artifacts:
     paths:
-      - api.jar
+      - app.jar
   cache:
     - key:
-        files:
+       files:
           - api/pom.xml
       paths:
-        - api/.m2/repository
-  script:
+        - /root/.m2/repository
+  image: registry.cn-beijing.aliyuncs.com/mengyunzhi/maven:3.6-openjdk-8-node
+  before_script:
     - cd api
+  script:
     - env
+    - node -v
+    - npm -v
     - mvn -v
-    - mvn package -Dmaven.test.skip
-    - mv target/*.jar ../api.jar
-
+    - mvn package -Dmaven.test.skip=true
+    - mv target/*.jar ../app.jar
+  rules:
+    - if: $CI_COMMIT_TAG != null
 
 deploy:
   tags:
     - debian-cd-pro
-  stage: deploy
-  dependencies: 
+  stage: deploy-cd
+  dependencies:
+    - spring-build
     - angular-build
-    - api-build
   script:
     - ls -a -l
     - mkdir -p /home/app/${PROJECT_NAME}
@@ -149,9 +151,9 @@ deploy:
       sed "s/\$DB_NAME/$DB_NAME/g" | sed "s/\$DB_USER/$DB_USER/g" > /home/app/${PROJECT_NAME}/application.yml
     - cat cd/nginx.conf
     - cp cd/nginx.conf /home/app/${PROJECT_NAME}/nginx.conf
-    - ls
-    - cd /home/app/${PROJECT_NAME}
-    - ls
+    # - ls
+    # - cd /home/app/${PROJECT_NAME}
+    # - ls
     - |
       if [ "$(docker ps -q -f name=${PROJECT_NAME}-api)" ]; then
             docker stop ${PROJECT_NAME}-api
@@ -242,9 +244,9 @@ deploy:
     - docker start ${PROJECT_NAME}-nginx
     - sleep 1m
     - docker ps
-    - docker network inspect ${PROJECT_NAME}-network
-    - docker logs ${PROJECT_NAME}-api
-    - docker logs ${PROJECT_NAME}-nginx
+    # - docker network inspect ${PROJECT_NAME}-network
+    # - docker logs ${PROJECT_NAME}-api
+    # - docker logs ${PROJECT_NAME}-nginx
   rules:
     - if: $CI_COMMIT_TAG != null
 
