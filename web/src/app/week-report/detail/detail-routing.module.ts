@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import {DialogEntryComponent} from "../../../common/dialog-entry/dialog-entry-component";
 import {IndexComponent} from "./index/index.component";
+import {DialogEntryComponent} from "../../../common/dialog-entry/dialog-entry-component";
 import {VoteComponent} from "./vote/vote.component";
 
 const routes: Routes = [

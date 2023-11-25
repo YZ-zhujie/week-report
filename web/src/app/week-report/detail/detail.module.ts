@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
 import { DetailRoutingModule } from './detail-routing.module';
 import { IndexComponent } from './index/index.component';
 import { VoteComponent } from './vote/vote.component';
