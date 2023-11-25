@@ -37,6 +37,10 @@ const routes: Routes = [
         loadChildren: () => import('./member/member.module').then(m => m.MemberModule)
       },
       {
+        path: 'vote',
+        loadChildren: () => import('./vote/vote.module').then(m => m.VoteModule)
+      },
+      {
         path: 'overallRank',
         loadChildren: () => import('./overall-rank/overall-rank.module').then(m => m.OverallRankModule)
       }

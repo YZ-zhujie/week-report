@@ -35,6 +35,12 @@ export const menus: Array<BaseMenu> = [
     defaultShow: true,
   },
   {
+    name: '投票记录',
+    url: 'vote',
+    icon: '',
+    defaultShow: true,
+  },
+  {
     name: '个人中心',
     url: 'person',
     icon: 'bi bi-person-circle',
