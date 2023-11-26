@@ -1,12 +1,31 @@
-import {ApiInjector, MockApiInterface} from "@yunzhi/ng-mock-api";
-import {HttpErrorResponse, HttpHeaders} from "@angular/common/http";
+import {ApiInjector, MockApiInterface, RequestOptions} from "@yunzhi/ng-mock-api";
+import {HttpErrorResponse, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Observable} from "rxjs";
-import {randomNumber, randomString} from "@yunzhi/utils";
+import {Assert, randomNumber, randomString} from "@yunzhi/utils";
 import {User} from "../entity/user";
+import {generatePage} from "@yunzhi/ng-common";
+import {Role} from "../entity/role";
 
 export class UserApi implements MockApiInterface{
-  
+
   private sessionKey = 'currentLoginUser';
+
+  /**
+   * 模拟成员
+   * @private
+   */
+  private names = [
+    '潘老师', '吴季分', '柯晓彬', '祝杰'
+  ];
+
+  /**
+   * 模拟角色名称
+   * @private
+   */
+  private roles = [
+    '老师', '新成员', '老成员'
+  ];
+
   getInjectors(): ApiInjector[] {
     return [
       {
@@ -27,7 +46,7 @@ export class UserApi implements MockApiInterface{
             }
           } else {
             const auths = atob(auth!.substring(6)).split(':');
-            
+
             const username = auths[0];
             const password = auths[1];
             //设定为用户名不为null 密码为yunzhi 可登录
@@ -63,9 +82,36 @@ export class UserApi implements MockApiInterface{
           };
         }
       },
+      {
+        method: 'GET',
+        url: '/user/page',
+        result: (urlMatcher: any, options: RequestOptions) => {
+          const params = options.params as HttpParams;
+          const page = +params.get('page');
+          const size = +params.get('size');
+          const name = params.get('name') ? params.get('name') : '';
+
+          Assert.isInteger(page, 'page类型不正确');
+          Assert.isInteger(size, 'size类型不正确');
+          return generatePage<User>(page, size, index => {
+            return {
+              id: index + 1,
+              name: name ? randomString(name, 2) : randomString(this.names[Math.floor(Math.random() * this.names.length)]),
+              contactPhone: randomString('18100000000'),
+              dirtyContactPhone: randomString('181****0000'),
+              username: randomString('0304210123'),
+              password: randomString('yunzhi'),
+              role: {
+                id: randomNumber(),
+                name: randomString(this.roles[Math.floor(Math.random() * this.roles.length)])
+              } as Role
+            } as User;
+          });
+        }
+      },
     ];
   }
-  
+
   /**
    * 设置当前登录用户
    * @param user 用户
