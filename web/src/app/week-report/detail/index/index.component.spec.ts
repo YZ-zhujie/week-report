@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { IndexComponent } from './index.component';
 import {RouterTestingModule} from "@angular/router/testing";
+import {HttpClientTestingModule} from "@angular/common/http/testing";
 
 describe('weekReport-> detail->IndexComponent', () => {
   let component: IndexComponent;
@@ -11,7 +12,8 @@ describe('weekReport-> detail->IndexComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ IndexComponent ],
       imports: [
-        RouterTestingModule
+        RouterTestingModule,
+        HttpClientTestingModule
       ]
     })
     .compileComponents();

@@ -23,7 +23,7 @@ export class WeekReportApi implements MockApiInterface{
           Assert.isInteger(size, 'size类型不正确');
           return generatePage<WeekReport>(page, size, index => {
             return {
-              id: randomNumber(),
+              id: randomNumber(20),
               createTime: new Date().getTime(),
               reportTime: null,
               createUser: this.getCurrentUser() as User,
@@ -33,6 +33,15 @@ export class WeekReportApi implements MockApiInterface{
           });
         }
       },
+      {
+        method: 'GET',
+        url: '/weekReport/(\\d+)',
+        result: (urlMatches: any) => {
+          const id = +urlMatches[1];
+          Assert.isTrue(Number.isInteger(id), 'id must be number');
+          return this.getOneWeekReport(id);
+        }
+      }
     ];
   }
 
@@ -73,18 +82,33 @@ export class WeekReportApi implements MockApiInterface{
 
   getContext(){
     const contexts = [];
+    const studyPlans = ['学习php', '学习html', '学习python', '牙科系统', '周汇报系统'];
+    const finish = ['按计划完成', '超计划完成', '落后计划'];
     for(let i = 1; i < 10; i++){
       const context = {
         id: i,
         user: this.getCurrentUser(),
-        lastStudyPlan: contexts ? null : contexts[ i-1 ].nextStudyPlan,
-        nextStudyPlan: null,
-        finishStatus: null,
+        // lastStudyPlan: contexts[ i-1 ].nextStudyPlan ? null : contexts[ i-1 ].nextStudyPlan,
+        lastStudyPlan: randomString(studyPlans[Math.floor(Math.random() * studyPlans.length)]),
+        nextStudyPlan: randomString(studyPlans[Math.floor(Math.random() * studyPlans.length)]),
+        finishStatus: randomString(finish[Math.floor(Math.random() * finish.length)]),
         random: true,
-        isAttend: true
+        isAttend: true,
+        rank: 0 as number
       } as Context;
       contexts.push(context);
     }
     return contexts;
+  }
+
+  getOneWeekReport(id: number) {
+    return {
+      id,
+      createTime: null as number,
+      reportTime: null as number,
+      createUser: this.getCurrentUser(),
+      users: this.getAllUsers(),
+      content: this.getContext()
+    } as WeekReport
   }
 }

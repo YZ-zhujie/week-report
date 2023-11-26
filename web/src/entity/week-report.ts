@@ -12,8 +12,6 @@ export interface WeekReport {
   reportTime: number;
   /*创建汇报的人*/
   createUser: User;
-  /*团队成员*/
-  users: User[];
   /*汇报内容*/
   content: Context[];
 }
