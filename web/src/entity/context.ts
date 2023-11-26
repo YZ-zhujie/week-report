@@ -16,5 +16,7 @@ export interface Context {
   /*是否选中需要参与本周汇报*/
   random: boolean;
   /*考勤*/
-  isAttend: boolean
+  isAttend: boolean;
+  /*排名*/
+  rank: number
 }

@@ -49,4 +49,8 @@ export class WeekReportService extends Store<WeekReportStatus>{
         this.next(state);
       }));
   }
+
+  getById(id: number): Observable<WeekReport> {
+    return this.httpClient.get<WeekReport>(`/weekReport/${id}`);
+  }
 }
