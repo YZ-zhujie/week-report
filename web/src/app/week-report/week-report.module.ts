@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import {RouterLink} from "@angular/router";
 import {WeekReportRoutingModule} from "./week-report-routing.module";
 import { IndexComponent } from './index/index.component';
+import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 
 
 /**
@@ -16,6 +18,10 @@ import { IndexComponent } from './index/index.component';
     CommonModule,
     RouterLink,
     WeekReportRoutingModule,
+    YzSizeModule,
+    YzPageModule,
+    FormsModule,
+    ReactiveFormsModule,
   ]
 })
 export class WeekReportModule { }

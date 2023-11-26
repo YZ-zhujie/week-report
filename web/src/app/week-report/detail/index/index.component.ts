@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
+import {BaseComponent} from "../../../../share/component/base-component";
 
 /**
  * 周汇报详情的index组件
@@ -8,6 +9,13 @@ import { Component } from '@angular/core';
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css']
 })
-export class IndexComponent {
+export class IndexComponent extends BaseComponent implements OnInit{
+
+  constructor() {
+    super();
+  }
+
+  ngOnInit(): void {
+  }
 
 }
