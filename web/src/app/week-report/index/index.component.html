@@ -1,6 +1,14 @@
-<div class="row">
-  <div class="col-12 text-right">
-    <a class="btn btn-primary" routerLink="add"><i class="bi bi-plus-square"></i>新建周汇报</a>
+<form class="form-inline" (ngSubmit)="onQuery()">
+  <input type="text" class="form-control mr-2 mt-3" [formControl]="name" placeholder="名称">
+  <button type="submit" class="btn btn-info mt-3"><i class="fa fas fa-search"></i>查询</button>
+</form>
+
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <yz-size [size]="param.size" (changeSize)="onChangeSize($event)"></yz-size>
+  </div>
+  <div class="col-6 text-right">
+    <a class="btn btn-primary" routerLink="add"><i class="fa fas fa-plus"></i>新建周汇报</a>
   </div>
 </div>
 
@@ -15,19 +23,27 @@
   </tr>
   </thead>
   <tbody>
-  <tr>
-    <td>1</td>
-    <td>2023.10.11</td>
-    <td>2023.10.18</td>
-    <td>teacherPan</td>
+  <tr *ngFor="let weekReport of pageData?.content; index as index">
+    <td>{{ index + 1 }}</td>
+    <td>{{ weekReport.createTime | date: 'yyyy-MM-dd' }}</td>
     <td>
-      <a class="text-success mr-3 " routerLink="detail">查看</a>
+      <span *ngIf="weekReport.reportTime === null">还未汇报</span>
+      <span *ngIf="weekReport.reportTime !== null">{{ weekReport.reportTime | date: 'yyyy-MM-dd' }}</span>
+    </td>
+    <td>{{ weekReport.createUser.name }}</td>
+    <td>
+      <a class="text-success mr-3 " routerLink="detail/{{ weekReport.id }}">查看</a>
       <a class="text-primary mr-3">编辑</a>
       <a class="text-danger mr-3">删除</a>
     </td>
   </tr>
   </tbody>
 </table>
+<yz-page [size]="pageData?.size"
+         [page]="pageData?.number"
+         [totalElements]="pageData?.totalElements"
+         (changePage)="onChangePage($event)"></yz-page>
+<router-outlet></router-outlet>
 
 
 
