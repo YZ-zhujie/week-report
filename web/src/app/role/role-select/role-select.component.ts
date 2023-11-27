@@ -23,7 +23,7 @@ export class RoleSelectComponent implements OnInit, ControlValueAccessor {
 
   roles: Role[];
 
-  roleSelect = new FormControl<Role>(null);
+  rolesSelect = new FormControl<Role[]>(null);
   searchOnChange = new BehaviorSubject<string>('');
 
   constructor(private roleService: RoleService) {
@@ -37,16 +37,16 @@ export class RoleSelectComponent implements OnInit, ControlValueAccessor {
     });
   }
 
-  writeValue(role: Role): void {
-    if (role === null) {
+  writeValue(roles: Role[]): void {
+    if (roles === null) {
       return;
     }
 
-    this.roleSelect.setValue(role);
+    this.rolesSelect.setValue(roles);
   }
 
-  registerOnChange(fn: any): void {
-    this.roleSelect.valueChanges.subscribe((data => {
+  registerOnChange(fn: (roles: Role[]) => void): void {
+    this.rolesSelect.valueChanges.subscribe((data => {
       fn(data);
     }));
   }
