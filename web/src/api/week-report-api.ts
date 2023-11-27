@@ -41,7 +41,20 @@ export class WeekReportApi implements MockApiInterface{
           Assert.isTrue(Number.isInteger(id), 'id must be number');
           return this.getOneWeekReport(id);
         }
-      }
+      },
+      {
+        method: 'POST',
+        url: '/weekReport',
+        result: (urlMatches: any, options: {body: {reportTime: number | null }}) => {
+         const reportTime = options.body.reportTime;
+          return {
+            id: randomNumber(20),
+            createTime: new Date().getTime(),
+            reportTime: reportTime,
+            createUser: this.getCurrentUser()
+          } as WeekReport;
+        }
+      },
     ];
   }
 

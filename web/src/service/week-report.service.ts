@@ -50,7 +50,23 @@ export class WeekReportService extends Store<WeekReportStatus>{
       }));
   }
 
+  @Action()
   getById(id: number): Observable<WeekReport> {
     return this.httpClient.get<WeekReport>(`/weekReport/${id}`);
+  }
+
+  @Action()
+  addAction(weekReport: {reportTime: number | null }): Observable<WeekReport>{
+    weekReport = weekReport as WeekReport;
+    return this.httpClient.post<WeekReport>('/weekReport', weekReport).pipe(
+      tap((data: WeekReport) => {
+        const state = this.snapshot;
+        if (state.pageData) {
+          state.pageData.content.unshift(data);
+        }
+        // this.next(state);
+        // this.pageAction(state.httpParams);
+      })
+    );
   }
 }

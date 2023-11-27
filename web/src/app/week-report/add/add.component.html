@@ -1,0 +1,23 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item active" aria-current="page">新建周汇报</li>
+  </ol>
+</nav>
+
+<form (ngSubmit)="onSubmit()">
+  <div class="form-group row text-right">
+    <label class="col-4 col-form-label">汇报时间(选填)</label>
+    <div class="col-4">
+      <input type="date" class="form-control" [formControl]="reportTime">
+    </div>
+  </div>
+  <hr/>
+  <div class="form-group row pr-3">
+    <div class="col-12 text-right">
+      <button type="button" class="btn btn-secondary mr-1" (click)="onClose()"><i class="bi bi-x"></i>关闭</button>
+      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i>确定</button>
+    </div>
+  </div>
+</form>
+
+
