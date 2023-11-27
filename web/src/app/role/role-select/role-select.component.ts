@@ -20,38 +20,37 @@ import {RoleService} from "../../../service/role.service";
   ]
 })
 export class RoleSelectComponent implements OnInit, ControlValueAccessor {
-  
+
   roles: Role[];
-  
+
   roleSelect = new FormControl<Role>(null);
   searchOnChange = new BehaviorSubject<string>('');
-  
+
   constructor(private roleService: RoleService) {
   }
-  
+
   ngOnInit(): void {
     this.searchOnChange.subscribe((name) => {
       this.roleService.getAll(name).subscribe((value => {
         this.roles = value as Role[];
-        console.log('va',this.roles);
       }));
     });
   }
-  
+
   writeValue(role: Role): void {
     if (role === null) {
       return;
     }
-    
+
     this.roleSelect.setValue(role);
   }
-  
+
   registerOnChange(fn: any): void {
     this.roleSelect.valueChanges.subscribe((data => {
       fn(data);
     }));
   }
-  
+
   /**
    * 比较是否一值
    *
@@ -61,14 +60,14 @@ export class RoleSelectComponent implements OnInit, ControlValueAccessor {
   compareFn(t1: { id: number }, t2: { id: number }): boolean {
     return t1 && t2 ? t1.id === t2.id : t1 === t2;
   }
-  
+
   onSearch(name: string): void {
     this.searchOnChange.next(name);
   }
-  
+
   registerOnTouched(fn: any): void {
   }
-  
+
   setDisabledState?(isDisabled: boolean): void {
   }
 }

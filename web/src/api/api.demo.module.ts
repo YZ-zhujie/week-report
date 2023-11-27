@@ -5,16 +5,16 @@ import {UserApi} from "./user-api";
 import {WeekReportApi} from "./week-report-api";
 import {RoleApi} from "./role-api";
 
+export const apis = [
+  UserApi,
+  WeekReportApi,
+  RoleApi
+]
 
 @NgModule({
-  declarations: [],
   providers: [
     {
-      provide: HTTP_INTERCEPTORS, multi: true, useClass: MockApiInterceptor.forRoot([
-        UserApi,
-        WeekReportApi,
-        RoleApi
-      ])
+      provide: HTTP_INTERCEPTORS, multi: true, useClass: MockApiInterceptor.forRoot(apis)
     }
   ]
 })

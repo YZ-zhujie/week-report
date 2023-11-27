@@ -23,7 +23,7 @@ export class UserApi implements MockApiInterface{
    * @private
    */
   private roles = [
-    '老师', '新成员', '老成员'
+    'role_admin', 'role_user', 'role_old_user'
   ];
 
   getInjectors(): ApiInjector[] {
@@ -78,8 +78,10 @@ export class UserApi implements MockApiInterface{
             id: randomNumber(),
             username: randomString('userName', 4),
             name: randomString('name', 4),
-            authorities: [{authority: 'ROLE_USER'}, {authority: 'ROLE_ADMIN'}],
-          };
+            role: {
+              name: 'role_admin'
+            }
+          } as User;
         }
       },
       {
