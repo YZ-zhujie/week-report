@@ -27,11 +27,12 @@ public class User extends BaseEntity<Long> implements UserDetails {
     @JsonView(PasswordJsonView.class)
     private String password;
 
-    private String role;
 
     @Getter
     private static PasswordEncoder passwordEncoder;
 
+    @ManyToOne
+    private Role role;
 
     public static void setPasswordEncoder(PasswordEncoder passwordEncoder) {
         User.passwordEncoder = passwordEncoder;
@@ -70,7 +71,7 @@ public class User extends BaseEntity<Long> implements UserDetails {
         SimpleGrantedAuthority authority = null;
 
         if (null != this.role) {
-            authority = new SimpleGrantedAuthority(this.role);
+            authority = new SimpleGrantedAuthority(this.role.getName());
         }
         return Collections.singleton(authority);
     }
@@ -86,11 +87,11 @@ public class User extends BaseEntity<Long> implements UserDetails {
         this.password = User.passwordEncoder.encode(password);
     }
 
-    public String getRole() {
+    public Role getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(Role role) {
         this.role = role;
     }
 

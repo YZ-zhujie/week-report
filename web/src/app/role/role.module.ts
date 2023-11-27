@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RoleSelectComponent } from './role-select/role-select.component';
 import {ReactiveFormsModule} from "@angular/forms";
 import {NzSelectModule} from "ng-zorro-antd/select";
+import {PipeModule} from "../../share/pipe/pipe.module";
 
 
 /**
@@ -15,10 +16,11 @@ import {NzSelectModule} from "ng-zorro-antd/select";
   exports: [
     RoleSelectComponent
   ],
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    NzSelectModule
-  ]
+    imports: [
+        CommonModule,
+        ReactiveFormsModule,
+        NzSelectModule,
+        PipeModule
+    ]
 })
 export class RoleModule { }
