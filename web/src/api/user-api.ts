@@ -1,7 +1,7 @@
 import {ApiInjector, MockApiInterface, RequestOptions} from "@yunzhi/ng-mock-api";
 import {HttpErrorResponse, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Observable} from "rxjs";
-import {Assert, randomNumber, randomString} from "@yunzhi/utils";
+import {Assert, randomBoolean, randomNumber, randomString} from "@yunzhi/utils";
 import {User} from "../entity/user";
 import {generatePage} from "@yunzhi/ng-common";
 import {Role} from "../entity/role";
@@ -101,6 +101,7 @@ export class UserApi implements MockApiInterface{
               dirtyContactPhone: randomString('181****0000'),
               username: randomString('0304210123'),
               password: randomString('yunzhi'),
+              states: randomBoolean(),
               role: {
                 id: randomNumber(),
                 name: randomString(this.roles[Math.floor(Math.random() * this.roles.length)])
