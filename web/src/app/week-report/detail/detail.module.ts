@@ -5,6 +5,7 @@ import { IndexComponent } from './index/index.component';
 import { VoteComponent } from './vote/vote.component';
 import {DialogEntryModule} from "../../../common/dialog-entry/dialog-entry.module";
 import { RandomSelectionComponent } from './random-selection/random-selection.component';
+import {RoleModule} from "../../role/role.module";
 
 /**
  * 周汇报详情模块
@@ -14,7 +15,8 @@ import { RandomSelectionComponent } from './random-selection/random-selection.co
   imports: [
     CommonModule,
     DetailRoutingModule,
-    DialogEntryModule
+    DialogEntryModule,
+    RoleModule
   ]
 })
 export class DetailModule { }
