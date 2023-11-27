@@ -41,7 +41,25 @@ export class WeekReportApi implements MockApiInterface{
           Assert.isTrue(Number.isInteger(id), 'id must be number');
           return this.getOneWeekReport(id);
         }
-      }
+      },
+      {
+        method: 'GET',
+        url: '/weekReport/getContext/(\\d+)',
+        result: (urlMatch: string[], options: RequestOptions) => {
+          const id = +urlMatch[1];
+          const params = options.params as HttpParams;
+
+          const size = +params.get('size');
+          const page = +params.get('page');
+          const name = params.get('name');
+
+          return generatePage<Context>(page, size, index => {
+            return {
+
+            } as Context;
+          });
+        },
+      },
     ];
   }
 

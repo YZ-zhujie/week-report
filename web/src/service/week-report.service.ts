@@ -53,4 +53,19 @@ export class WeekReportService extends Store<WeekReportStatus>{
   getById(id: number): Observable<WeekReport> {
     return this.httpClient.get<WeekReport>(`/weekReport/${id}`);
   }
+
+  @Action()
+  getContext(id: number, params: { size: number; page: number; name?: string }): Observable<Page<WeekReport>> {
+    Assert.isNumber(id, 'id类型不正确');
+    Assert.isNumber(params.page, 'page类型不正确');
+    Assert.isNumber(params.size, 'size类型不正确');
+    const state = this.getState();
+
+    return this.httpClient.get<Page<WeekReport>>(`/weekReport/getContext/${id}`, {params}).pipe(tap(data => {
+      if (data) {
+        state.pageData = data;
+        this.next(state);
+      }
+    }));
+  }
 }
