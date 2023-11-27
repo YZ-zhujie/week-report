@@ -1,7 +1,9 @@
 package com.mengyunzhi.weekReport.startUp;
 
 import com.mengyunzhi.weekReport.config.MvcSecurityConfig;
+import com.mengyunzhi.weekReport.entity.Role;
 import com.mengyunzhi.weekReport.entity.User;
+import com.mengyunzhi.weekReport.repository.RoleRepository;
 import com.mengyunzhi.weekReport.repository.UserRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -16,19 +18,54 @@ public class InitData implements ApplicationListener<ContextRefreshedEvent>, Ord
 
     private static int order = MvcSecurityConfig.order + 1;
     private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
 
-    public InitData(UserRepository userRepository) {
+    public InitData(UserRepository userRepository, RoleRepository roleRepository) {
         this.userRepository = userRepository;
+        this.roleRepository = roleRepository;
     }
 
     @Override
     public void onApplicationEvent(ContextRefreshedEvent contextRefreshedEvent) {
         if (userRepository.count() == 0) {
-            User admin = new User();
-            admin.setUsername("13920618851");
-            admin.setPassword("yunzhi");
-            admin.setRole(User.ROLE_ADMIN);
-            userRepository.save(admin);
+            Role admin = new Role();
+            admin.setName(Role.ROLE_ADMIN);
+            admin.setWeight(2);
+            admin = roleRepository.save(admin);
+
+            Role oldUser = new Role();
+            oldUser.setName(Role.ROLE_OLD_USER);
+            oldUser.setWeight(1);
+            oldUser = roleRepository.save(oldUser);
+
+            Role newUser = new Role();
+            newUser.setName(Role.ROLE_USER);
+            newUser.setWeight(0);
+            roleRepository.save(newUser);
+
+            User user = new User();
+            user.setUsername("13920618851");
+            user.setPassword("yunzhi");
+            user.setRole(admin);
+            userRepository.save(user);
+
+            /**
+             * 老成员
+             */
+            User user1 = new User();
+            user1.setUsername("13927029761");
+            user1.setPassword("yunzhi");
+            user1.setRole(oldUser);
+            userRepository.save(user1);
+
+            /**
+             * 新成员
+             */
+            User user2 = new User();
+            user2.setUsername("13900000000");
+            user2.setPassword("yunzhi");
+            user2.setRole(newUser);
+            userRepository.save(user2);
         }
     }
 
