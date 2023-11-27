@@ -4,8 +4,7 @@ import {ActivatedRoute, Route} from "@angular/router";
 import {filter, map} from "rxjs";
 import {WeekReportService} from "../../../../service/week-report.service";
 import {WeekReport} from "../../../../entity/week-report";
-import {environment} from "../../../../environments/environment";
-import {Page} from "@yunzhi/ng-common";
+import {RandomSelectPipe} from "../../../../share/pipe/random-select.pipe";
 
 /**
  * 周汇报详情的index组件
