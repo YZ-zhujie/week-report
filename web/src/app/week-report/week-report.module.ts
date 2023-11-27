@@ -5,6 +5,8 @@ import {WeekReportRoutingModule} from "./week-report-routing.module";
 import { IndexComponent } from './index/index.component';
 import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import { AddComponent } from './add/add.component';
+import {DialogEntryModule} from "../../common/dialog-entry/dialog-entry.module";
 
 
 /**
@@ -12,7 +14,8 @@ import {FormsModule, ReactiveFormsModule} from "@angular/forms";
  */
 @NgModule({
   declarations: [
-    IndexComponent
+    IndexComponent,
+    AddComponent
   ],
   imports: [
     CommonModule,
@@ -22,6 +25,7 @@ import {FormsModule, ReactiveFormsModule} from "@angular/forms";
     YzPageModule,
     FormsModule,
     ReactiveFormsModule,
+    DialogEntryModule
   ]
 })
 export class WeekReportModule { }

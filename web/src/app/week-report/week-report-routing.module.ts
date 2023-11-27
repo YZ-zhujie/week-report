@@ -1,6 +1,8 @@
 import {RouterModule, Routes} from "@angular/router";
 import {NgModule} from "@angular/core";
 import {IndexComponent} from "./index/index.component";
+import {AddComponent} from "./add/add.component";
+import {DialogEntryComponent} from "../../common/dialog-entry/dialog-entry-component";
 
 /**
  * 周汇报路由模块
@@ -8,7 +10,16 @@ import {IndexComponent} from "./index/index.component";
 const routes: Routes = [
   {
     path: '',
-    component: IndexComponent
+    component: IndexComponent,
+    children: [
+      {
+        path: 'add',
+        component: DialogEntryComponent,
+        data: {
+          component: AddComponent
+        }
+      }
+    ]
   }
 ];
 
