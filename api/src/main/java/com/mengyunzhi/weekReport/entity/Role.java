@@ -11,9 +11,16 @@ public class Role extends BaseEntity<Long> {
     // 老成员
     public static String ROLE_OLD_USER = "role_old_user";
 
+    public static Integer WEIGHT_ADMIN = 5;
+
+    public static Integer WEIGHT_OLD_USER = 3;
+
+    public static Integer WEIGHT_USER = 2;
+
+
     private String name = ROLE_OLD_USER;
 
-    private Integer weight = 0;
+    private Integer weight = WEIGHT_USER;
 
     public String getName() {
         return name;

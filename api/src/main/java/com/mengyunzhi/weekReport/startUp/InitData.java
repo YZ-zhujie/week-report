@@ -30,17 +30,17 @@ public class InitData implements ApplicationListener<ContextRefreshedEvent>, Ord
         if (userRepository.count() == 0) {
             Role admin = new Role();
             admin.setName(Role.ROLE_ADMIN);
-            admin.setWeight(2);
+            admin.setWeight(Role.WEIGHT_ADMIN);
             admin = roleRepository.save(admin);
 
             Role oldUser = new Role();
             oldUser.setName(Role.ROLE_OLD_USER);
-            oldUser.setWeight(1);
+            oldUser.setWeight(Role.WEIGHT_OLD_USER);
             oldUser = roleRepository.save(oldUser);
 
             Role newUser = new Role();
             newUser.setName(Role.ROLE_USER);
-            newUser.setWeight(0);
+            newUser.setWeight(Role.WEIGHT_USER);
             roleRepository.save(newUser);
 
             User user = new User();
