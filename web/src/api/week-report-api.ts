@@ -25,7 +25,7 @@ export class WeekReportApi implements MockApiInterface{
             return {
               id: randomNumber(20),
               createTime: new Date().getTime(),
-              reportTime: null,
+              reportTime: new Date(2023, 10, 28).getTime(),
               createUser: this.getCurrentUser() as User,
               users: this.getAllUsers() as User[],
               content: this.getContext() as Context[],
@@ -55,6 +55,28 @@ export class WeekReportApi implements MockApiInterface{
           } as WeekReport;
         }
       },
+      {
+        method: 'PUT',
+        url: `/weekReport/(\\d+)`,
+        result: (urlMatcher: string[], option: {reportTime: number}) => {
+          let reportTime;
+          let id;
+          if (urlMatcher) {
+            id = +urlMatcher[1];
+          }
+          if (option) {
+            reportTime = option.reportTime;
+          }
+
+          Assert.isNumber(id, 'id must be set');
+          Assert.isString(option.reportTime, 'name must be set');
+
+          return {
+            id,
+            reportTime: reportTime
+          } as WeekReport;
+        }
+      }
     ];
   }
 
@@ -117,8 +139,8 @@ export class WeekReportApi implements MockApiInterface{
   getOneWeekReport(id: number) {
     return {
       id,
-      createTime: null as number,
-      reportTime: null as number,
+      createTime: new Date().getTime(),
+      reportTime: new Date(2023, 10, 28).getTime(),
       createUser: this.getCurrentUser(),
       users: this.getAllUsers(),
       content: this.getContext()
