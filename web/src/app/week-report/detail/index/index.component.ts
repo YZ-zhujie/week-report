@@ -18,13 +18,15 @@ import {Page} from "@yunzhi/ng-common";
 export class IndexComponent extends BaseComponent implements OnInit{
 
   weekReport: WeekReport;
-  pageData = new Page<WeekReport>();
-  id: number;
-  param = {
-    page: 0,
-    size: environment.size,
-    name: ''
-  };
+
+  // 用分页获取详细内容
+  // pageData = new Page<WeekReport>();
+  // id: number;
+  // param = {
+  //   page: 0,
+  //   size: environment.size,
+  //   name: ''
+  // };
 
   constructor(private route: ActivatedRoute,
               private weekReportService: WeekReportService) {
@@ -34,13 +36,14 @@ export class IndexComponent extends BaseComponent implements OnInit{
   ngOnInit(): void {
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
       .subscribe(id => {
-        this.id = id;
-        this.reload();
+        this.weekReportService.getById(id).subscribe(data => {
+          this.weekReport = data;
+        })
       });
   }
 
-  reload(): void {
-    this.weekReportService.getContext(this.id, this.param);
-  }
+  // reload(): void {
+  //   this.weekReportService.getContext(this.id, this.param);
+  // }
 
 }
