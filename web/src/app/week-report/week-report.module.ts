@@ -5,6 +5,7 @@ import {WeekReportRoutingModule} from "./week-report-routing.module";
 import { IndexComponent } from './index/index.component';
 import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import { EditComponent } from './edit/edit.component';
 
 
 /**
@@ -12,7 +13,8 @@ import {FormsModule, ReactiveFormsModule} from "@angular/forms";
  */
 @NgModule({
   declarations: [
-    IndexComponent
+    IndexComponent,
+    EditComponent
   ],
   imports: [
     CommonModule,
