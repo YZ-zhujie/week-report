@@ -1,10 +1,74 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
+import {Page} from "@yunzhi/ng-common";
+import {User} from "../../../entity/user";
+import {environment} from "../../../environments/environment";
+import {FormControl, FormGroup} from "@angular/forms";
+import {UserService} from "../../../service/user.service";
+import {takeUntil} from "rxjs";
+import {BaseComponent} from "../../../share/component/base-component";
 
+/**
+ * 用户（成员）index组件
+ */
 @Component({
   selector: 'app-index',
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css']
 })
-export class IndexComponent {
+export class IndexComponent extends BaseComponent implements OnInit{
+  pageData: Page<User> = new Page<User>();
 
+  param = {
+    page: 0,
+    size: environment.size,
+    name: ''
+  };
+
+  formGroup = new FormGroup({
+    name: new FormControl<string>('')
+  });
+
+  constructor(private userService: UserService) {
+    super();
+  }
+
+  ngOnInit(){
+    this.reload();
+     // select ProjectService.pageData值发生变化会重新订阅
+     this.userService.select(UserService.pageData).pipe(takeUntil(this.ngOnDestroy$))
+       .subscribe(data => {
+         this.pageData = data;
+       });
+  }
+
+  /**
+   * 请求Page<Project>数据
+   */
+  reload(): void {
+    this.userService.pageDataAction(this.param);
+  }
+
+  /**
+   * 根据页数进行查询
+   */
+  onChangePage(page: number): void {
+    this.param.page = page;
+    this.reload();
+  }
+
+  /**
+   * 根据大小进行查询
+   */
+  onChangeSize(size: number): void {
+    this.param.size = size;
+    this.reload();
+  }
+
+  /**
+   * 根据名字进行查询
+   */
+  onQuery(): void {
+    this.param.name = this.formGroup.get('name').value;
+    this.reload();
+  }
 }

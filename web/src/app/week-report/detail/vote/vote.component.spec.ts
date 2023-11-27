@@ -1,14 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { VoteComponent } from './vote.component';
+import {RouterTestingModule} from "@angular/router/testing";
 
-describe('VoteComponent', () => {
+describe('对每周汇报进行投票 VoteComponent', () => {
   let component: VoteComponent;
   let fixture: ComponentFixture<VoteComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ VoteComponent ]
+      declarations: [ VoteComponent ],
+      imports: [
+        RouterTestingModule
+      ]
     })
     .compileComponents();
 

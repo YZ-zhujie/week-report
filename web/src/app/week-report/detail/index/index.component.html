@@ -1,11 +1,12 @@
 <div class="row">
   <div class="col-12">
-    <a class="btn btn-primary" routerLink="../">返回</a>
+    <a class="btn btn-primary" routerLink="../../">返回</a>
   </div>
 </div>
 
 <div class="row">
   <div class="col-12 text-right">
+    <button type="button" class="btn btn-primary mr-3" >生成本周总排名</button>
     <a class="btn btn-primary mr-3" routerLink="randomSelection">选人</a>
     <a class="btn btn-primary" routerLink="vote">投票</a>
   </div>
@@ -26,43 +27,15 @@
   </tr>
   </thead>
   <tbody>
-  <tr>
-    <td>1</td>
-    <td>wujifen</td>
-    <td>xxxx</td>
-    <td>xxxx</td>
-    <td>xxxx</td>
-    <td>是</td>
-    <td>正常</td>
-    <td>1</td>
-    <td>
-      <a class="text-primary mr-3">编辑</a>
-      <a class="text-danger mr-3">删除</a>
-    </td>
-  </tr>
-  <tr>
-    <td>1</td>
-    <td>wujifen</td>
-    <td>xxxx</td>
-    <td>xxxx</td>
-    <td>xxxx</td>
-    <td>是</td>
-    <td>请假</td>
-    <td>3</td>
-    <td>
-      <a class="text-primary mr-3">编辑</a>
-      <a class="text-danger mr-3">删除</a>
-    </td>
-  </tr>
-  <tr>
-    <td>1</td>
-    <td>wujifen</td>
-    <td>xxxx</td>
-    <td>xxxx</td>
-    <td>xxxx</td>
-    <td>否</td>
-    <td>未参与</td>
-    <td>2</td>
+  <tr *ngFor="let context of weekReport?.content; index as index">
+    <td>{{ index + 1 }}</td>
+    <td>{{ context?.user?.name }}</td>
+    <td>{{ context?.lastStudyPlan }}</td>
+    <td>{{ context?.finishStatus }}</td>
+    <td>{{ context?.nextStudyPlan }}</td>
+    <td>{{ context?.random }}</td>
+    <td>{{ context?.isAttend }}</td>
+    <td>{{ context?.rank }}</td>
     <td>
       <a class="text-primary mr-3">编辑</a>
       <a class="text-danger mr-3">删除</a>

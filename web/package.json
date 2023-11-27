@@ -34,6 +34,7 @@
     "bootstrap-icons": "1.10.5",
     "jquery": "3.5.1",
     "lodash": "4.17.21",
+    "ng-zorro-antd": "^15.1.0",
     "ngx-device-detector": "5.0.1",
     "popper.js": "1.16.1",
     "rxjs": "7.8.0",

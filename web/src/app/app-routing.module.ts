@@ -25,7 +25,7 @@ const routes: Routes = [
         loadChildren: () => import('./week-report/week-report.module').then(m => m.WeekReportModule)
       },
       {
-        path: 'weekReport/detail',
+        path: 'weekReport/detail/:id',
         loadChildren: () => import('./week-report/detail/detail.module').then(m => m.DetailModule)
       },
       {

@@ -1,0 +1,6 @@
+<nz-select nzSize="large" nzShowSearch nzAllowClear nzMode="multiple" [compareWith]="compareFn"
+           [formControl]="roleSelect" (nzOnSearch)="onSearch($event)">
+  <nz-option nzCustomContent *ngFor="let role of roles" [nzLabel]="role.name" [nzValue]="role">
+    {{role?.name}}
+  </nz-option>
+</nz-select>
