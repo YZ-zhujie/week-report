@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import {Injectable} from '@angular/core';
 import {HttpClient, HttpHeaders} from "@angular/common/http";
 import {Router} from "@angular/router";
 import {map, Observable, ReplaySubject, tap} from "rxjs";
@@ -23,7 +23,8 @@ interface UserStatus extends Store<User> {
 @Injectable({
   providedIn: 'root'
 })
-export class UserService extends  Store<UserStatus>{
+export class UserService extends Store<UserStatus> {
+  public currentLoginUser: User;
 
   static pageData(status: UserStatus): Page<User> {
     return status.pageData;
@@ -44,11 +45,12 @@ export class UserService extends  Store<UserStatus>{
   currentLoginUser$ = new ReplaySubject<User>(1);
 
   setCurrentLoginUser(user: User): void {
+    this.currentLoginUser = user;
     this.currentLoginUser$.next(user);
   }
 
   getCurrentLoginUser$(): Observable<User> {
-    return this.currentLoginUser$
+    return this.currentLoginUser$;
   }
 
 
@@ -93,7 +95,7 @@ export class UserService extends  Store<UserStatus>{
    * @return Page<User>
    */
   @Action()
-  pageDataAction(param: {page: number; size: number; name?: string}): Observable<Page<User>>{
+  pageDataAction(param: { page: number; size: number; name?: string }): Observable<Page<User>> {
     Assert.isNumber(param.size, 'size 类型不正确');
     Assert.isNumber(param.page, 'page 类型不正确');
     // 获取当前的状态
