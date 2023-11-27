@@ -6,7 +6,11 @@ import {User} from "../entity/user";
 import {generatePage} from "@yunzhi/ng-common";
 import {Role} from "../entity/role";
 
-export class UserApi implements MockApiInterface{
+export const roles = [
+  'role_admin', 'role_user', 'role_old_user'
+];
+
+export class UserApi implements MockApiInterface {
 
   private sessionKey = 'currentLoginUser';
 
@@ -22,9 +26,7 @@ export class UserApi implements MockApiInterface{
    * 模拟角色名称
    * @private
    */
-  private roles = [
-    'role_admin', 'role_user', 'role_old_user'
-  ];
+
 
   getInjectors(): ApiInjector[] {
     return [
@@ -38,7 +40,7 @@ export class UserApi implements MockApiInterface{
             const xAuthToken = options.headers.get('x-auth-token');
             if (xAuthToken === null) {
               return new Observable<HttpErrorResponse>(subscriber => {
-                subscriber.error(new HttpErrorResponse({ status: 401 }));
+                subscriber.error(new HttpErrorResponse({status: 401}));
                 subscriber.complete();
               });
             } else {
@@ -62,7 +64,7 @@ export class UserApi implements MockApiInterface{
               return user;
             } else {
               return new Observable<HttpErrorResponse>(subscriber => {
-                subscriber.error(new HttpErrorResponse({ status: 401 }));
+                subscriber.error(new HttpErrorResponse({status: 401}));
                 subscriber.complete();
               });
             }
@@ -106,7 +108,7 @@ export class UserApi implements MockApiInterface{
               states: randomBoolean(),
               role: {
                 id: randomNumber(),
-                name: randomString(this.roles[Math.floor(Math.random() * this.roles.length)])
+                name: randomString(roles[Math.floor(Math.random() * roles.length)])
               } as Role
             } as User;
           });
