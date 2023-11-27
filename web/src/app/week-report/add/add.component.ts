@@ -36,9 +36,11 @@ export class AddComponent extends BaseComponent implements OnInit{
     this.weekReportService.addAction(weekReport).subscribe({
       next: () => {
         this.commonService.success(() => {
+          this.onClose();
         }, '创建成功');
       }, error: (err) => {
         this.commonService.error(() => {
+          this.onClose();
         }, "", "创建失败", err);
       }
     });
