@@ -1,14 +1,18 @@
 package com.mengyunzhi.weekReport.controller;
 
 import com.fasterxml.jackson.annotation.JsonView;
+import com.mengyunzhi.weekReport.dto.UserDto;
 import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.service.UserService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.SortDefault;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.logout.SecurityContextLogoutHandler;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -29,7 +33,7 @@ public class UserController {
         return this.userService.findByUsername(principal.getName());
     }
 
-    @GetMapping("getCurrentLoginUser")
+    @GetMapping("currentLoginUser")
     public User getCurrentLoginUser() {
         Optional<User> user = this.userService.getCurrentLoginUser();
         if (user.isPresent()) {
@@ -47,5 +51,44 @@ public class UserController {
         if (authentication != null) {
             new SecurityContextLogoutHandler().logout(request, response, authentication);
         }
+    }
+
+    @GetMapping("page")
+    @JsonView(PageJsonView.class)
+    Page<User> page(@SortDefault.SortDefaults(@SortDefault(sort = "id", direction = Sort.Direction.DESC))
+                    Pageable pageable, @RequestParam(defaultValue = "") String name) {
+        return this.userService.page(name, pageable);
+    }
+
+    @PostMapping()
+    User save(@RequestBody UserDto.SaveRequest request) {
+        return this.userService.save(request);
+    }
+
+    @GetMapping("{id}")
+    @JsonView(GetByIdJsonView.class)
+    User getById(@PathVariable Long id) {
+        return this.userService.getById(id);
+    }
+
+    @PutMapping("{id}")
+    User update(@PathVariable Long id, @RequestBody UserDto.UpdateRequest updateRequest) {
+        return this.userService.update(id, updateRequest);
+    }
+
+    @DeleteMapping("{id}")
+    void delete(@PathVariable Long id) {
+        this.userService.delete(id);
+    }
+
+    @PutMapping("resetPassword/{id}")
+    String resetPassword(@PathVariable Long id) {
+        return this.userService.resetPassword(id);
+    }
+
+    interface PageJsonView {
+    }
+
+    interface GetByIdJsonView extends User.ContactPhoneJsonView {
     }
 }

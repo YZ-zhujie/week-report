@@ -1,6 +1,9 @@
 package com.mengyunzhi.weekReport.service;
 
+import com.mengyunzhi.weekReport.dto.UserDto;
 import com.mengyunzhi.weekReport.entity.User;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.Optional;
 
@@ -11,4 +14,14 @@ public interface UserService {
     Optional<User> getCurrentLoginUser();
 
     User getById(Long id);
+
+    User save(UserDto.SaveRequest request);
+
+    User update(Long id, UserDto.UpdateRequest updateRequest);
+
+    void delete(Long id);
+
+    Page<User> page(String name, Pageable pageable);
+
+    String resetPassword(Long id);
 }

@@ -1,6 +1,7 @@
 package com.mengyunzhi.weekReport.entity;
 
 import com.fasterxml.jackson.annotation.JsonView;
+import io.swagger.annotations.ApiModelProperty;
 import lombok.Getter;
 import org.hibernate.annotations.SQLDelete;
 import org.springframework.security.core.GrantedAuthority;
@@ -22,17 +23,39 @@ public class User extends BaseEntity<Long> implements UserDetails {
     public static String ROLE_ADMIN = "role_admin";
     public static String ROLE_USER = "role_user";
 
+    private String name;
+
     private String username;
 
     @JsonView(PasswordJsonView.class)
     private String password;
-
 
     @Getter
     private static PasswordEncoder passwordEncoder;
 
     @ManyToOne
     private Role role;
+
+    @JsonView(ContactPhoneJsonView.class)
+    private String contactPhone;
+
+    private Boolean status = true;
+
+    public String getContactPhone() {
+        return contactPhone;
+    }
+
+    public void setContactPhone(String contactPhone) {
+        this.contactPhone = contactPhone;
+    }
+
+    public Boolean getStatus() {
+        return status;
+    }
+
+    public void setStatus(Boolean status) {
+        this.status = status;
+    }
 
     public static void setPasswordEncoder(PasswordEncoder passwordEncoder) {
         User.passwordEncoder = passwordEncoder;
@@ -91,9 +114,27 @@ public class User extends BaseEntity<Long> implements UserDetails {
         return role;
     }
 
+    public String getDirtyContactPhone() {
+        if (null == this.contactPhone || "".equals(this.contactPhone)) {
+            return "";
+        } else {
+            return this.contactPhone.replaceAll("(\\d{3})\\d{4}(\\d{3})", "$1****$2");
+        }
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
     public void setRole(Role role) {
         this.role = role;
     }
 
     private interface PasswordJsonView {}
+
+    public static interface ContactPhoneJsonView {}
 }

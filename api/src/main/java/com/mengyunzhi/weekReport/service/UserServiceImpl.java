@@ -1,26 +1,39 @@
 package com.mengyunzhi.weekReport.service;
 
+import com.mengyunzhi.weekReport.dto.UserDto;
 import com.mengyunzhi.weekReport.entity.User;
+import com.mengyunzhi.weekReport.repository.RoleRepository;
 import com.mengyunzhi.weekReport.repository.UserRepository;
+import net.bytebuddy.utility.RandomString;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.parameters.P;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.util.Assert;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 
 import javax.persistence.EntityNotFoundException;
 import java.util.Optional;
+import java.util.Random;
 
 @Service
 public class UserServiceImpl implements UserService, UserDetailsService {
     private final UserRepository userRepository;
+    private final RoleRepository roleRepository;
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public UserServiceImpl(UserRepository userRepository) {
+    public UserServiceImpl(UserRepository userRepository, RoleRepository roleRepository) {
         this.userRepository = userRepository;
+        this.roleRepository = roleRepository;
     }
 
     @Override
@@ -60,4 +73,54 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         return this.userRepository.findById(id).orElseThrow(EntityNotFoundException::new);
     }
 
+    @Override
+    public User save(UserDto.SaveRequest request) {
+        Assert.notNull(request.getName(), "name 不能为空");
+        Assert.notNull(request.getContactPhone(), "contactPhone 不能为空");
+        Assert.notNull(request.getRole(), "role 不能为空");
+        Assert.notNull(request.getUsername(), "username 不能为空");
+
+        User user = new User();
+        // 默认密码
+        user.setPassword("yunzhi");
+        user.setRole(this.roleRepository.findById(request.getRole().getId()).orElseThrow(EntityNotFoundException::new));
+        user.setUsername(request.getUsername());
+        user.setName(request.getName());
+        user.setContactPhone(request.getContactPhone());
+        return this.userRepository.save(user);
+    }
+
+    @Override
+    public User update(Long id, UserDto.UpdateRequest updateRequest) {
+        Assert.notNull(updateRequest.getName(), "name 不能为空");
+        Assert.notNull(updateRequest.getContactPhone(), "contactPhone 不能为空");
+        Assert.notNull(updateRequest.getRole(), "role 不能为空");
+        Assert.notNull(updateRequest.getUsername(), "username 不能为空");
+        User user = this.getById(id);
+
+        user.setRole(this.roleRepository.findById(updateRequest.getRole().getId()).orElseThrow(EntityNotFoundException::new));
+        user.setUsername(updateRequest.getUsername());
+        user.setName(updateRequest.getName());
+        user.setContactPhone(updateRequest.getContactPhone());
+        return this.userRepository.save(user);
+    }
+
+    @Override
+    public void delete(Long id) {
+        this.userRepository.deleteById(id);
+    }
+
+    @Override
+    public Page<User> page(String name, Pageable pageable) {
+        return this.userRepository.getAll(name, pageable);
+    }
+
+    @Override
+    public String resetPassword(Long id) {
+        User user = this.getById(id);
+        String password = RandomString.make(6);
+        user.setPassword(password);
+        this.userRepository.save(user);
+        return password;
+    }
 }
