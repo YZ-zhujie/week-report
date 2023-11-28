@@ -34,7 +34,7 @@
     <td>{{ user.status ? "冻结" : "解冻 " }}</td>
     <td>
       <a class="text-primary mr-3" routerLink="edit/{{user.id}}">编辑</a>
-      <a class="text-danger mr-3">删除</a>
+      <a class="text-danger mr-3" (click)="delete(user.name, user.id)">删除</a>
       <a class="text-dark mr-3" (click)="resetPassword(user.id)">重置密码</a>
     </td>
   </tr>

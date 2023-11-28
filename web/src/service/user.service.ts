@@ -175,4 +175,16 @@ export class UserService extends Store<UserStatus> {
       this.next(state);
     }));
   }
+
+  @Action()
+  deleteAction(id: number): Observable<void> {
+    Assert.isNumber(id, 'id类型不正确');
+    return this.httpClient.delete<void>(`/user/${id}`).pipe(tap(() => {
+      const state = this.getState();
+      state.pageData.content = state.pageData.content.filter(user => user.id !== id);
+      this.next(state);
+
+     // this.pageDataAction(state.httpParams);
+    }));
+  }
 }
