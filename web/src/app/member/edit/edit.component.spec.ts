@@ -7,7 +7,7 @@ import {HttpClientTestingModule} from "@angular/common/http/testing";
 import {RoleModule} from "../../role/role.module";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 
-describe('EditComponent', () => {
+describe('member -> EditComponent', () => {
   let component: EditComponent;
   let fixture: ComponentFixture<EditComponent>;
 
