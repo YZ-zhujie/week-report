@@ -38,6 +38,18 @@ export class IndexComponent extends BaseComponent implements OnInit {
       });
   }
 
+  delete(name: string, id: number): void {
+    this.commonService.confirm(() => {
+      this.userService.deleteAction(id).subscribe(() => {
+        this.commonService.success(() => {
+        }, '删除成功');
+      }, error => {
+        this.commonService.error(() => {
+        }, '删除失败' + error)
+      });
+    }, '是否删除' + name);
+  }
+
   /**
    * 请求Page<Project>数据
    */

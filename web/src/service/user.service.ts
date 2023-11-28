@@ -147,8 +147,8 @@ export class UserService extends Store<UserStatus> {
     Assert.isNumber(id, 'id类型不正确');
     return this.httpClient.get<User>(`/user/${id}`).pipe(tap(data => {
       const state = this.getState();
-
       state.getById = data as User;
+
       this.next(state);
     }))
   }
@@ -165,14 +165,27 @@ export class UserService extends Store<UserStatus> {
     user = user as User;
     return this.httpClient.put<User>(`/user/${id}`, user).pipe(tap(value => {
       const state = this.getState();
-
       user = _.find(state.pageData.content, {id}) as User;
       if (user) {
         user.name = value.name;
         user.role = value.role;
         user.name = value.name;
       }
+
       this.next(state);
+      this.pageDataAction(state.httpParams);
+    }));
+  }
+
+  @Action()
+  deleteAction(id: number): Observable<void> {
+    Assert.isNumber(id, 'id类型不正确');
+    return this.httpClient.delete<void>(`/user/${id}`).pipe(tap(() => {
+      const state = this.getState();
+      state.pageData.content = state.pageData.content.filter(user => user.id !== id);
+      this.next(state);
+
+      this.pageDataAction(state.httpParams);
     }));
   }
 }

@@ -160,7 +160,11 @@ export class UserApi implements MockApiInterface {
             status: true,
             role: user.role
           } as User
-        },
+        }
+      },
+      {
+        url: '/user/(\\d+)',
+        method: 'DELETE',
       }
     ];
   }
