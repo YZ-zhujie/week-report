@@ -17,7 +17,7 @@ export class DialogEntryComponent implements OnDestroy, OnInit {
       closeOnNavigation: true,
       disableClose: true
     });
-
+    
     // 手动注入ActivatedRoute
     const component = this.dialogRef.componentInstance as any;
     for (const key in component) {

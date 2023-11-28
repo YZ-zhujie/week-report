@@ -16,7 +16,23 @@ export class RoleApi implements MockApiInterface {
         result: (urlMatch: string[], options: RequestOptions) => {
           const param = options.params as HttpParams;
           const name = param.get('name') ? param.get('name') : '';
-          return this.getRoles(3, name);
+          return[
+            {
+              id: 1,
+              name: 'role_admin',
+              weight: 5,
+            },
+            {
+              id: 2,
+              name: 'role_old_user',
+              weight: 3,
+            },
+            {
+              id: 3,
+              name: 'role_user',
+              weight: 2,
+            },
+          ] as Role[];
         }
       }
     ]
