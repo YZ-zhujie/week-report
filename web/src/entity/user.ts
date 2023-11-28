@@ -17,7 +17,6 @@ export interface User {
   password: string;
   /*角色*/
   role: Role
-  
   /** 状态*/
-  states: boolean;
+  status: boolean;
 }

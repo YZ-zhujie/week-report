@@ -5,6 +5,7 @@ import {RouterTestingModule} from "@angular/router/testing";
 import {HttpClientTestingModule} from "@angular/common/http/testing";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {NzDatePickerModule} from "ng-zorro-antd/date-picker";
+import {PipeModule} from "../../../share/pipe/pipe.module";
 
 describe('weekReport->AddComponent', () => {
   let component: AddComponent;
@@ -18,7 +19,8 @@ describe('weekReport->AddComponent', () => {
         HttpClientTestingModule,
         ReactiveFormsModule,
         FormsModule,
-        NzDatePickerModule
+        NzDatePickerModule,
+        PipeModule
       ]
     })
     .compileComponents();

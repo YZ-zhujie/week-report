@@ -6,6 +6,7 @@ import {User} from "../entity/user";
 import {Action, Store} from "@tethys/store";
 import {Page} from "@yunzhi/ng-common";
 import {Assert} from '@yunzhi/utils';
+import {Role} from "../entity/role";
 
 
 /**
@@ -112,5 +113,26 @@ export class UserService extends Store<UserStatus> {
         // 更新最新数据
         this.next(state);
       }));
+  }
+
+  @Action()
+  addAction(user: {name: string, username: string, contactPhone: string, role: Role}): Observable<User> {
+    Assert.isNotNullOrUndefined(user.name);
+    Assert.isNotNullOrUndefined(user.username);
+    Assert.isNotNullOrUndefined(user.contactPhone);
+    Assert.isNotNullOrUndefined(user.role);
+
+    user = user as User;
+    return this.httpClient.post<User>('/user', user).pipe(tap(value => {
+      const state = this.getState();
+      state.pageData.content.unshift(value as User);
+
+      this.next(state);
+    }));
+  }
+
+  resetPassword(id: number): Observable<string> {
+    Assert.isNumber(id, 'id类型不正确');
+    return this.httpClient.put<string>(`/user/resetPassword/${id}`, {})
   }
 }

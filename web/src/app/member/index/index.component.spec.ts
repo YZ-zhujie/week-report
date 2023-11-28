@@ -6,6 +6,7 @@ import {HttpClientTestingModule} from "@angular/common/http/testing";
 import {ActivatedRoute} from "@angular/router";
 import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
 import {ReactiveFormsModule} from "@angular/forms";
+import {PipeModule} from "../../../share/pipe/pipe.module";
 
 describe('member->IndexComponent', () => {
   let component: IndexComponent;
@@ -19,7 +20,8 @@ describe('member->IndexComponent', () => {
         HttpClientTestingModule,
         YzSizeModule,
         YzPageModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        PipeModule
       ]
     })
     .compileComponents();
