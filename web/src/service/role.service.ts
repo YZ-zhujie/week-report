@@ -9,10 +9,10 @@ import {Role} from "../entity/role";
 export class RoleService {
 
   constructor(private httpClient: HttpClient) {
-  
+
   }
-  
-  getAll(name?: string): Observable<Role[]> {
-    return this.httpClient.get<Role[]>('/role/getAll', {params: {name}});
+
+  getAll(): Observable<Role[]> {
+    return this.httpClient.get<Role[]>('/role/getAll');
   }
 }

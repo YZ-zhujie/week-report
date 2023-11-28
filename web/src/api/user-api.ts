@@ -105,15 +105,35 @@ export class UserApi implements MockApiInterface {
               dirtyContactPhone: randomString('181****0000'),
               username: randomString('0304210123'),
               password: randomString('yunzhi'),
-              states: randomBoolean(),
+              status: randomBoolean(),
               role: {
                 id: randomNumber(),
-                name: randomString(roles[Math.floor(Math.random() * roles.length)])
+                name: roles[Math.floor(Math.random() * roles.length)]
               } as Role
             } as User;
           });
         }
       },
+      {
+        method: 'POST',
+        url: '/user',
+        result: (urlMatcher: any, options: {body: {name: string, username: string, contactPhone: string}}) => {
+          const user = options.body as User;
+          return {
+            id: randomNumber(10),
+            name: user.name,
+            username: user.username,
+            dirtyContactPhone: '181****0000',
+            status: true,
+            role: user.role
+          } as User
+        }
+      },
+      {
+        url: '/user/resetPassword/(\\d+)',
+        method: 'PUT',
+        result: randomString('', 6)
+      }
     ];
   }
 

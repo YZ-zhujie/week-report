@@ -30,12 +30,12 @@
     <td>{{ user.name }}</td>
     <td>{{ user.username }}</td>
     <td>{{ user.dirtyContactPhone }}</td>
-    <td>{{ user.role.name }}</td>
-    <td>{{ user.states ? "冻结" : "解冻 " }}</td>
+    <td>{{ user.role.name | role }}</td>
+    <td>{{ user.status ? "冻结" : "解冻 " }}</td>
     <td>
       <a class="text-primary mr-3">编辑</a>
       <a class="text-danger mr-3">删除</a>
-      <a class="text-dark mr-3">重置密码</a>
+      <a class="text-dark mr-3" (click)="resetPassword(user.id)">重置密码</a>
     </td>
   </tr>
   </tbody>
