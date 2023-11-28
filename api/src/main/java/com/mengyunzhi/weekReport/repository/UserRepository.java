@@ -1,11 +1,23 @@
 package com.mengyunzhi.weekReport.repository;
 
 import com.mengyunzhi.weekReport.entity.User;
+import com.mengyunzhi.weekReport.repository.specs.UserSpecs;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.PagingAndSortingRepository;
+import org.springframework.util.Assert;
 
+import javax.validation.constraints.NotNull;
 import java.util.Optional;
 
 public interface UserRepository extends PagingAndSortingRepository<User, Long>, JpaSpecificationExecutor<User> {
     Optional<User> findByUsernameAndDeletedIsFalse(String username);
+
+    default Page<User> getAll(String name, @NotNull Pageable pageable) {
+        Assert.notNull(pageable, "pageable不能为null");
+        Specification<User> specification = UserSpecs.containingName(name);
+        return this.findAll(specification, pageable);
+    }
 }
