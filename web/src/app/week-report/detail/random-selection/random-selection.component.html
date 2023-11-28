@@ -4,36 +4,67 @@
   </ol>
 </nav>
 
-<form>
+<form *ngIf="contexts" [formGroup]="formGroup">
   <div class="form-group row">
-    <label class="col-4 text-right col-form-label">一共有:</label>
-    <div class="col-sm-4 ">
-      14为新成员
+    <div class="col-12 text-center">
+      <h3>一共有<b>{{contexts.length}}</b>人  其中：老生<b>{{this.oldMember.length}}</b>人、新生有<b>{{this.newMember.length}}</b>人</h3>
     </div>
   </div>
   <div class="form-group row">
     <label class="col-4 text-right col-form-label"><code>*</code>选择角色:</label>
     <div class="col-sm-4 ">
-      <app-role-select></app-role-select>
+      <app-role-select formControlName="roles"></app-role-select>
     </div>
   </div>
   <div class="form-group row">
     <label class="col-4 text-right col-form-label">你随机选取多少人:</label>
     <div class="col-sm-4 ">
-      <input type="number" class="form-control" />
-    </div>
-  </div>
-  <div class="form-group row">
-    <div class="offset-sm-4">
-      <button type="submit" class="btn btn-success">选人</button>
+      <input formControlName="numbers" type="number" class="form-control" />
     </div>
   </div>
   <hr/>
   <div class="form-group row ">
     <div class="col-12 text-right">
       <button type="button" class="btn btn-secondary mr-1" (click)="onClose()"><i class="bi bi-x"></i>关闭</button>
-      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i>确定</button>
+      <button type="button" class="btn btn-primary" (click)="spotCheck()"><i class="bi bi-check-lg"></i>抽查</button>
     </div>
   </div>
+
+  <div *ngIf="showYzModal">
+    <div class="modal fade show bd-example-modal-md" tabindex="-1" style="display: block; padding-right: 15px; ">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-md"
+           role="document"
+           [ngStyle]="{'max-width': '30%'}">
+        <div class="modal-content">
+          <div class="mt-3 ml-3"><h4>总共抽取了<b>{{rolesMember.length | json }}</b>人分别是：</h4> </div>
+          <table class="table table-borderless mt-3">
+            <thead>
+            <tr class="text-center">
+              <th scope="col">序号</th>
+              <th >姓名</th>
+              <th >学号</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr class="text-center" *ngFor="let roleMember of rolesMember; index as i">
+              <th scope="row">{{i + 1}}</th>
+              <td>{{roleMember.user.name}}</td>
+              <td>{{roleMember.user.username}}</td>
+            </tr>
+            </tbody>
+          </table>
+          <hr/>
+          <div class="form-group row ">
+            <div class="col-12 text-right">
+              <button type="button" class="btn btn-secondary mr-1" (click)="onClose()"><i class="bi bi-x"></i>关闭</button>
+              <button type="button" class="btn btn-primary" ><i class="bi bi-check-lg"></i>确定</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+  </div>
 </form>
+
 

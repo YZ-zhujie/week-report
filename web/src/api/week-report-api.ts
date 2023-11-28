@@ -43,6 +43,15 @@ export class WeekReportApi implements MockApiInterface{
         }
       },
       {
+        method: 'GET',
+        url: '/weekReport/getContext/(\\d+)',
+        result: (urlMatches: any) => {
+          const id = +urlMatches[1];
+          Assert.isTrue(Number.isInteger(id), 'id must be number');
+          return this.getContext();
+        }
+      },
+      {
         method: 'POST',
         url: '/weekReport',
         result: (urlMatches: any, options: {body: {reportTime: number | null }}) => {
@@ -66,12 +75,26 @@ export class WeekReportApi implements MockApiInterface{
       dirtyContactPhone: randomString('181****0000'),
       username: randomString('0304210123'),
       password: randomString('yunzhi'),
-      role: {
-        id: randomNumber(),
-        name: randomString()
-      } as Role
+      role: this.getRole[randomNumber(3)]
     } as User;
   }
+  getRole=  [
+    {
+      id: 1,
+      name: '管理员',
+      weight: 5,
+    },
+    {
+      id: 2,
+      name: '老生',
+      weight: 3,
+    },
+    {
+      id: 3,
+      name: '新生',
+      weight: 2,
+    },
+  ] as Role[];
 
   getAllUsers(){
     const users = [];
@@ -95,9 +118,9 @@ export class WeekReportApi implements MockApiInterface{
 
   getContext(){
     const contexts = [];
-    const studyPlans = ['学习php', '学习html', '学习python', '牙科系统', '周汇报系统'];
+    const studyPlans = ['学习php', '学习html', '学习python', '周汇报系统'];
     const finish = ['按计划完成', '超计划完成', '落后计划'];
-    for(let i = 1; i < 10; i++){
+    for(let i = 1; i <= 10; i++){
       const context = {
         id: i,
         user: this.getCurrentUser(),

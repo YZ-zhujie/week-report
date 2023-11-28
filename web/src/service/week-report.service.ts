@@ -5,6 +5,7 @@ import {Action, Store} from '@tethys/store';
 import {Observable, tap} from "rxjs";
 import {Assert} from "@yunzhi/utils";
 import {HttpClient} from "@angular/common/http";
+import {Context} from "../entity/context";
 
 /**
  * 周汇报管理存储状态
@@ -13,6 +14,7 @@ interface WeekReportStatus extends Store<WeekReport> {
   pageData: Page<WeekReport>;
   httpParams: { page: number, size: number, name?: string };
   getById: WeekReport;
+  getContextById: Context[];
 }
 @Injectable({
   providedIn: 'root'
@@ -28,6 +30,10 @@ export class WeekReportService extends Store<WeekReportStatus>{
 
   static pageData(state: WeekReportStatus): Page<WeekReport> {
     return state.pageData;
+  }
+  
+  static getContextById(status: WeekReportStatus): Context[] {
+    return status.getContextById;
   }
 
   /**
@@ -53,6 +59,20 @@ export class WeekReportService extends Store<WeekReportStatus>{
   @Action()
   getById(id: number): Observable<WeekReport> {
     return this.httpClient.get<WeekReport>(`/weekReport/${id}`);
+  }
+  
+  @Action()
+  getContextById(id: number): Observable<Context[]> {
+    return this.httpClient.get<Context[]>(`/weekReport/getContext/${id}`).pipe(tap(
+      data => {
+        Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
+        
+        const state = this.getState();
+        state.getContextById = data as Context[];
+        
+        this.next(state);
+      }
+    ))
   }
 
   @Action()

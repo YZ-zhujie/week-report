@@ -33,7 +33,6 @@ export class RoleSelectComponent implements OnInit, ControlValueAccessor {
     this.searchOnChange.subscribe((name) => {
       this.roleService.getAll(name).subscribe((value => {
         this.roles = value as Role[];
-        console.log('va',this.roles);
       }));
     });
   }

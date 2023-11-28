@@ -3,10 +3,10 @@ import {BaseComponent} from "../../../../share/component/base-component";
 import {ActivatedRoute, Route} from "@angular/router";
 import {filter, map} from "rxjs";
 import {WeekReportService} from "../../../../service/week-report.service";
-import {WeekReport} from "../../../../entity/week-report";
+import {Context} from "../../../../entity/context";
 
 /**
- * 周汇报详情的index组件
+ * 内容index组件
  */
 @Component({
   selector: 'app-index',
@@ -14,8 +14,8 @@ import {WeekReport} from "../../../../entity/week-report";
   styleUrls: ['./index.component.css']
 })
 export class IndexComponent extends BaseComponent implements OnInit{
-
-  weekReport: WeekReport;
+  
+  contexts: Context[];
   constructor(private route: ActivatedRoute,
               private weekReportService: WeekReportService) {
     super();
@@ -24,9 +24,9 @@ export class IndexComponent extends BaseComponent implements OnInit{
   ngOnInit(): void {
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
       .subscribe(id => {
-        this.weekReportService.getById(id)
+        this.weekReportService.getContextById(id)
           .subscribe(data => {
-            this.weekReport = data;
+            this.contexts = data;
           })
       });
   }
