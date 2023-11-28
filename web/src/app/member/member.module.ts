@@ -10,6 +10,7 @@ import {NzDatePickerModule} from "ng-zorro-antd/date-picker";
 import {DialogEntryModule} from "../../common/dialog-entry/dialog-entry.module";
 import {PipeModule} from "../../share/pipe/pipe.module";
 import {RoleModule} from "../role/role.module";
+import { EditComponent } from './edit/edit.component';
 
 /**
  * 成员模块
@@ -17,7 +18,8 @@ import {RoleModule} from "../role/role.module";
 @NgModule({
   declarations: [
     IndexComponent,
-    AddComponent
+    AddComponent,
+    EditComponent
   ],
   imports: [
     CommonModule,

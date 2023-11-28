@@ -14,6 +14,19 @@ export class UserApi implements MockApiInterface {
 
   private sessionKey = 'currentLoginUser';
 
+  getOneUser(): User {
+    return {
+      id: randomNumber(10),
+      username: randomString('userName', 4),
+      name: randomString('name', 4),
+      contactPhone: '13800138000',
+      role: {
+        id: randomNumber(3) + 1 ,
+        name: roles[Math.floor(Math.random() * roles.length)]
+      }
+    } as User;
+  }
+
   /**
    * 模拟成员
    * @private
@@ -21,12 +34,6 @@ export class UserApi implements MockApiInterface {
   private names = [
     '潘老师', '吴季分', '柯晓彬', '祝杰'
   ];
-
-  /**
-   * 模拟角色名称
-   * @private
-   */
-
 
   getInjectors(): ApiInjector[] {
     return [
@@ -133,6 +140,27 @@ export class UserApi implements MockApiInterface {
         url: '/user/resetPassword/(\\d+)',
         method: 'PUT',
         result: randomString('', 6)
+      },
+      {
+        url: '/user/(\\d+)',
+        method: 'GET',
+        result: this.getOneUser()
+      },
+      {
+        url: '/user/(\\d+)',
+        method:  'PUT',
+        result: (urlMatcher: string[], options: {body: {name: string, username: string, contactPhone: string}}) => {
+          const user = options.body as User;
+          const id = +urlMatcher[1];
+          return {
+            id,
+            name: user.name,
+            username: user.username,
+            dirtyContactPhone: '181****0000',
+            status: true,
+            role: user.role
+          } as User
+        },
       }
     ];
   }

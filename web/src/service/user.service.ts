@@ -7,6 +7,8 @@ import {Action, Store} from "@tethys/store";
 import {Page} from "@yunzhi/ng-common";
 import {Assert} from '@yunzhi/utils';
 import {Role} from "../entity/role";
+import {UntypedFormArray} from "@angular/forms";
+import * as _ from "lodash";
 
 
 /**
@@ -29,6 +31,10 @@ export class UserService extends Store<UserStatus> {
 
   static pageData(status: UserStatus): Page<User> {
     return status.pageData;
+  }
+
+  static getById(status: UserStatus): User {
+    return status.getById;
   }
 
   constructor(private httpClient: HttpClient,
@@ -134,5 +140,39 @@ export class UserService extends Store<UserStatus> {
   resetPassword(id: number): Observable<string> {
     Assert.isNumber(id, 'id类型不正确');
     return this.httpClient.put<string>(`/user/resetPassword/${id}`, {})
+  }
+
+  @Action()
+  getById(id: number): Observable<User> {
+    Assert.isNumber(id, 'id类型不正确');
+    return this.httpClient.get<User>(`/user/${id}`).pipe(tap(data => {
+      const state = this.getState();
+
+      state.getById = data as User;
+      this.next(state);
+    }))
+  }
+
+
+  @Action()
+  updateAction(id: number, user: {name: string, username: string, contactPhone: string, role: Role}): Observable<User> {
+    Assert.isNumber(id, 'id类型不正确');
+    Assert.isNotNullOrUndefined(user.name);
+    Assert.isNotNullOrUndefined(user.username);
+    Assert.isNotNullOrUndefined(user.contactPhone);
+    Assert.isNotNullOrUndefined(user.role);
+
+    user = user as User;
+    return this.httpClient.put<User>(`/user/${id}`, user).pipe(tap(value => {
+      const state = this.getState();
+
+      user = _.find(state.pageData.content, {id}) as User;
+      if (user) {
+        user.name = value.name;
+        user.role = value.role;
+        user.name = value.name;
+      }
+      this.next(state);
+    }));
   }
 }
