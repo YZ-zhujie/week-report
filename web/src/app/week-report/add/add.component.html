@@ -6,9 +6,9 @@
 
 <form (ngSubmit)="onSubmit()">
   <div class="form-group row text-right">
-    <label class="col-4 col-form-label">汇报时间(选填)</label>
+    <label class="col-4 col-form-label"><code>*</code>汇报时间</label>
     <div class="col-4">
-      <input type="date" class="form-control" [formControl]="reportTime">
+      <nz-date-picker  [formControl]="reportTime" nzFormat="yyyy-MM-dd"></nz-date-picker>
     </div>
   </div>
   <hr/>

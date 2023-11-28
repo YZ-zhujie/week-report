@@ -31,7 +31,7 @@ export class AddComponent extends BaseComponent implements OnInit{
 
   onSubmit() {
     const weekReport = {} as WeekReport;
-    weekReport.reportTime = this.reportTime.value as (null | number);
+    weekReport.reportTime = this.reportTime.value;
     console.log(weekReport);
     this.weekReportService.addAction(weekReport).subscribe({
       next: () => {

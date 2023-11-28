@@ -5,6 +5,7 @@ import {HttpClientTestingModule, HttpTestingController} from "@angular/common/ht
 import {NzSelectModule} from "ng-zorro-antd/select";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
+import {PipeModule} from "../../../share/pipe/pipe.module";
 
 describe('RoleSelectComponent', () => {
   let component: RoleSelectComponent;
@@ -18,7 +19,8 @@ describe('RoleSelectComponent', () => {
         ReactiveFormsModule,
         FormsModule,
         NzSelectModule,
-        BrowserAnimationsModule
+        BrowserAnimationsModule,
+        PipeModule
       ]
     })
     .compileComponents();

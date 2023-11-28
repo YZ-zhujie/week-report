@@ -5,9 +5,13 @@ import {WeekReportRoutingModule} from "./week-report-routing.module";
 import { IndexComponent } from './index/index.component';
 import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import { EditComponent } from './edit/edit.component';
 import { AddComponent } from './add/add.component';
 import {DialogEntryModule} from "../../common/dialog-entry/dialog-entry.module";
-
+import {NzDatePickerModule} from "ng-zorro-antd/date-picker";
+import { registerLocaleData } from '@angular/common';
+import zh from '@angular/common/locales/zh';
+registerLocaleData(zh);
 
 /**
  * 周汇报模块
@@ -15,6 +19,7 @@ import {DialogEntryModule} from "../../common/dialog-entry/dialog-entry.module";
 @NgModule({
   declarations: [
     IndexComponent,
+    EditComponent,
     AddComponent
   ],
   imports: [
@@ -25,7 +30,8 @@ import {DialogEntryModule} from "../../common/dialog-entry/dialog-entry.module";
     YzPageModule,
     FormsModule,
     ReactiveFormsModule,
-    DialogEntryModule
-  ]
+    DialogEntryModule,
+    NzDatePickerModule
+  ],
 })
 export class WeekReportModule { }

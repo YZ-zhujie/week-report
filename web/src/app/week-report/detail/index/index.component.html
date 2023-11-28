@@ -33,8 +33,8 @@
     <td>{{ context?.lastStudyPlan }}</td>
     <td>{{ context?.finishStatus }}</td>
     <td>{{ context?.nextStudyPlan }}</td>
-    <td>{{ context?.random }}</td>
-    <td>{{ context?.isAttend }}</td>
+    <td>{{ context?.random | trueOrFalse}}</td>
+    <td>{{ context?.isAttend | isAttend }}</td>
     <td>{{ context?.rank }}</td>
     <td>
       <a class="text-primary mr-3">编辑</a>

@@ -6,6 +6,8 @@ import {Observable, tap} from "rxjs";
 import {Assert} from "@yunzhi/utils";
 import {HttpClient} from "@angular/common/http";
 import {Context} from "../entity/context";
+import * as _ from 'lodash';
+
 
 /**
  * 周汇报管理存储状态
@@ -36,6 +38,10 @@ export class WeekReportService extends Store<WeekReportStatus>{
     return status.getContextById;
   }
 
+  static getById(status: WeekReportStatus): WeekReport {
+    return status.getById;
+  }
+
   /**
    * @Action 调用时会自动订阅返回的Observable
    * @Param payload 查询参数
@@ -58,7 +64,11 @@ export class WeekReportService extends Store<WeekReportStatus>{
 
   @Action()
   getById(id: number): Observable<WeekReport> {
-    return this.httpClient.get<WeekReport>(`/weekReport/${id}`);
+    const state = this.snapshot;
+    return this.httpClient.get<WeekReport>(`/weekReport/${id}`).pipe(tap(data => {
+      state.getById = data as WeekReport;
+      this.next(state);
+    }));
   }
   
   @Action()
@@ -88,5 +98,17 @@ export class WeekReportService extends Store<WeekReportStatus>{
         // this.pageAction(state.httpParams);
       })
     );
+  }
+
+  @Action()
+  updateAction( id: number, weekReport: WeekReport): Observable<WeekReport> {
+    Assert.isNumber(id, 'id类型不正确');
+    weekReport = weekReport as WeekReport;
+
+    return this.httpClient.put<WeekReport>(`/weekReport/${id}`, weekReport)
+      .pipe(tap(data =>{
+        const state = this.snapshot;
+        weekReport = _.find(state.pageData.content, {id});
+      }));
   }
 }

@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from "../../../../share/component/base-component";
-import {ActivatedRoute, Route} from "@angular/router";
+import {ActivatedRoute} from "@angular/router";
 import {filter, map} from "rxjs";
 import {WeekReportService} from "../../../../service/week-report.service";
 import {Context} from "../../../../entity/context";
@@ -13,9 +13,22 @@ import {Context} from "../../../../entity/context";
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css']
 })
-export class IndexComponent extends BaseComponent implements OnInit{
+export class IndexComponent extends BaseComponent implements OnInit {
+
   
   contexts: Context[];
+
+  // weekReport: WeekReport;
+
+  // 用分页获取详细内容
+  // pageData = new Page<WeekReport>();
+  // id: number;
+  // param = {
+  //   page: 0,
+  //   size: environment.size,
+  //   name: ''
+  // };
+
   constructor(private route: ActivatedRoute,
               private weekReportService: WeekReportService) {
     super();
@@ -30,5 +43,9 @@ export class IndexComponent extends BaseComponent implements OnInit{
           })
       });
   }
+
+  // reload(): void {
+  //   this.weekReportService.getContext(this.id, this.param);
+  // }
 
 }

@@ -1,7 +1,8 @@
 import {ApiInjector, MockApiInterface, RequestOptions} from "@yunzhi/ng-mock-api";
 import {HttpParams} from "@angular/common/http";
-import {randomBoolean, randomNumber, randomString} from "@yunzhi/utils";
-import { Role } from "src/entity/role";
+import {randomNumber} from "@yunzhi/utils";
+import {Role} from "src/entity/role";
+import {roles} from "./user-api";
 
 /**
  * 角色mockApi
@@ -18,17 +19,17 @@ export class RoleApi implements MockApiInterface {
           return[
             {
               id: 1,
-              name: '管理员',
+              name: 'role_admin',
               weight: 5,
             },
             {
               id: 2,
-              name: '老生',
+              name: 'role_old_user',
               weight: 3,
             },
             {
               id: 3,
-              name: '新生',
+              name: 'role_user',
               weight: 2,
             },
           ] as Role[];
@@ -36,18 +37,18 @@ export class RoleApi implements MockApiInterface {
       }
     ]
   }
-  
+
   getRoles(size: number, name?: string): Role[] {
-    const roles = new Array<Role>();
-    
+    const rs = new Array<Role>();
+
     for (let i = 0; i < size; i++) {
-      const role= {
+      const role = {
         id: i,
-        name: name ? randomString(name, 4) : randomString('', 4),
+        name: roles[i],
         weight: randomNumber(10),
       } as Role;
-      roles.push(role);
+      rs.push(role);
     }
-    return roles;
+    return rs;
   }
 }

@@ -3,7 +3,8 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { AddComponent } from './add.component';
 import {RouterTestingModule} from "@angular/router/testing";
 import {HttpClientTestingModule} from "@angular/common/http/testing";
-import {ReactiveFormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import {NzDatePickerModule} from "ng-zorro-antd/date-picker";
 
 describe('weekReport->AddComponent', () => {
   let component: AddComponent;
@@ -15,7 +16,9 @@ describe('weekReport->AddComponent', () => {
       imports: [
         RouterTestingModule,
         HttpClientTestingModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        FormsModule,
+        NzDatePickerModule
       ]
     })
     .compileComponents();
