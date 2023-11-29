@@ -34,18 +34,17 @@ export class EditComponent extends BaseComponent implements OnInit{
   }
 
     ngOnInit(): void {
-    //   this.route.params.subscribe(params => {
-    //     const id = params['contextId'];
-    //   //   this.contextService.getById(id).subscribe(data => {
-    //   //     Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
-    //   //
-    //   //     this.context = data as Context;
-    //   //     console.log(this.context)
-    //   //   });
-    //   // });
-    //   // this.initFormGroup();
-    //   // this.initDetail();
-    // });
+      this.route.params.subscribe(params => {
+        const id = params['contextId'];
+        this.contextService.getById(id).subscribe(data => {
+          Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
+
+          this.context = data as Context;
+          console.log(this.context)
+        });
+      });
+      this.initFormGroup();
+      this.initDetail();
     }
 
   onClose() {
@@ -61,7 +60,6 @@ export class EditComponent extends BaseComponent implements OnInit{
       nextStudyPlan: new FormControl<string>('', Validators.required),
       finishStatus: new FormControl<string>('')
     });
-    console.log('111');
   }
 
   /**
@@ -85,6 +83,5 @@ export class EditComponent extends BaseComponent implements OnInit{
     this.formGroup.get(this.key.lastStudyPlan).setValue(this.context.lastStudyPlan);
     this.formGroup.get(this.key.nextStudyPlan).setValue(this.context.nextStudyPlan);
     this.loadingDone = true;
-    console.log('2', this.formGroup.value)
   }
 }

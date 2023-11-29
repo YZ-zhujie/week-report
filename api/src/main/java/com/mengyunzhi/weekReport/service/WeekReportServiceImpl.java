@@ -1,0 +1,103 @@
+package com.mengyunzhi.weekReport.service;
+
+import com.mengyunzhi.weekReport.dto.WeekReportDto;
+import com.mengyunzhi.weekReport.entity.Context;
+import com.mengyunzhi.weekReport.entity.User;
+import com.mengyunzhi.weekReport.entity.WeekReport;
+import com.mengyunzhi.weekReport.repository.ContextRepository;
+import com.mengyunzhi.weekReport.repository.UserRepository;
+import com.mengyunzhi.weekReport.repository.WeekReportRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Service;
+import org.springframework.util.Assert;
+
+import javax.persistence.EntityNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+
+@Service
+public class WeekReportServiceImpl implements WeekReportService {
+    private final UserRepository userRepository;
+    private final WeekReportRepository weekReportRepository;
+    private final ContextRepository contextRepository;
+
+    public WeekReportServiceImpl(UserRepository userRepository, WeekReportRepository weekReportRepository, ContextRepository contextRepository) {
+        this.userRepository = userRepository;
+        this.weekReportRepository = weekReportRepository;
+        this.contextRepository = contextRepository;
+    }
+
+    @Override
+    public Page<WeekReport> getAll(Pageable pageable) {
+        return this.weekReportRepository.findAll(pageable);
+    }
+
+    @Override
+    public WeekReport save(WeekReportDto.SaveRequest request) {
+        WeekReport weekReport = new WeekReport();
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
+        Assert.notNull(request.getReportTime(), "reportTime不能为空");
+
+        weekReport.setCreateUser(user);
+        weekReport.setReportTime(request.getReportTime());
+
+
+        /***
+         * 1，有多少用户，创建多少内容数据
+         * 2，拿到上一次汇报的数据（本周计划），赋值给本次汇报的数据（上周计划）
+         */
+        List<User> users = this.getUsers();
+        List<Context> contexts = new ArrayList<Context>();
+
+        for (User user1: users) {
+           Context context = new Context();
+           context.setUser(user1);
+           context.setLastStudyPlan(null);
+           context.setNextStudyPlan(null);
+           context.setFinishStatus(null);
+           context.setRandom(false);
+           context.setAttend(true);
+           context.setRank(0);
+           contexts.add(context);
+           this.contextRepository.save(context);
+        }
+        weekReport.setContents(contexts);
+
+        return this.weekReportRepository.save(weekReport);
+    }
+
+    @Override
+    public List<Context> getWeekReportContextsById(Long id) {
+        List<Context> contexts = this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new).getContents();
+        return contexts;
+    }
+
+    @Override
+    public List<Context> updateContextAction(Long id, List<Long> contextUserIds) {
+        List<Context> contexts = this.getWeekReportContextsById(id);
+        System.out.println("contexts"+ contexts);
+        for (Context context: contexts) {
+            for (Long contextUserId: contextUserIds ) {
+                if (context.getUser().getId() == contextUserId)
+                {
+                    context.setRandom(true);
+                    this.contextRepository.save(context);
+                }
+            }
+        }
+        return contexts;
+
+    }
+
+    /**
+     * 得到用户
+     */
+    public List<User> getUsers() {
+        return (List<User>) this.userRepository.findAll();
+    }
+}

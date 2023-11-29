@@ -1,0 +1,49 @@
+package com.mengyunzhi.weekReport.controller;
+
+import com.mengyunzhi.weekReport.dto.ContextDto;
+import com.mengyunzhi.weekReport.dto.WeekReportDto;
+import com.mengyunzhi.weekReport.entity.Context;
+import com.mengyunzhi.weekReport.entity.WeekReport;
+import com.mengyunzhi.weekReport.service.WeekReportService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.SortDefault;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("weekReport")
+public class WeekReportController {
+
+    private final WeekReportService weekReportService;
+
+    public WeekReportController(WeekReportService weekReportService) {
+        this.weekReportService = weekReportService;
+    }
+
+    @GetMapping("page")
+    public Page<WeekReport> pageAll(@RequestParam(defaultValue = "") String name,
+            @SortDefault.SortDefaults(@SortDefault(sort = "updateTime", direction = Sort.Direction.DESC))
+                                 Pageable pageable) {
+        return this.weekReportService.getAll(pageable);
+    }
+
+    @GetMapping("getContexts/{id}")
+    public List<Context> getWeekReportContextsById(@PathVariable Long id) {
+        return this.weekReportService.getWeekReportContextsById(id);
+    }
+
+    @PutMapping("contexts/{id}")
+    public List<Context> updateContextsAction(@PathVariable Long id, @RequestBody ContextDto.UpdateContext updateContext) {
+        return this.weekReportService.updateContextAction(id, updateContext.getContextUserIds());
+    }
+
+    @PostMapping
+    public WeekReport save(@RequestBody WeekReportDto.SaveRequest request) {
+        System.out.printf(String.valueOf(request.getReportTime()));
+        return this.weekReportService.save(request);
+    }
+
+}

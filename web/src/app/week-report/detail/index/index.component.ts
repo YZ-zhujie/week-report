@@ -2,7 +2,7 @@ import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from "../../../../share/component/base-component";
 import {ActivatedRoute} from "@angular/router";
 import {filter, map} from "rxjs";
-import {WeekReportService} from "../../../../service/week-report.service";
+import {WeekReportService, WeekReportStatus} from "../../../../service/week-report.service";
 import {Context} from "../../../../entity/context";
 
 /**
@@ -15,11 +15,11 @@ import {Context} from "../../../../entity/context";
 })
 export class IndexComponent extends BaseComponent implements OnInit {
 
-
   contexts: Context[];
 
   // weekReport: WeekReport;
-  //
+
+  // 用分页获取详细内容
   // pageData = new Page<WeekReport>();
   // id: number;
   // param = {
@@ -39,8 +39,14 @@ export class IndexComponent extends BaseComponent implements OnInit {
         this.weekReportService.getContextById(id)
           .subscribe(data => {
             this.contexts = data;
-          })
+          });
       });
+
+    this.weekReportService.select(WeekReportService.getContextById)
+      .subscribe(data => {
+        this.contexts = data;
+      });
+
   }
 
   // reload(): void {
