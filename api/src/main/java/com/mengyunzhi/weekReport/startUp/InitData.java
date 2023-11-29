@@ -48,6 +48,7 @@ public class InitData implements ApplicationListener<ContextRefreshedEvent>, Ord
             user.setContactPhone("13920618851");
             user.setPassword("yunzhi");
             user.setName("吴天");
+            user.setStatus(true);
             user.setRole(admin);
             userRepository.save(user);
 
@@ -59,6 +60,7 @@ public class InitData implements ApplicationListener<ContextRefreshedEvent>, Ord
             user1.setName("王杨新");
             user1.setContactPhone("13927029761");
             user1.setPassword("yunzhi");
+            user1.setStatus(true);
             user1.setRole(oldUser);
             userRepository.save(user1);
 
@@ -70,6 +72,7 @@ public class InitData implements ApplicationListener<ContextRefreshedEvent>, Ord
             user2.setContactPhone("13900000000");
             user2.setPassword("yunzhi");
             user2.setName("张制胜");
+            user2.setStatus(true);
             user2.setRole(newUser);
             userRepository.save(user2);
         }

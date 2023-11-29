@@ -7,6 +7,8 @@ import {ActivatedRoute} from "@angular/router";
 import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
 import {ReactiveFormsModule} from "@angular/forms";
 import {PipeModule} from "../../../share/pipe/pipe.module";
+import {NzSwitchModule} from "ng-zorro-antd/switch";
+import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 
 describe('member->IndexComponent', () => {
   let component: IndexComponent;
@@ -21,7 +23,9 @@ describe('member->IndexComponent', () => {
         YzSizeModule,
         YzPageModule,
         ReactiveFormsModule,
-        PipeModule
+        PipeModule,
+        NzSwitchModule,
+        BrowserAnimationsModule
       ]
     })
     .compileComponents();

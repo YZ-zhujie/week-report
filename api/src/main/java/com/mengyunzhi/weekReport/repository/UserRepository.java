@@ -20,4 +20,6 @@ public interface UserRepository extends PagingAndSortingRepository<User, Long>, 
         Specification<User> specification = UserSpecs.containingName(name);
         return this.findAll(specification, pageable);
     }
+
+    Optional<User> findByUsernameAndStatusIsTrueAndDeletedIsFalse(String username);
 }

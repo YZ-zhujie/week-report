@@ -31,7 +31,10 @@
     <td>{{ user.username }}</td>
     <td>{{ user.dirtyContactPhone }}</td>
     <td>{{ user.role.name | role }}</td>
-    <td>{{ user.status ? "冻结" : "解冻 " }}</td>
+
+    <td>
+      <nz-switch nzSize="small" dir="ltr" [ngModel]="user?.status" nzCheckedChildren="正常"
+                 nzUnCheckedChildren="解冻" (ngModelChange)="onChangeState(user.id, user.status)"></nz-switch></td>
     <td>
       <a class="text-primary mr-3" routerLink="edit/{{user.id}}">编辑</a>
       <a class="text-danger mr-3" (click)="delete(user.name, user.id)">删除</a>

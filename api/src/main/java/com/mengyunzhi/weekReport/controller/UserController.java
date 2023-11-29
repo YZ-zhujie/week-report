@@ -86,6 +86,11 @@ public class UserController {
         return this.userService.resetPassword(id);
     }
 
+    @PutMapping("changeStatus/{id}")
+    Boolean changeState(@PathVariable Long id) {
+        return this.userService.changeState(id);
+    }
+
     interface PageJsonView {
     }
 

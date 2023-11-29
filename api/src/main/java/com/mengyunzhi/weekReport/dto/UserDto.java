@@ -22,4 +22,10 @@ public class UserDto {
 
     @Data
     public static class UpdateRequest extends SaveRequest{}
+
+    @Data
+    public static class UpdateStateRequest {
+       private Boolean status;
+    }
+
 }
