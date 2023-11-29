@@ -42,7 +42,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
 
   ngOnInit(): void {
     const parentRoute = this.route.parent; // 获取父级路由
-    parentRoute.params.subscribe(params => {
+    parentRoute?.params.subscribe(params => {
       this.weekReportId = params['id']; // 获取父级路由中的 id 参数
     });
     
