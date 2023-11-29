@@ -4,23 +4,23 @@
   </ol>
 </nav>
 
-<form>
+<form (ngSubmit)="onSubmit()">
   <div class="form-group row">
     <label class="offset-3 col-sm-1 col-form-label"><code>*</code>1</label>
     <div class="col-sm-4 ">
-      <input type="text" class="form-control" />
+      <app-member-select></app-member-select>
     </div>
   </div>
   <div class="form-group row">
     <label class="offset-3 col-sm-1 col-form-label"><code>*</code>2</label>
     <div class="col-sm-4 ">
-      <input type="text" class="form-control" />
+      <app-member-select></app-member-select>
     </div>
   </div>
   <div class="form-group row">
     <label class="offset-3 col-sm-1 col-form-label"><code>*</code>3</label>
     <div class="col-sm-4 ">
-      <input type="text" class="form-control" />
+      <app-member-select></app-member-select>
     </div>
   </div>
   <hr/>

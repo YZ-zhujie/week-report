@@ -6,23 +6,27 @@ import { VoteComponent } from './vote/vote.component';
 import {DialogEntryModule} from "../../../common/dialog-entry/dialog-entry.module";
 import { RandomSelectionComponent } from './random-selection/random-selection.component';
 import {RoleModule} from "../../role/role.module";
-import {ReactiveFormsModule} from "@angular/forms";
+import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {RandomSelectPipe} from "../../../share/pipe/random-select.pipe";
 import {IsAttendPipe} from "../../../share/pipe/is-attend.pipe";
+import { EditComponent } from './edit/edit.component';
+import {MemberModule} from "../../member/member.module";
 
 
 /**
  * 周汇报详情模块
  */
 @NgModule({
-  
-  declarations: [ IndexComponent, VoteComponent, RandomSelectionComponent, RandomSelectPipe, IsAttendPipe],
+
+  declarations: [ IndexComponent, VoteComponent, RandomSelectionComponent, RandomSelectPipe, IsAttendPipe, EditComponent],
   imports: [
     CommonModule,
     DetailRoutingModule,
     DialogEntryModule,
     RoleModule,
     ReactiveFormsModule,
+    MemberModule,
+    FormsModule,
   ],
   exports: [
     RandomSelectionComponent

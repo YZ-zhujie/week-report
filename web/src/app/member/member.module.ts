@@ -12,6 +12,8 @@ import {PipeModule} from "../../share/pipe/pipe.module";
 import {RoleModule} from "../role/role.module";
 import { EditComponent } from './edit/edit.component';
 import {NzSwitchModule} from "ng-zorro-antd/switch";
+import { MemberSelectComponent } from './member-select/member-select.component';
+import {NzSelectModule} from "ng-zorro-antd/select";
 
 /**
  * 成员模块
@@ -20,19 +22,24 @@ import {NzSwitchModule} from "ng-zorro-antd/switch";
   declarations: [
     IndexComponent,
     AddComponent,
-    EditComponent
+    EditComponent,
+    MemberSelectComponent
   ],
-    imports: [
-        CommonModule,
-        MemberRoutingModule,
-        ReactiveFormsModule,
-        YzSizeModule,
-        YzPageModule,
-        FormsModule,
-        DialogEntryModule,
-        PipeModule,
-        RoleModule,
-        NzSwitchModule
-    ]
+  exports: [
+    MemberSelectComponent
+  ],
+  imports: [
+    CommonModule,
+    MemberRoutingModule,
+    ReactiveFormsModule,
+    YzSizeModule,
+    YzPageModule,
+    FormsModule,
+    DialogEntryModule,
+    PipeModule,
+    RoleModule,
+    NzSwitchModule,
+    NzSelectModule
+  ]
 })
 export class MemberModule { }

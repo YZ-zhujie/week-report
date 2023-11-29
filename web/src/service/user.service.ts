@@ -205,4 +205,9 @@ export class UserService extends Store<UserStatus> {
       this.pageDataAction(state.httpParams);
     }));
   }
+
+  @Action()
+  getAll(name?: string): Observable<User[]>{
+    return this.httpClient.get<User[]>('/user/getAll', {params: {name}});
+  }
 }

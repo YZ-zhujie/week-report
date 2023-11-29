@@ -15,12 +15,11 @@ import {Context} from "../../../../entity/context";
 })
 export class IndexComponent extends BaseComponent implements OnInit {
 
-  
+
   contexts: Context[];
 
   // weekReport: WeekReport;
-
-  // 用分页获取详细内容
+  //
   // pageData = new Page<WeekReport>();
   // id: number;
   // param = {
