@@ -94,14 +94,15 @@ export class IndexComponent extends BaseComponent implements OnInit {
     }, '是否重置密码');
   }
 
-  onChangeState(id: number) {
+  onChangeState(id: number, status: boolean) {
+    const description =  status ? '冻结' : '解冻';
 
     this.userService.changeState(id).subscribe((value) => {
       this.commonService.success(() => {
-      }, '状态修改成功');
+      }, description + '成功');
     }, error => {
       this.commonService.error(() => {
-      }, '状态修改失败' + error);
+      }, description + '失败' + error);
     });
 
   }
