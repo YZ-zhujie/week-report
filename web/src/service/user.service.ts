@@ -188,4 +188,21 @@ export class UserService extends Store<UserStatus> {
       this.pageDataAction(state.httpParams);
     }));
   }
+
+  @Action()
+  changeState(id: number, user: {status: boolean}): Observable<boolean> {
+    Assert.isNumber(id, 'id类型不正确');
+    Assert.isNotNullOrUndefined(user.status, 'status不能为空')
+    user = user as User;
+
+    return this.httpClient.put<boolean>(`/user/changeState/${id}`, {user}).pipe(tap(value => {
+      const state = this.getState();
+      user =  _.find(state.pageData.content, {id});
+      if (user) {
+        user.status = value;
+      }
+      this.next(state);
+      this.pageDataAction(state.httpParams);
+    }));
+  }
 }

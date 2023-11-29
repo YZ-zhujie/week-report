@@ -11,6 +11,7 @@ import {DialogEntryModule} from "../../common/dialog-entry/dialog-entry.module";
 import {PipeModule} from "../../share/pipe/pipe.module";
 import {RoleModule} from "../role/role.module";
 import { EditComponent } from './edit/edit.component';
+import {NzSwitchModule} from "ng-zorro-antd/switch";
 
 /**
  * 成员模块
@@ -21,16 +22,17 @@ import { EditComponent } from './edit/edit.component';
     AddComponent,
     EditComponent
   ],
-  imports: [
-    CommonModule,
-    MemberRoutingModule,
-    ReactiveFormsModule,
-    YzSizeModule,
-    YzPageModule,
-    FormsModule,
-    DialogEntryModule,
-    PipeModule,
-    RoleModule
-  ]
+    imports: [
+        CommonModule,
+        MemberRoutingModule,
+        ReactiveFormsModule,
+        YzSizeModule,
+        YzPageModule,
+        FormsModule,
+        DialogEntryModule,
+        PipeModule,
+        RoleModule,
+        NzSwitchModule
+    ]
 })
 export class MemberModule { }

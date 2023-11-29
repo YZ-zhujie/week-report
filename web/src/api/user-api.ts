@@ -165,6 +165,13 @@ export class UserApi implements MockApiInterface {
       {
         url: '/user/(\\d+)',
         method: 'DELETE',
+      },
+      {
+        url: '/user/changeState/(\\d+)',
+        method: 'PUT',
+        result: (urlMatcher: string[], options: {body: {status: boolean}}) => {
+          return options.body.status;
+        }
       }
     ];
   }

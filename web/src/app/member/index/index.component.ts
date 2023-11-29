@@ -7,6 +7,7 @@ import {UserService} from "../../../service/user.service";
 import {takeUntil} from "rxjs";
 import {BaseComponent} from "../../../share/component/base-component";
 import {CommonService} from "../../../service/common-service";
+import {Action} from "@tethys/store";
 
 /**
  * 用户（成员）index组件
@@ -91,5 +92,18 @@ export class IndexComponent extends BaseComponent implements OnInit {
         }, '重置密码失败' + error)
       });
     }, '是否重置密码');
+  }
+
+  onChangeState(id: number, status: boolean) {
+    const user = {status} as { status: boolean };
+
+    this.userService.changeState(id, user).subscribe((value) => {
+      this.commonService.success(() => {
+      }, '状态修改成功');
+    }, error => {
+      this.commonService.error(() => {
+      }, '状态修改失败' + error);
+    });
+
   }
 }
