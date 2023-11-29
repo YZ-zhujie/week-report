@@ -41,12 +41,10 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
-      .subscribe(id => {
-          this.weekReportId = id;
-          this.weekReportService.getById(id);
-        }
-      );
+    const parentRoute = this.route.parent; // 获取父级路由
+    parentRoute?.params.subscribe(params => {
+      this.weekReportId = params['id']; // 获取父级路由中的 id 参数
+    });
     
     this.weekReportService.select(WeekReportService.getContextById)
       .pipe(skip(1), takeUntil(this.ngOnDestroy$))
@@ -71,6 +69,34 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
       }
     })
   }
+  
+  onSubmit() {
+    let contextUserIds: string;
+    /**
+     * 这里是抽中人后，进行汇报，按理说是在后台进行，然后在去重新请求数据
+     */
+    // this.rolesMember.forEach((value) => {
+    //   if (value.hasOwnProperty('random')) {
+    //     value.random = true;
+    //   }
+    // });
+    
+    
+    this.weekReportService.updateContextAction(this.weekReportId,  this.rolesMember.map((v => v.user.id)))
+      .subscribe({
+        next: () => {
+          this.commonService.success(() => {
+            this.onClose();
+          }, '修改成功');
+        },
+        error: () => {
+          this.commonService.error(() => {
+            this.onClose();
+          }, '修改失败');
+        }
+      })
+    
+  }
 
   onClose(): void{
     this.router.navigate(['../'], {relativeTo: this.route});
@@ -81,7 +107,6 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
    */
   spotCheck() {
     this.rolesMember = this.getRandomSelection(this.formGroup.get("numbers").value,this.contexts);
-    console.log('触发提交', this.rolesMember);
     this.showYzModal = true;
     
   }
@@ -103,32 +128,5 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
     return contexts.slice(0, number);
   }
   
-  onSubmit() {
-    let contextUserIds: string;
-    /**
-     * 这里是抽中人后，进行汇报，按理说是在后台进行，然后在去重新请求数据
-     */
-    this.rolesMember.forEach((value) => {
-      if (value.hasOwnProperty('random')) {
-        value.random = true;
-      }
-    });
-    
-    contextUserIds = this.rolesMember.map((v => v.user.id)).join(',');
-    console.log('this.weekReportId', this.weekReportId,contextUserIds)
-    this.weekReportService.updateContextAction(this.weekReportId, contextUserIds)
-      .subscribe({
-        next: () => {
-          this.commonService.success(() => {
-            this.onClose();
-          }, '修改成功');
-        },
-        error: () => {
-          this.commonService.error(() => {
-            this.onClose();
-          }, '修改失败');
-        }
-      })
-    
-  }
+  
 }

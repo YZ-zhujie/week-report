@@ -1,0 +1,83 @@
+package com.mengyunzhi.weekReport.entity;
+
+import javax.persistence.Entity;
+import javax.persistence.OneToOne;
+
+@Entity
+public class Context extends BaseEntity<Long> {
+
+    /*汇报内容的所属者*/
+    @OneToOne
+    private User user;
+    /*上周的学习计划*/
+    private String lastStudyPlan;
+    /*下周的学习计划*/
+    private String nextStudyPlan;
+    /*上周学习情况的完成情况*/
+    private String finishStatus ;
+    /*是否选中需要参与本周汇报*/
+    private Boolean random;
+    /*考勤*/
+    private Boolean isAttend;
+    /*排名*/
+    private Number rank;
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public String getLastStudyPlan() {
+        return lastStudyPlan;
+    }
+
+    public void setLastStudyPlan(String lastStudyPlan) {
+        this.lastStudyPlan = lastStudyPlan;
+    }
+
+    public String getNextStudyPlan() {
+        return nextStudyPlan;
+    }
+
+    public void setNextStudyPlan(String nextStudyPlan) {
+        this.nextStudyPlan = nextStudyPlan;
+    }
+
+    public String getFinishStatus() {
+        return finishStatus;
+    }
+
+    public void setFinishStatus(String finishStatus) {
+        this.finishStatus = finishStatus;
+    }
+
+    public Boolean getRandom() {
+        return random;
+    }
+
+    public void setRandom(Boolean random) {
+        this.random = random;
+    }
+
+    public Boolean getAttend() {
+        return isAttend;
+    }
+
+    public void setAttend(Boolean attend) {
+        isAttend = attend;
+    }
+
+    public Number getRank() {
+        return rank;
+    }
+
+    public void setRank(Number rank) {
+        this.rank = rank;
+    }
+
+
+
+}

@@ -12,7 +12,7 @@ import * as _ from 'lodash';
 /**
  * 周汇报管理存储状态
  */
-interface WeekReportStatus extends Store<WeekReport> {
+export class WeekReportStatus extends Store<WeekReport> {
   pageData: Page<WeekReport>;
   httpParams: { page: number, size: number, name?: string };
   getById: WeekReport;
@@ -73,9 +73,8 @@ export class WeekReportService extends Store<WeekReportStatus>{
   
   @Action()
   getContextById(id: number): Observable<Context[]> {
-    return this.httpClient.get<Context[]>(`/weekReport/getContext/${id}`).pipe(tap(
+    return this.httpClient.get<Context[]>(`/weekReport/getContexts/${id}`).pipe(tap(
       data => {
-        Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
         
         const state = this.getState();
         state.getContextById = data as Context[];
@@ -113,14 +112,15 @@ export class WeekReportService extends Store<WeekReportStatus>{
   }
   
   @Action()
-  updateContextAction( weekReportId: number, contextUserIds : string): Observable<Context[]> {
+  updateContextAction( weekReportId: number, contextUserIds: number[]): Observable<Context[]> {
     Assert.isNumber(weekReportId, 'id类型不正确');
-
-    return this.httpClient.put<Context[]>(`/weekReport/context/${weekReportId}`, contextUserIds)
-      .pipe(tap(data =>{
-        const state = this.snapshot;
-        this.next(state);
-        this.pageAction(state.httpParams);
+    const context = {contextUserIds};
+    return this.httpClient.put<Context[]>(`/weekReport/contexts/${weekReportId}`, {contextUserIds})
+      .pipe(tap(contexts =>{
+        // const state = this.snapshot;
+        //
+        // // this.next(state);
+        this.getContextById(weekReportId);
       }));
   }
 }
