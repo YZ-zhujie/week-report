@@ -7,6 +7,7 @@ import {Assert, randomString} from "@yunzhi/utils";
 import {Context} from "../../../../entity/context";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import * as _ from "lodash";
+import {CommonService} from "../../../../service/common-service";
 
 /**
  * 编辑汇报内容组件
@@ -19,6 +20,7 @@ import * as _ from "lodash";
 export class EditComponent extends BaseComponent implements OnInit{
   context: Context;
   formGroup: FormGroup;
+  id: number;
 
 
   key = {
@@ -29,14 +31,15 @@ export class EditComponent extends BaseComponent implements OnInit{
   private loadingDone = false;
   constructor(private router: Router,
               private route: ActivatedRoute,
-              private contextService: ContextService) {
+              private contextService: ContextService,
+              private commonService: CommonService) {
     super()
   }
 
     ngOnInit(): void {
       this.route.params.subscribe(params => {
-        const id = params['contextId'];
-        this.contextService.getById(id).subscribe(data => {
+        this.id = params['contextId'];
+        this.contextService.getById(this.id).subscribe(data => {
           Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
 
           this.context = data as Context;
@@ -51,13 +54,31 @@ export class EditComponent extends BaseComponent implements OnInit{
     this.router.navigate(['../../'], {relativeTo: this.route});
   }
 
+  onSubmit() {
+    console.log('ok')
+    // 存储值 获取id
+    const context = this.formGroup.value;
+    this.contextService.updateAction(this.id, context).subscribe({
+      next: () => {
+        this.commonService.success(() => {
+          this.onClose();
+        }, '修改成功');
+      },
+      error: () => {
+        this.commonService.error(() => {
+          this.onClose();
+        }, '修改失败');
+      }
+    });
+  }
+
   /**
    * 初始化表单
    */
   initFormGroup(): void {
     this.formGroup = new FormGroup({
-      lastStudyPlan: new FormControl<string>('', Validators.required),
-      nextStudyPlan: new FormControl<string>('', Validators.required),
+      lastStudyPlan: new FormControl<string>(''),
+      nextStudyPlan: new FormControl<string>(''),
       finishStatus: new FormControl<string>('')
     });
   }

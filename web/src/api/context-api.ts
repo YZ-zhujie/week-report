@@ -1,4 +1,4 @@
-import {ApiInjector, MockApiInterface} from "@yunzhi/ng-mock-api";
+import {ApiInjector, MockApiInterface, RequestOptions} from "@yunzhi/ng-mock-api";
 import { randomNumber, randomString} from "@yunzhi/utils";
 import {Context} from "../entity/context";
 import {User} from "../entity/user";
@@ -12,13 +12,32 @@ export class ContextApi implements MockApiInterface{
       {
         url: '/context/(\\d+)',
         method: 'GET',
-        result: {
-          id: randomNumber(),
-          user: this.getUser(),
-          lastStudyPlan: randomString('学习php'),
-          nextStudyPlan: randomString('学习angular'),
-          finishStatus: randomString('很好')
-        } as Context
+        result: (urlMather: string[], options: RequestOptions) => {
+          const id = urlMather ? +urlMather[1] : randomNumber(10);
+
+          return {
+            id,
+            user: this.getUser(),
+            lastStudyPlan: randomString('学习php'),
+            nextStudyPlan: randomString('学习angular'),
+            finishStatus: randomString('很好')
+          } as Context
+        }
+      },
+      {
+        url: '/context/(\\d+)',
+        method: 'PUT',
+        result: (urlMather: string[], options: RequestOptions) => {
+          const id = urlMather ? +urlMather[1] : randomNumber(10);
+          const body = options.body as Context;
+          return {
+            id,
+            user: this.getUser(),
+            lastStudyPlan: body.lastStudyPlan,
+            nextStudyPlan: body.nextStudyPlan,
+            finishStatus: body.finishStatus
+          } as Context
+        }
       },
     ];
   }
