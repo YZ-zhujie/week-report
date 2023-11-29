@@ -9,21 +9,16 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.parameters.P;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
 
 import javax.persistence.EntityNotFoundException;
 import java.util.Optional;
-import java.util.Random;
 
 @Service
 public class UserServiceImpl implements UserService, UserDetailsService {
@@ -38,7 +33,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Override
     public User findByUsername(String username) {
-        return this.userRepository.findByUsernameAndDeletedIsFalse(username).orElseThrow(EntityNotFoundException::new);
+        return this.userRepository.findByUsernameAndStatusIsTrueAndDeletedIsFalse(username).orElseThrow(EntityNotFoundException::new);
     }
 
     @Override
@@ -122,5 +117,13 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         user.setPassword(password);
         this.userRepository.save(user);
         return password;
+    }
+
+    @Override
+    public Boolean changeState(Long id) {
+        User user = this.getById(id);
+        boolean status = user.getStatus();
+        user.setStatus(!status);
+        return this.userRepository.save(user).getStatus();
     }
 }

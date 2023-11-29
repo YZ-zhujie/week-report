@@ -24,4 +24,6 @@ public interface UserService {
     Page<User> page(String name, Pageable pageable);
 
     String resetPassword(Long id);
+
+    Boolean changeState(Long id);
 }

@@ -190,17 +190,17 @@ export class UserService extends Store<UserStatus> {
   }
 
   @Action()
-  changeState(id: number, user: {status: boolean}): Observable<boolean> {
+  changeState(id: number): Observable<boolean> {
     Assert.isNumber(id, 'id类型不正确');
-    Assert.isNotNullOrUndefined(user.status, 'status不能为空')
-    user = user as User;
 
-    return this.httpClient.put<boolean>(`/user/changeState/${id}`, {user}).pipe(tap(value => {
+    return  this.httpClient.put<boolean>(`/user/changeStatus/${id}`, {}).pipe(tap(v => {
       const state = this.getState();
-      user =  _.find(state.pageData.content, {id});
-      if (user) {
-        user.status = value;
-      }
+       state.pageData.content.forEach((value => {
+        if (value.id === id) {
+          value.status = v;
+        }
+      }))
+
       this.next(state);
       this.pageDataAction(state.httpParams);
     }));
