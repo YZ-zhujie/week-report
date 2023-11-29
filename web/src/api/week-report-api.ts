@@ -150,7 +150,7 @@ export class WeekReportApi implements MockApiInterface{
         lastStudyPlan: randomString(studyPlans[Math.floor(Math.random() * studyPlans.length)]),
         nextStudyPlan: randomString(studyPlans[Math.floor(Math.random() * studyPlans.length)]),
         finishStatus: randomString(finish[Math.floor(Math.random() * finish.length)]),
-        random: true,
+        random: false,
         isAttend: true,
         rank: 0 as number
       } as Context;

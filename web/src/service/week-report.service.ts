@@ -111,4 +111,16 @@ export class WeekReportService extends Store<WeekReportStatus>{
         weekReport = _.find(state.pageData.content, {id});
       }));
   }
+  
+  @Action()
+  updateContextAction( weekReportId: number, contextUserIds : string): Observable<Context[]> {
+    Assert.isNumber(weekReportId, 'id类型不正确');
+
+    return this.httpClient.put<Context[]>(`/weekReport/context/${weekReportId}`, contextUserIds)
+      .pipe(tap(data =>{
+        const state = this.snapshot;
+        this.next(state);
+        this.pageAction(state.httpParams);
+      }));
+  }
 }
