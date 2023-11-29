@@ -4,7 +4,7 @@
   </ol>
 </nav>
 
-<form *ngIf="contexts" [formGroup]="formGroup">
+<form *ngIf="contexts" (ngSubmit)="onSubmit()" [formGroup]="formGroup">
   <div class="form-group row">
     <div class="col-12 text-center">
       <h3>一共有<b>{{contexts.length}}</b>人  其中：老生<b>{{this.oldMember.length}}</b>人、新生有<b>{{this.newMember.length}}</b>人</h3>
@@ -57,7 +57,7 @@
           <div class="form-group row ">
             <div class="col-12 text-right">
               <button type="button" class="btn btn-secondary mr-1" (click)="onClose()"><i class="bi bi-x"></i>关闭</button>
-              <button type="button" class="btn btn-primary" ><i class="bi bi-check-lg"></i>确定</button>
+              <button type="submit" class="btn btn-primary" ><i class="bi bi-check-lg"></i>确定</button>
             </div>
           </div>
         </div>
