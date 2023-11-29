@@ -122,7 +122,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     @Override
     public Boolean changeState(Long id) {
         User user = this.getById(id);
-        boolean status = user.getStatus();
+        Boolean status = user.getStatus();
         user.setStatus(!status);
         return this.userRepository.save(user).getStatus();
     }
