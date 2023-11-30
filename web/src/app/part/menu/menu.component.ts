@@ -1,7 +1,7 @@
 import {Component, OnDestroy, OnInit} from '@angular/core';
 import {BaseMenu} from "../../../entity/base-menu";
 import {environment} from 'src/environments/environment';
-import {Subscription} from "rxjs";
+import {map, Subscription, tap} from "rxjs";
 import {Router} from "@angular/router";
 import {UserService} from "../../../service/user.service";
 import {isNotNullOrUndefined} from "@yunzhi/utils";
@@ -29,7 +29,9 @@ export class MenuComponent implements OnInit, OnDestroy {
         if (!user) {
           this.menus = [];
         } else {
-          this.menus = menus.filter(menu => menu.role.filter( v => menu.role.includes(user.role?.name)));
+          this.menus = menus.filter(menu => menu.role.includes(user.role?.name));
+          console.log('role', user.role.name);
+          console.log('menu', this.menus);
         }
       });
 
