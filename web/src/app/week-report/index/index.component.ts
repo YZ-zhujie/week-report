@@ -6,6 +6,7 @@ import {environment} from "../../../environments/environment";
 import {FormControl} from "@angular/forms";
 import {WeekReportService} from "../../../service/week-report.service";
 import {takeUntil} from "rxjs";
+import {CommonService} from "../../../service/common-service";
 
 /**
  * 每周汇报的index组件
@@ -27,7 +28,8 @@ export class IndexComponent extends BaseComponent implements OnInit{
 
   name = new FormControl<string>('');
 
-  constructor(private weekReportService: WeekReportService) {
+  constructor(private weekReportService: WeekReportService,
+              private commonService: CommonService) {
     super();
   }
 
@@ -37,6 +39,18 @@ export class IndexComponent extends BaseComponent implements OnInit{
         this.pageData = data;
       });
     this.reload();
+  }
+
+  onDelete(name: string, id: number): void {
+    this.commonService.confirm(() => {
+      this.weekReportService.deleteAction(id).subscribe(() => {
+        this.commonService.success(() => {
+        }, '删除成功');
+      }, error => {
+        this.commonService.error(() => {
+        }, '删除失败' + error)
+      });
+    }, '是否删除' + name + '创建的汇报');
   }
 
   onChangePage(page: number): void {

@@ -119,4 +119,17 @@ export class WeekReportService extends Store<WeekReportStatus> {
         this.getContextById(weekReportId);
       }));
   }
+
+
+  @Action()
+  deleteAction(id: number): Observable<void> {
+    Assert.isNumber(id, 'id类型不正确');
+    return this.httpClient.delete<void>(`/weekReport/${id}`).pipe(tap(() => {
+      const state = this.getState();
+      state.pageData.content = state.pageData.content.filter(v => v.id !== id);
+      this.next(state);
+
+      this.pageAction(state.httpParams);
+    }));
+  }
 }
