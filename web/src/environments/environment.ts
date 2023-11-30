@@ -5,7 +5,7 @@
 export const environment = {
   production: false,
   apiUrl: '/api',
-  color: '#007BFF',
+  color: '#ADD8E6',
   title: '周汇报统计',
   style: 'record',
   size: 10,
