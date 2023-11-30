@@ -6,7 +6,7 @@
 
 <div class="row">
   <div class="col-12 text-right">
-    <button type="button" class="btn btn-primary mr-3" >生成本周总排名</button>
+    <button type="button" class="btn btn-primary mr-3" >生成周排名及总排名</button>
     <a class="btn btn-primary mr-3" routerLink="randomSelection">选人</a>
     <a class="btn btn-primary" routerLink="vote">投票</a>
   </div>
@@ -18,10 +18,10 @@
     <th>序号</th>
     <th>姓名</th>
     <th>上周学习计划</th>
-    <th>完成情况</th>
-    <th>下周学习计划</th>
-    <th>是否参与线下汇报</th>
+    <th>自我评分</th>
+    <th>本周学习计划</th>
     <th>考勤</th>
+    <th>是否参与线下汇报</th>
     <th>周排名</th>
     <th>操作</th>
   </tr>
@@ -33,11 +33,11 @@
     <td>{{ context?.lastStudyPlan }}</td>
     <td>{{ context?.finishStatus }}</td>
     <td>{{ context?.nextStudyPlan }}</td>
-    <td>{{ context?.random | trueOrFalse}}</td>
     <td>{{ context?.isAttend | isAttend }}</td>
+    <td>{{ context?.random | trueOrFalse}}</td>
     <td>{{ context?.rank }}</td>
     <td>
-      <a class="text-primary mr-3">编辑</a>
+      <a class="text-primary mr-3" routerLink="edit/{{ context.id }}">编辑</a>
       <a class="text-danger mr-3">删除</a>
     </td>
   </tr>

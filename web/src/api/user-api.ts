@@ -170,6 +170,15 @@ export class UserApi implements MockApiInterface {
         url: '/user/changeStatus/(\\d+)',
         method: 'PUT',
         result: randomBoolean()
+      },
+      {
+        url: '/user/getAll',
+        method: 'GET',
+        result: (urlMatch: string[], options: RequestOptions) => {
+          const param = options.params as HttpParams;
+          const name = param.get('name') ? param.get('name') : '';
+          return this.getUsers(randomNumber(20), name);
+        }
       }
     ];
   }
@@ -180,5 +189,24 @@ export class UserApi implements MockApiInterface {
    */
   private setCurrentLoginUser(user: User): void {
     localStorage.setItem(this.sessionKey, JSON.stringify(user));
+  }
+
+  getUsers(size: number, name?: string): User[] {
+    const users = new Array<User>();
+
+    for (let i = 0; i < size; i++) {
+      const user = {
+        id: i,
+        name: name ? randomString(name, 4) : randomString('', 4),
+        contactPhone: randomString('15838583930'),
+        dirtyContactPhone: randomString('158****3930'),
+        username: randomString('', 6),
+        password: randomString('', 6),
+        role: {},
+        status: randomBoolean(),
+      } as User;
+      users.push(user);
+    }
+    return users;
   }
 }

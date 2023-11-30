@@ -1,0 +1,47 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item active" aria-current="page">编辑汇报内容</li>
+  </ol>
+</nav>
+
+<form [formGroup]="formGroup" (ngSubmit)="onSubmit()">
+  <div class="form-group row">
+    <label class="col-sm-4 col-form-label text-right"><code>*</code>姓名</label>
+    <div class="col-sm-4">
+      {{this.context?.user?.name}}
+    </div>
+  </div>
+  <div class="form-group row">
+    <label class="col-sm-4 col-form-label text-right"><code>*</code>上周学习计划</label>
+    <div class="col-sm-4">
+      <textarea class="form-control" rows="3" formControlName="lastStudyPlan"></textarea>
+    </div>
+  </div>
+  <div class="form-group row">
+    <label class="col-sm-4 col-form-label text-right"><code>*</code>自我评分</label>
+    <div class="col-sm-4">
+      <input class="form-control" type="text" />
+    </div>
+  </div>
+  <div class="form-group row">
+    <label class="col-sm-4 col-form-label text-right"><code>*</code>本周学习计划</label>
+    <div class="col-sm-4">
+      <textarea class="form-control" rows="3" formControlName="nextStudyPlan"></textarea>
+    </div>
+  </div>
+  <div class="form-group row">
+    <label class="col-sm-4 col-form-label text-right"><code>*</code>考勤</label>
+    <div class="col-sm-4">
+      <input class="form-control" type="text" />
+    </div>
+  </div>
+  <hr/>
+  <div class="form-group row ">
+    <div class="col-12 text-right">
+      <button type="button" class="btn btn-secondary mr-1" (click)="onClose()"><i class="bi bi-x"></i>关闭</button>
+      <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i>确定</button>
+    </div>
+  </div>
+</form>
+
+

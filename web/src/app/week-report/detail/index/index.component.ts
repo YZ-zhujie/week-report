@@ -14,12 +14,11 @@ import {Context} from "../../../../entity/context";
   styleUrls: ['./index.component.css']
 })
 export class IndexComponent extends BaseComponent implements OnInit {
-  
-  
+
   contexts: Context[];
-  
+
   // weekReport: WeekReport;
-  
+
   // 用分页获取详细内容
   // pageData = new Page<WeekReport>();
   // id: number;
@@ -28,12 +27,12 @@ export class IndexComponent extends BaseComponent implements OnInit {
   //   size: environment.size,
   //   name: ''
   // };
-  
+
   constructor(private route: ActivatedRoute,
               private weekReportService: WeekReportService) {
     super();
   }
-  
+
   ngOnInit(): void {
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
       .subscribe(id => {
@@ -42,16 +41,16 @@ export class IndexComponent extends BaseComponent implements OnInit {
             this.contexts = data;
           });
       });
-    
+
     this.weekReportService.select(WeekReportService.getContextById)
       .subscribe(data => {
         this.contexts = data;
       });
-    
+
   }
-  
+
   // reload(): void {
   //   this.weekReportService.getContext(this.id, this.param);
   // }
-  
+
 }

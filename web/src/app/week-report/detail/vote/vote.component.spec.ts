@@ -2,6 +2,11 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { VoteComponent } from './vote.component';
 import {RouterTestingModule} from "@angular/router/testing";
+import {VoteModule} from "../../../vote/vote.module";
+import {MemberSelectComponent} from "../../../member/member-select/member-select.component";
+import {MemberModule} from "../../../member/member.module";
+import {HttpClientTestingModule} from "@angular/common/http/testing";
+import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 
 describe('对每周汇报进行投票 VoteComponent', () => {
   let component: VoteComponent;
@@ -11,7 +16,10 @@ describe('对每周汇报进行投票 VoteComponent', () => {
     await TestBed.configureTestingModule({
       declarations: [ VoteComponent ],
       imports: [
-        RouterTestingModule
+        RouterTestingModule,
+        MemberModule,
+        HttpClientTestingModule,
+        BrowserAnimationsModule
       ]
     })
     .compileComponents();
