@@ -25,9 +25,9 @@ public class WeekReportController {
 
     @GetMapping("page")
     public Page<WeekReport> pageAll(@RequestParam(defaultValue = "") String name,
-            @SortDefault.SortDefaults(@SortDefault(sort = "updateTime", direction = Sort.Direction.DESC))
+            @SortDefault.SortDefaults(@SortDefault(sort = "id", direction = Sort.Direction.DESC))
                                  Pageable pageable) {
-        return this.weekReportService.getAll(pageable);
+        return this.weekReportService.getAll(name, pageable);
     }
 
     @GetMapping("getContexts/{id}")
@@ -45,4 +45,18 @@ public class WeekReportController {
         return this.weekReportService.save(request);
     }
 
+    @PutMapping("{id}")
+    public WeekReport update(@PathVariable Long id, @RequestBody WeekReportDto.UpdateRequest updateRequest) {
+        return this.weekReportService.update(id, updateRequest);
+    }
+
+    @DeleteMapping("{id}")
+    public void delete(@PathVariable Long id) {
+        this.weekReportService.delete(id);
+    }
+
+    @GetMapping("{id}")
+    public WeekReport getById(@PathVariable Long id) {
+        return this.weekReportService.getById(id);
+    }
 }

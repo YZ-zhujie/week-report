@@ -1,5 +1,8 @@
 package com.mengyunzhi.weekReport.entity;
 
+import org.hibernate.annotations.SQLDelete;
+
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToMany;
@@ -10,6 +13,7 @@ import java.util.List;
  * 周汇报实体
  */
 @Entity
+@SQLDelete(sql = "update `week_report` set deleted = 1, delete_at = UNIX_TIMESTAMP() where id = ?")
 public class WeekReport extends BaseEntity<Long> {
     /*汇报内容*/
     @OneToMany
