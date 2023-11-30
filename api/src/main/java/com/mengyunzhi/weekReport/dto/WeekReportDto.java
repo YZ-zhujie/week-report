@@ -10,4 +10,7 @@ public class WeekReportDto {
     public static class SaveRequest {
         private Timestamp reportTime;
     }
+
+    @Data
+    public static class UpdateRequest extends SaveRequest {}
 }

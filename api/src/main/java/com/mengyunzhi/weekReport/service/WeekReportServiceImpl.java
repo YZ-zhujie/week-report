@@ -16,7 +16,6 @@ import org.springframework.util.Assert;
 import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 
 @Service
@@ -32,20 +31,17 @@ public class WeekReportServiceImpl implements WeekReportService {
     }
 
     @Override
-    public Page<WeekReport> getAll(Pageable pageable) {
-        return this.weekReportRepository.findAll(pageable);
+    public Page<WeekReport> getAll(String name, Pageable pageable) {
+        return this.weekReportRepository.getAll(name, pageable);
     }
 
     @Override
     public WeekReport save(WeekReportDto.SaveRequest request) {
+        Assert.notNull(request.getReportTime(), "reportTime不能为空");
         WeekReport weekReport = new WeekReport();
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-
-        Assert.notNull(request.getReportTime(), "reportTime不能为空");
-
         weekReport.setCreateUser(user);
         weekReport.setReportTime(request.getReportTime());
-
 
         /***
          * 1，有多少用户，创建多少内容数据
@@ -80,7 +76,7 @@ public class WeekReportServiceImpl implements WeekReportService {
     @Override
     public List<Context> updateContextAction(Long id, List<Long> contextUserIds) {
         List<Context> contexts = this.getWeekReportContextsById(id);
-        System.out.println("contexts"+ contexts);
+
         for (Context context: contexts) {
             for (Long contextUserId: contextUserIds ) {
                 if (context.getUser().getId() == contextUserId)
@@ -91,6 +87,25 @@ public class WeekReportServiceImpl implements WeekReportService {
             }
         }
         return contexts;
+    }
+
+    @Override
+    public WeekReport update(Long id, WeekReportDto.UpdateRequest updateRequest) {
+        Assert.notNull(updateRequest.getReportTime(), "reportTime不能为空");
+
+        WeekReport weekReport = this.getById(id);
+        weekReport.setReportTime(updateRequest.getReportTime());
+        return this.weekReportRepository.save(weekReport);
+    }
+
+    @Override
+    public WeekReport getById(Long id) {
+        return this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new);
+    }
+
+    @Override
+    public void delete(Long id) {
+        this.weekReportRepository.deleteById(id);
     }
 
     /**

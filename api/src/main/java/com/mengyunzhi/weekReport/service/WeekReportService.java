@@ -10,11 +10,17 @@ import java.util.List;
 
 public interface WeekReportService {
 
-    Page<WeekReport> getAll(Pageable pageable);
+    Page<WeekReport> getAll(String name, Pageable pageable);
 
     WeekReport save(WeekReportDto.SaveRequest request);
 
     List<Context> getWeekReportContextsById(Long id);
 
     List<Context> updateContextAction(Long id, List<Long> contextUserIds);
+
+    WeekReport update(Long id, WeekReportDto.UpdateRequest updateRequest);
+
+    WeekReport getById(Long id);
+
+    void delete(Long id);
 }

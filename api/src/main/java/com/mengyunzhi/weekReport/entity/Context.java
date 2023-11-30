@@ -1,9 +1,12 @@
 package com.mengyunzhi.weekReport.entity;
 
+import org.hibernate.annotations.SQLDelete;
+
 import javax.persistence.Entity;
 import javax.persistence.OneToOne;
 
 @Entity
+@SQLDelete(sql = "update `context` set deleted = 1, delete_at = UNIX_TIMESTAMP() where id = ?")
 public class Context extends BaseEntity<Long> {
 
     /*汇报内容的所属者*/
@@ -77,7 +80,4 @@ public class Context extends BaseEntity<Long> {
     public void setRank(Number rank) {
         this.rank = rank;
     }
-
-
-
 }

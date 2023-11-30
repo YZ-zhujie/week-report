@@ -1,8 +1,11 @@
 package com.mengyunzhi.weekReport.entity;
 
+import org.hibernate.annotations.SQLDelete;
+
 import javax.persistence.Entity;
 
 @Entity
+@SQLDelete(sql = "update `role` set deleted = 1, delete_at = UNIX_TIMESTAMP() where id = ?")
 public class Role extends BaseEntity<Long> {
     // 管理员
     public static String ROLE_ADMIN = "role_admin";
