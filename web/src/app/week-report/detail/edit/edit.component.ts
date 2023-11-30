@@ -43,7 +43,6 @@ export class EditComponent extends BaseComponent implements OnInit{
           Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
 
           this.context = data as Context;
-          console.log(this.context)
         });
       });
       this.initFormGroup();
@@ -55,7 +54,6 @@ export class EditComponent extends BaseComponent implements OnInit{
   }
 
   onSubmit() {
-    console.log('ok')
     // 存储值 获取id
     const context = this.formGroup.value;
     this.contextService.updateAction(this.id, context).subscribe({

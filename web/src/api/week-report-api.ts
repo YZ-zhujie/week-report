@@ -1,6 +1,6 @@
 import {ApiInjector, MockApiInterface, RequestOptions} from "@yunzhi/ng-mock-api";
 import {HttpParams} from "@angular/common/http";
-import {Assert, randomNumber, randomString, randomTimestamp} from "@yunzhi/utils";
+import {Assert, randomNumber, randomString} from "@yunzhi/utils";
 import {generatePage} from "@yunzhi/ng-common";
 import {WeekReport} from "../entity/week-report";
 import {Role} from "../entity/role";
@@ -103,17 +103,17 @@ export class WeekReportApi implements MockApiInterface{
   getRole=  [
     {
       id: 1,
-      name: '管理员',
+      name: 'role_admin',
       weight: 5,
     },
     {
       id: 2,
-      name: '老生',
+      name: 'role_user',
       weight: 3,
     },
     {
       id: 3,
-      name: '新生',
+      name: 'role_old_user',
       weight: 2,
     },
   ] as Role[];

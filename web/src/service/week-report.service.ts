@@ -18,22 +18,22 @@ export class WeekReportStatus extends Store<WeekReport> {
   getById: WeekReport;
   getContextById: Context[];
 }
+
 @Injectable({
   providedIn: 'root'
 })
-export class WeekReportService extends Store<WeekReportStatus>{
+export class WeekReportService extends Store<WeekReportStatus> {
 
   constructor(private httpClient: HttpClient) {
     super({
-      pageData: new Page<WeekReport>(),
-      httpParams: {page: 0, size: 0, name: ''}
+      pageData: new Page<WeekReport>(), httpParams: {page: 0, size: 0, name: ''}
     }, {instanceMaxCount: 0});
   }
 
   static pageData(state: WeekReportStatus): Page<WeekReport> {
     return state.pageData;
   }
-  
+
   static getContextById(status: WeekReportStatus): Context[] {
     return status.getContextById;
   }
@@ -55,71 +55,67 @@ export class WeekReportService extends Store<WeekReportStatus>{
 
     return this.httpClient.get<Page<WeekReport>>('/weekReport/page', {params: payload})
       .pipe(tap(data => {
-        // 获取state快照
         state.pageData = data as Page<WeekReport>;
-        // 更新state
         this.next(state);
       }));
   }
 
   @Action()
   getById(id: number): Observable<WeekReport> {
-    const state = this.snapshot;
     return this.httpClient.get<WeekReport>(`/weekReport/${id}`).pipe(tap(data => {
+      const state = this.snapshot;
       state.getById = data as WeekReport;
       this.next(state);
     }));
   }
-  
+
   @Action()
   getContextById(id: number): Observable<Context[]> {
-    return this.httpClient.get<Context[]>(`/weekReport/getContexts/${id}`).pipe(tap(
-      data => {
-        
-        const state = this.getState();
-        state.getContextById = data as Context[];
-        
-        this.next(state);
-      }
-    ))
+    return this.httpClient.get<Context[]>(`/weekReport/getContexts/${id}`).pipe(tap(data => {
+      const state = this.getState();
+      state.getContextById = data as Context[];
+
+      this.next(state);
+    }))
   }
 
   @Action()
-  addAction(weekReport: {reportTime: number | null }): Observable<WeekReport>{
+  addAction(weekReport: { reportTime: number }): Observable<WeekReport> {
     weekReport = weekReport as WeekReport;
-    return this.httpClient.post<WeekReport>('/weekReport', weekReport).pipe(
-      tap((data: WeekReport) => {
-        const state = this.snapshot;
-        if (state.pageData) {
-          state.pageData.content.unshift(data);
-        }
-        // this.next(state);
-        // this.pageAction(state.httpParams);
-      })
-    );
+    return this.httpClient.post<WeekReport>('/weekReport', weekReport).pipe(tap((data: WeekReport) => {
+      const state = this.snapshot;
+      if (state.pageData) {
+        state.pageData.content.unshift(data);
+      }
+      this.next(state);
+      this.pageAction(state.httpParams);
+    }));
   }
 
   @Action()
-  updateAction( id: number, weekReport: WeekReport): Observable<WeekReport> {
+  updateAction(id: number, weekReport: WeekReport): Observable<WeekReport> {
     Assert.isNumber(id, 'id类型不正确');
     weekReport = weekReport as WeekReport;
 
     return this.httpClient.put<WeekReport>(`/weekReport/${id}`, weekReport)
-      .pipe(tap(data =>{
+      .pipe(tap(data => {
         const state = this.snapshot;
         weekReport = _.find(state.pageData.content, {id});
+        if (weekReport) {
+          weekReport.reportTime = data.reportTime;
+        }
+        this.next(state);
+        this.pageAction(state.httpParams);
       }));
   }
-  
+
   @Action()
-  updateContextAction( weekReportId: number, contextUserIds: number[]): Observable<Context[]> {
+  updateContextAction(weekReportId: number, contextUserIds: number[]): Observable<Context[]> {
     Assert.isNumber(weekReportId, 'id类型不正确');
     const context = {contextUserIds};
     return this.httpClient.put<Context[]>(`/weekReport/contexts/${weekReportId}`, {contextUserIds})
-      .pipe(tap(contexts =>{
-        // const state = this.snapshot;
-        //
-        // // this.next(state);
+      .pipe(tap(contexts => {
+        const state = this.snapshot;
         this.getContextById(weekReportId);
       }));
   }

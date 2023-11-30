@@ -21,7 +21,7 @@ export class AuthorityDirective implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.userService.getCurrentLoginUser$().pipe(takeUntil(this.ngUserSubject$)).subscribe((user => {
-      if (!this.showing && user && user.role?.toUpperCase() === this.authority.toUpperCase()) {
+      if (!this.showing && user && user?.role?.name?.toUpperCase() === this?.authority.toUpperCase()) {
         this.showing = true;
         this.viewContainer.createEmbeddedView(this.templateRef);
       } else if (this.showing) {

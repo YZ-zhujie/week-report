@@ -88,7 +88,7 @@ export class UserApi implements MockApiInterface {
             username: randomString('userName', 4),
             name: randomString('name', 4),
             role: {
-              name: 'role_old_user'
+              name: 'role_admin'
             }
           } as User;
         }

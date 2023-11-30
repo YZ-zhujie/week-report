@@ -91,7 +91,6 @@ public class WeekReportServiceImpl implements WeekReportService {
             }
         }
         return contexts;
-
     }
 
     /**
