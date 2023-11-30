@@ -5,6 +5,7 @@ import {generatePage} from "@yunzhi/ng-common";
 import {Vote} from "../entity/vote";
 import {User} from "../entity/user";
 import {Role} from "../entity/role";
+import {roles} from "./user-api";
 
 /**
  *投票模拟Api
@@ -21,7 +22,6 @@ export class VoteApi implements MockApiInterface{
           const page = +params.get('page');
           const size = +params.get('size');
           this.name = params.get('name') ? params.get('name') : '';
-          console.log('th', this.name);
 
           Assert.isInteger(page, 'page类型不正确');
           Assert.isInteger(size, 'size类型不正确');
@@ -47,7 +47,7 @@ export class VoteApi implements MockApiInterface{
       password: randomString('yunzhi'),
       role: {
         id: randomNumber(),
-        name: randomString('新生') ,
+        name: roles[randomNumber(this.name.length)] ,
         weight: 5
       } as Role
     } as User;

@@ -30,8 +30,6 @@ export class MenuComponent implements OnInit, OnDestroy {
           this.menus = [];
         } else {
           this.menus = menus.filter(menu => menu.role.includes(user.role?.name));
-          console.log('role', user.role.name);
-          console.log('menu', this.menus);
         }
       });
 
