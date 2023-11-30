@@ -2,10 +2,9 @@
  * 角色实体
  */
 export interface Role {
-  toUpperCase(): unknown;
   id: number;
   /** 角色名称*/
-  name: string;
+  name: 'role_admin' | 'role_old_user' | 'role_user';
   /** 权重*/
   weight: number;
 }
