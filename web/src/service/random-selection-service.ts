@@ -4,7 +4,6 @@ import {Injectable} from "@angular/core";
 import {Action, Store} from "@tethys/store";
 import {HttpClient} from "@angular/common/http";
 import {Router} from "@angular/router";
-import {Vote} from "../entity/vote";
 import {Observable, tap} from "rxjs";
 import {Assert} from "@yunzhi/utils";
 
@@ -13,7 +12,7 @@ import {Assert} from "@yunzhi/utils";
  */
 interface RandomSelectionStatus extends Store<RandomSelection> {
   pageData: Page<RandomSelection>;
-  httpParams: { size: number, page: number, name?: string },
+  httpParams: { size: number, page: number },
 }
 /**
  * 随机选人service
@@ -27,7 +26,7 @@ export class RandomSelectionService extends Store<RandomSelectionStatus>{
               private router: Router) {
     super({
       pageData: new Page<RandomSelection>(),
-      httpParams: {page: 0, size: 0, name: ''}
+      httpParams: {page: 0, size: 0}
     });
   };
 
@@ -36,7 +35,7 @@ export class RandomSelectionService extends Store<RandomSelectionStatus>{
   }
 
   @Action()
-  pageDataAction(param: { page: number; size: number; name?: string }): Observable<Page<RandomSelection>> {
+  pageDataAction(param: { page: number; size: number }): Observable<Page<RandomSelection>> {
     Assert.isNumber(param.size, 'size 类型不正确');
     Assert.isNumber(param.page, 'page 类型不正确');
     // 获取当前的状态

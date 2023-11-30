@@ -18,7 +18,6 @@ export class RandomSelectionApi implements MockApiInterface{
           const params = options.params as HttpParams;
           const page = +params.get('page');
           const size = +params.get('size');
-          const name = params.get('name') ? params.get('name') : '';
 
           Assert.isInteger(page, 'page类型不正确');
           Assert.isInteger(size, 'size类型不正确');

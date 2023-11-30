@@ -21,7 +21,7 @@ export class IndexComponent extends BaseComponent implements OnInit{
   pageData: Page<RandomSelection> = new Page<RandomSelection>();
 
   param = {
-    page: 0, size: environment.size, name: ''
+    page: 0, size: environment.size,
   };
 
   formGroup = new FormGroup({
@@ -60,14 +60,6 @@ export class IndexComponent extends BaseComponent implements OnInit{
    */
   onChangeSize(size: number): void {
     this.param.size = size;
-    this.reload();
-  }
-
-  /**
-   * 根据名字进行查询
-   */
-  onQuery(): void {
-    this.param.name = this.formGroup.get('name').value;
     this.reload();
   }
 }
