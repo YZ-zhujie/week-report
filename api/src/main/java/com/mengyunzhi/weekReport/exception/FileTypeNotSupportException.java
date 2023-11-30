@@ -1,4 +1,4 @@
-package club.yunzhi.humanResources.exception;
+package com.mengyunzhi.weekReport.exception;
 
 /**
  * 文件类型不支持，用于对上传文件类型的校验

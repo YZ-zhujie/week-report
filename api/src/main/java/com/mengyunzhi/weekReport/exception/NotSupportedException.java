@@ -1,4 +1,4 @@
-package club.yunzhi.humanResources.exception;
+package com.mengyunzhi.weekReport.exception;
 
 /**
  * @author panjie 3792535@qq.com
