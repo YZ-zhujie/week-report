@@ -1,3 +1,13 @@
+<form class="form-inline" [formGroup]="formGroup" (ngSubmit)="onQuery()">
+  <input type="text" class="form-control mr-2 mt-3" formControlName="name" placeholder="投票人姓名">
+  <button type="submit" class="btn btn-info mt-3"><i class="bi bi-search"></i>查询</button>
+</form>
+
+<div class="row mb-2 mt-2">
+  <div class="col-md-6">
+    <yz-size [size]="param.size" (changeSize)="onChangeSize($event)"></yz-size>
+  </div>
+</div>
 
 <table class="table table-striped mt-2">
   <thead>
@@ -8,13 +18,21 @@
   </tr>
   </thead>
   <tbody>
-  <tr>
-    <td>1</td>
-    <td>A,B,D,C,E,F,G</td>
-    <td>2023.11.23</td>
+  <tr *ngFor="let randomSelection of pageData?.content; index as index">
+    <td>{{ index + 1 }}</td>
+    <td>
+      <label *ngFor="let user of randomSelection?.users; let last = last">
+        <a>{{user?.name}}{{ last ? '' : '、' }}</a>
+      </label>
+    </td>
+    <td>{{ randomSelection.createTime | date: 'yyyy-MM-dd'}}</td>
   </tr>
   </tbody>
 </table>
+<yz-page [size]="pageData?.size"
+         [page]="pageData?.number"
+         [totalElements]="pageData?.totalElements"
+         (changePage)="onChangePage($event)"></yz-page>
 
 
 

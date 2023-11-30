@@ -7,7 +7,6 @@ import {UserService} from "../../../service/user.service";
 import {takeUntil} from "rxjs";
 import {BaseComponent} from "../../../share/component/base-component";
 import {CommonService} from "../../../service/common-service";
-import {Action} from "@tethys/store";
 
 /**
  * 用户（成员）index组件

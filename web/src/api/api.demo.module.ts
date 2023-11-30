@@ -5,12 +5,16 @@ import {UserApi} from "./user-api";
 import {WeekReportApi} from "./week-report-api";
 import {RoleApi} from "./role-api";
 import {ContextApi} from "./context-api";
+import {VoteApi} from "./vote-api";
+import {RandomSelectionApi} from "./random-selection-api";
 
 export const apis = [
   UserApi,
   WeekReportApi,
   RoleApi,
-  ContextApi
+  ContextApi,
+  VoteApi,
+  RandomSelectionApi
 ]
 
 @NgModule({

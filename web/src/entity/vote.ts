@@ -5,10 +5,9 @@ import {User} from "./user";
  */
 export interface Vote {
   id: number,
-  /*投票情况*/
-  voteUsers: User[],
-  /*投票者*/
+  /*投票人*/
   voter: User,
+  /*投票情况*/
   /*投票时间*/
   voteTime: number,
 }
