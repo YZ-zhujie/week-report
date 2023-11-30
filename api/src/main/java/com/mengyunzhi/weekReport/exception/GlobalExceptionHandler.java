@@ -1,4 +1,4 @@
-package club.yunzhi.humanResources.exception;
+package com.mengyunzhi.weekReport.exception;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.slf4j.Logger;

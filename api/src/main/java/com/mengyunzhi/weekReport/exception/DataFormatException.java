@@ -1,4 +1,4 @@
-package club.yunzhi.humanResources.exception;
+package com.mengyunzhi.weekReport.exception;
 
 /**
  * 数据格式异常

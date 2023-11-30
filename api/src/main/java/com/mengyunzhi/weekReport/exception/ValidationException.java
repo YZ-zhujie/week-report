@@ -1,4 +1,4 @@
-package club.yunzhi.humanResources.exception;
+package com.mengyunzhi.weekReport.exception;
 
 public class ValidationException extends RuntimeException {
     public ValidationException(String message) {

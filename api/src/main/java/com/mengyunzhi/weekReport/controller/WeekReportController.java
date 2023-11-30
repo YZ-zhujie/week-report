@@ -42,7 +42,6 @@ public class WeekReportController {
 
     @PostMapping
     public WeekReport save(@RequestBody WeekReportDto.SaveRequest request) {
-        System.out.printf(String.valueOf(request.getReportTime()));
         return this.weekReportService.save(request);
     }
 

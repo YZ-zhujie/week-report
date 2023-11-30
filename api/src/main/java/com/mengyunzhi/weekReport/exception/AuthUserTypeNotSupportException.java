@@ -1,4 +1,4 @@
-package club.yunzhi.humanResources.exception;
+package com.mengyunzhi.weekReport.exception;
 
 /**
  * 认证用户类型不支持。比如使用普通的web用户获取client端的资源
