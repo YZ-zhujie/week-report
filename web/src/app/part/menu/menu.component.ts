@@ -13,24 +13,28 @@ import {menus} from 'src/conf/menu.config';
   styleUrls: ['./menu.component.css']
 })
 export class MenuComponent implements OnInit, OnDestroy {
-  
+
   menus = new Array<BaseMenu>();
   environment = environment;
   private subscription: Subscription | undefined;
-  
+
   constructor(private router: Router,
               private userService: UserService) {
   }
-  
+
   ngOnInit(): void {
     this.menus = [];
     this.userService.getCurrentLoginUser$()
       .subscribe(user => {
-        this.menus = menus;
+        if (!user) {
+          this.menus = [];
+        } else {
+          this.menus = menus.filter(menu => menu.role.filter( v => menu.role.includes(user.role?.name)));
+        }
       });
-    
+
   }
-  
+
   /**
    * 判断当前菜单是否激活
    * @param menu 菜单
@@ -52,21 +56,21 @@ export class MenuComponent implements OnInit, OnDestroy {
     // 判断当前路由是否激活
     return mainRoute === menu.url;
   }
-  
+
   getBackgroundColor(menu: BaseMenu): string | undefined {
     if (this.active(menu)) {
       return environment.color;
     }
     return undefined;
   }
-  
+
   getTextColor(menu: BaseMenu): string | undefined {
     if (this.active(menu)) {
       return 'white';
     }
     return undefined;
   }
-  
+
   ngOnDestroy(): void {
     if (isNotNullOrUndefined(this.subscription)) {
       /** 取消订阅 */
