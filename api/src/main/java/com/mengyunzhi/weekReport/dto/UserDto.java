@@ -33,5 +33,4 @@ public class UserDto {
         private String oldPassword;
         private String newPassword;
     }
-
 }

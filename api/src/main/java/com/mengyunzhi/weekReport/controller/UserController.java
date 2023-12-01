@@ -108,6 +108,16 @@ public class UserController {
         return this.userService.getContactPhone(id);
     }
 
+    @GetMapping("usernameExist")
+    public boolean usernameExist(@RequestParam String username) {
+        return this.userService.existsByUsername(username);
+    }
+
+    @GetMapping("contactPhoneExist")
+    public boolean contactPhoneExist(@RequestParam String contactPhone) {
+        return this.userService.contactPhoneExist(contactPhone);
+    }
+
     interface PageJsonView {
     }
 

@@ -22,4 +22,8 @@ public interface UserRepository extends PagingAndSortingRepository<User, Long>, 
     }
 
     Optional<User> findByUsernameAndStatusIsTrueAndDeletedIsFalse(String username);
+
+    boolean existsByUsernameAndDeletedIsFalse(String username);
+
+    boolean existsByContactPhoneAndDeletedIsFalse(String contactPhone);
 }
