@@ -9,7 +9,7 @@ const routes: Routes = [
     component: IndexComponent
   },
   {
-    path: 'detail',
+    path: 'detail/:id',
     component: DetailComponent
   }
 ];

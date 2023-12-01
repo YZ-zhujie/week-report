@@ -27,7 +27,7 @@ export class VoteApi implements MockApiInterface{
           Assert.isInteger(size, 'size类型不正确');
           return generatePage<Vote>(page, size, index => {
             return {
-              id: randomNumber(20),
+              id: index + 1,
               voter: this.getVoter(),
               voteTime: new Date().getTime(),
             } as Vote;
