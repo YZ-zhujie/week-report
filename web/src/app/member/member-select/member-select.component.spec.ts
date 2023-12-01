@@ -2,7 +2,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MemberSelectComponent } from './member-select.component';
 import {HttpClientTestingModule} from "@angular/common/http/testing";
-import {NgModule} from "@angular/core";
 import {NzSelectModule} from "ng-zorro-antd/select";
 import {ReactiveFormsModule} from "@angular/forms";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";

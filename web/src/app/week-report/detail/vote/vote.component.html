@@ -4,25 +4,16 @@
   </ol>
 </nav>
 
-<form (ngSubmit)="onSubmit()">
-  <div class="form-group row">
-    <label class="offset-3 col-sm-1 col-form-label"><code>*</code>1</label>
-    <div class="col-sm-4 ">
-      <app-member-select></app-member-select>
+<form *ngIf="form" (ngSubmit)="onSubmit()" [formGroup]="form">
+  <ng-container *ngFor="let field of users; index as i">
+    <div class="form-group row">
+      <label class="offset-3 col-sm-1 col-form-label"><code>*</code>{{i + 1}}</label>
+      <div class="col-sm-4 ">
+        <app-member-select  [members]="abc"  formControlName="{{ i + 1 }}"></app-member-select>
+      </div>
     </div>
-  </div>
-  <div class="form-group row">
-    <label class="offset-3 col-sm-1 col-form-label"><code>*</code>2</label>
-    <div class="col-sm-4 ">
-      <app-member-select></app-member-select>
-    </div>
-  </div>
-  <div class="form-group row">
-    <label class="offset-3 col-sm-1 col-form-label"><code>*</code>3</label>
-    <div class="col-sm-4 ">
-      <app-member-select></app-member-select>
-    </div>
-  </div>
+  </ng-container>
+
   <hr/>
   <div class="form-group row ">
     <div class="col-12 text-right">

@@ -3,6 +3,7 @@ package com.mengyunzhi.weekReport.controller;
 import com.mengyunzhi.weekReport.dto.ContextDto;
 import com.mengyunzhi.weekReport.dto.WeekReportDto;
 import com.mengyunzhi.weekReport.entity.Context;
+import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.entity.WeekReport;
 import com.mengyunzhi.weekReport.service.WeekReportService;
 import org.springframework.data.domain.Page;
@@ -33,6 +34,11 @@ public class WeekReportController {
     @GetMapping("getContexts/{id}")
     public List<Context> getWeekReportContextsById(@PathVariable Long id) {
         return this.weekReportService.getWeekReportContextsById(id);
+    }
+
+    @GetMapping("getContextUsers/{id}")
+    public List<User> getContextUsersById(@PathVariable Long id) {
+        return this.weekReportService.getContextUsers(id);
     }
 
     @PutMapping("contexts/{id}")
