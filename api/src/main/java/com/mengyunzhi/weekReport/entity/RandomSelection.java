@@ -1,0 +1,23 @@
+package com.mengyunzhi.weekReport.entity;
+
+import javax.persistence.Entity;
+import javax.persistence.OneToMany;
+import java.util.List;
+
+@Entity
+public class RandomSelection extends BaseEntity<Long> {
+
+    /** 选到的人*/
+    @OneToMany
+    private List<User> users;
+
+    public List<User> getUsers() {
+        return users;
+    }
+
+    public void setUsers(List<User> users) {
+        this.users = users;
+    }
+
+
+}

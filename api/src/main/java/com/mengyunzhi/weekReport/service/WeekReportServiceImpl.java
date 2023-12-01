@@ -2,9 +2,11 @@ package com.mengyunzhi.weekReport.service;
 
 import com.mengyunzhi.weekReport.dto.WeekReportDto;
 import com.mengyunzhi.weekReport.entity.Context;
+import com.mengyunzhi.weekReport.entity.RandomSelection;
 import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.entity.WeekReport;
 import com.mengyunzhi.weekReport.repository.ContextRepository;
+import com.mengyunzhi.weekReport.repository.RandomSelectionRepository;
 import com.mengyunzhi.weekReport.repository.UserRepository;
 import com.mengyunzhi.weekReport.repository.WeekReportRepository;
 import org.springframework.data.domain.Page;
@@ -23,11 +25,13 @@ public class WeekReportServiceImpl implements WeekReportService {
     private final UserRepository userRepository;
     private final WeekReportRepository weekReportRepository;
     private final ContextRepository contextRepository;
+    private final RandomSelectionRepository randomSelectionRepository;
 
-    public WeekReportServiceImpl(UserRepository userRepository, WeekReportRepository weekReportRepository, ContextRepository contextRepository) {
+    public WeekReportServiceImpl(UserRepository userRepository, WeekReportRepository weekReportRepository, ContextRepository contextRepository, RandomSelectionRepository randomSelectionRepository) {
         this.userRepository = userRepository;
         this.weekReportRepository = weekReportRepository;
         this.contextRepository = contextRepository;
+        this.randomSelectionRepository = randomSelectionRepository;
     }
 
     @Override
@@ -76,6 +80,7 @@ public class WeekReportServiceImpl implements WeekReportService {
     @Override
     public List<Context> updateContextAction(Long id, List<Long> contextUserIds) {
         List<Context> contexts = this.getWeekReportContextsById(id);
+        List<User> users = new ArrayList<User>();
 
         for (Context context: contexts) {
             for (Long contextUserId: contextUserIds ) {
@@ -83,10 +88,24 @@ public class WeekReportServiceImpl implements WeekReportService {
                 {
                     context.setRandom(true);
                     this.contextRepository.save(context);
+                   User user =this.userRepository.findById(contextUserId).orElseThrow(EntityNotFoundException:: new);
+                   users.add(user);
                 }
             }
         }
+
+        this.saveRandomSelection(users);
         return contexts;
+    }
+
+    /**
+     * 保存选中的用户
+     * @param users 选人的用户列表
+     */
+    public void saveRandomSelection(List<User> users) {
+        RandomSelection randomSelection = new RandomSelection();
+        randomSelection.setUsers(users);
+        this.randomSelectionRepository.save(randomSelection);
     }
 
     @Override
