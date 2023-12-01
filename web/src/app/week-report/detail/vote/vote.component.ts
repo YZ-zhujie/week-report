@@ -16,10 +16,8 @@ import {forEach} from "lodash";
   styleUrls: ['./vote.component.css']
 })
 export class VoteComponent implements OnInit{
-
   users: User[];
   abc: User[];
-
   form: FormGroup;
   weekReportId: number;
 
@@ -35,7 +33,6 @@ export class VoteComponent implements OnInit{
     const parentRoute = this.route.parent; // 获取父级路由
     parentRoute?.params.subscribe(params => {
       this.weekReportId = params['id']; // 获取父级路由中的 id 参数
-
     });
 
     this.weekReportService.getContextUsers(this.weekReportId)
@@ -57,20 +54,16 @@ export class VoteComponent implements OnInit{
             // 过滤掉与 idsToFilter 中任何一个 id 相同的元素
             let filteredUsers = this.users.filter(user => !idsToFilter.includes(user.id));
             this.abc = filteredUsers;
-
           })
         }
       });
-
-
   }
 
   createGroup() {
     const group = this.fb.group({});
-
-        for (let i= 1 ; i <= this.users.length; i++) {
+    for (let i= 1 ; i <= this.users.length; i++) {
         group.addControl(`${i}`, this.fb.control<User>(null))
-      }
+    }
     return group;
   }
 
@@ -79,7 +72,6 @@ export class VoteComponent implements OnInit{
   }
 
   onSubmit() {
-    console.log('发送', this.form.value);
   }
 
   onUserSelected($event: string) {
