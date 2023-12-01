@@ -26,4 +26,10 @@ public interface UserService {
     String resetPassword(Long id);
 
     Boolean changeState(Long id);
+
+    Boolean checkPasswordIsRight(String oldPassword);
+
+    void updatePassword(String oldPassword, String newPassword);
+
+    String getContactPhone(Long id);
 }

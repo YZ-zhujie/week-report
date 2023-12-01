@@ -1,6 +1,6 @@
 import {Observable, of} from "rxjs";
 import {User} from "../../entity/user";
-import {randomNumber, randomString} from "@yunzhi/utils";
+import {Assert, randomNumber, randomString} from "@yunzhi/utils";
 
 export class UserServiceStub {
 
@@ -14,5 +14,14 @@ export class UserServiceStub {
       }
     } as User;
     return of(user);
+  }
+
+  /**
+   * 获取当前用户手机号
+   */
+  getContactPhone(id: number): Observable<string> {
+    Assert.isNumber(id, 'id 类型不正确');
+
+    return of('13900000000');
   }
 }

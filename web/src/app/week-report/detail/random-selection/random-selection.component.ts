@@ -17,25 +17,24 @@ import {CommonService} from "../../../../service/common-service";
   styleUrls: ['./random-selection.component.css']
 })
 export class RandomSelectionComponent extends BaseComponent implements OnInit {
-  
+
   contexts: Context[];
   showYzModal = false;
   rolesMember: Context[];
   oldMember: Context[];
   newMember: Context[];
-  
+
   weekReportId: number;
-  
+
   formGroup = new FormGroup({
-    roles: new FormControl<Array<Role>>(null),
-    numbers: new FormControl<number>(null)
+    roles: new FormControl<Array<Role>>(null), numbers: new FormControl<number>(null)
   });
-  
+
+
   constructor(private router: Router,
               private route: ActivatedRoute,
               private weekReportService: WeekReportService,
-              private commonService: CommonService
-             ) {
+              private commonService: CommonService) {
     super();
   }
 
@@ -44,9 +43,9 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
     parentRoute?.params.subscribe(params => {
       this.weekReportId = params['id']; // 获取父级路由中的 id 参数
     });
-    
+
     this.weekReportService.select(WeekReportService.getContextById)
-      .pipe(skip(1), takeUntil(this.ngOnDestroy$))
+      .pipe(takeUntil(this.ngOnDestroy$))
       .subscribe({
         next: (contexts) => {
           if (contexts) {
@@ -56,59 +55,55 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
           }
         }
       });
-    
+
     this.formGroup.valueChanges.subscribe(v => {
       if (this.formGroup.get('roles').value) {
         this.rolesMember = this.contexts.filter((value => {
           return this.formGroup.get('roles').value.some(role => role.id === value.user.role.id);
         }));
-      }
-      else {
+      } else {
         this.rolesMember = this.contexts;
       }
     })
   }
-  
+
   onSubmit() {
-    
-    this.weekReportService.updateContextAction(this.weekReportId, this.rolesMember.map((v => v.user.id)))
+  
+  this.weekReportService.updateContextAction(this.weekReportId, this.rolesMember.map((v => v.user.id)))
       .subscribe({
         next: () => {
           this.commonService.success(() => {
             this.onClose();
           }, '修改成功');
-        },
-        error: () => {
+        }, error: () => {
           this.commonService.error(() => {
             this.onClose();
           }, '修改失败');
         }
       })
-    
+
   }
 
-  onClose(): void{
+  onClose(): void {
     this.router.navigate(['../'], {relativeTo: this.route});
   }
-  
+
   /**
    * 抽查人数
    */
   spotCheck() {
-    this.rolesMember = this.getRandomSelection(this.formGroup.get("numbers").value,this.contexts);
+    this.rolesMember = this.getRandomSelection(this.formGroup.get("numbers").value, this.contexts);
     this.showYzModal = true;
-    
   }
-  
+
   /**
    *
    */
   getRandomSelection(number: number, contexts: Context[]) {
-    
     if (contexts.length < number) {
       throw new Error('选取的人数超过最大人数');
     }
-    
+
     // 洗牌算法（Fisher-Yates）来打乱数组
     for (let i = contexts.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
@@ -116,6 +111,4 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
     }
     return contexts.slice(0, number);
   }
-  
-  
 }

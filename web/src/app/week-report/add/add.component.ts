@@ -15,6 +15,8 @@ export class AddComponent extends BaseComponent implements OnInit{
 
   reportTime  = new FormControl<number>(null);
 
+  disabledDate = (reportTime: Date): boolean => reportTime.getTime() < new Date().getTime();
+
   constructor(private route: ActivatedRoute,
               private router: Router,
               private weekReportService: WeekReportService,

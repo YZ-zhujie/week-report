@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { OverallRankRoutingModule } from './overall-rank-routing.module';
 import { IndexComponent } from './index/index.component';
 import { DetailComponent } from './detail/detail.component';
+import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
 
 /**
  * 总排名模块
@@ -13,9 +14,11 @@ import { DetailComponent } from './detail/detail.component';
     IndexComponent,
     DetailComponent
   ],
-  imports: [
-    CommonModule,
-    OverallRankRoutingModule
-  ]
+    imports: [
+        CommonModule,
+        OverallRankRoutingModule,
+        YzPageModule,
+        YzSizeModule
+    ]
 })
 export class OverallRankModule { }

@@ -7,6 +7,7 @@ import {RoleApi} from "./role-api";
 import {ContextApi} from "./context-api";
 import {VoteApi} from "./vote-api";
 import {RandomSelectionApi} from "./random-selection-api";
+import {RankApi} from "./rank-api";
 
 export const apis = [
   UserApi,
@@ -14,7 +15,8 @@ export const apis = [
   RoleApi,
   ContextApi,
   VoteApi,
-  RandomSelectionApi
+  RandomSelectionApi,
+  RankApi
 ]
 
 @NgModule({
