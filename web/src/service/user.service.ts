@@ -240,11 +240,11 @@ export class UserService extends Store<UserStatus> {
 
   contactPhoneExist(contactPhone: string): Observable<boolean> {
     Assert.isString(contactPhone, 'contactPhone类型不正确');
-    return this.httpClient.get<boolean>("user/contactPhoneExist", {params: {contactPhone}})
+    return this.httpClient.get<boolean>("/user/contactPhoneExist", {params: {contactPhone}})
   }
 
   existsByUsername(username: string): Observable<boolean> {
     Assert.isString(username, 'username类型不正确');
-    return this.httpClient.get<boolean>("user/usernameExist", {params: {username}})
+    return this.httpClient.get<boolean>("/user/usernameExist", {params: {username}})
   }
 }
