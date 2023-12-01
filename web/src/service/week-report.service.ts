@@ -79,12 +79,12 @@ export class WeekReportService extends Store<WeekReportStatus> {
       this.next(state);
     }))
   }
-  
+
   /**
    * 内容里面被选中的用户
+   *
    * @param id
    */
-  @Action()
   getContextUsers(id: number): Observable<User[]> {
     return this.httpClient.get<User[]>(`/weekReport/getContextUsers/${id}`);
   }

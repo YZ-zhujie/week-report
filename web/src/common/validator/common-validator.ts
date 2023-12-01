@@ -96,32 +96,32 @@ export class CommonValidator {
 
 
 
-  // /**
-  //  * 用户的用户名是否存在
-  //  */
-  // userUniqueUsername(): (control: AbstractControl) => Observable<ValidationErrors | null> {
-  //   return (control: AbstractControl): Observable<ValidationErrors | null> => {
-  //     const username = control.value;
-  //     return CommonValidator.userService.existsByUsername(username)
-  //       .pipe(map(data => {
-  //         return data ? {uniqueUsername: data} : null;
-  //       }));
-  //   };
-  // }
+  /**
+   * 用户的用户名是否存在
+   */
+  userUniqueUsername(): (control: AbstractControl) => Observable<ValidationErrors | null> {
+    return (control: AbstractControl): Observable<ValidationErrors | null> => {
+      const username = control.value;
+      return CommonValidator.userService.existsByUsername(username)
+        .pipe(map(data => {
+          return data ? {uniqueUsername: data} : null;
+        }));
+    };
+  }
 
   /**
    * 用户手机号是否已经存在
    */
-  // userUniqueContactPhone(initValue?: string): (control: AbstractControl) => Observable<ValidationErrors | null> {
-  //   return (control: AbstractControl): Observable<ValidationErrors | null> => {
-  //     const contactPhone = control.value;
-  //     if (contactPhone === '' || contactPhone?.trim() === initValue) {
-  //       return of(null);
-  //     }
-  //     return CommonValidator.userService.contactPhoneExist(contactPhone)
-  //       .pipe(map(data => {
-  //         return data ? {uniqueContactPhone: data} : null;
-  //       }));
-  //   };
-  // }
+  userUniqueContactPhone(initValue?: string): (control: AbstractControl) => Observable<ValidationErrors | null> {
+    return (control: AbstractControl): Observable<ValidationErrors | null> => {
+      const contactPhone = control.value;
+      if (contactPhone === '' || contactPhone?.trim() === initValue) {
+        return of(null);
+      }
+      return CommonValidator.userService.contactPhoneExist(contactPhone)
+        .pipe(map(data => {
+          return data ? {uniqueContactPhone: data} : null;
+        }));
+    };
+  }
 }

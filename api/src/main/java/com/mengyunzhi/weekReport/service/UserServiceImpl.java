@@ -153,4 +153,14 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     public String getContactPhone(Long id) {
         return this.getById(id).getContactPhone();
     }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return this.userRepository.existsByUsernameAndDeletedIsFalse(username);
+    }
+
+    @Override
+    public boolean contactPhoneExist(String contactPhone) {
+        return this.userRepository.existsByContactPhoneAndDeletedIsFalse(contactPhone);
+    }
 }

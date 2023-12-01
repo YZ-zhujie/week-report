@@ -32,4 +32,8 @@ public interface UserService {
     void updatePassword(String oldPassword, String newPassword);
 
     String getContactPhone(Long id);
+
+    boolean existsByUsername(String username);
+
+    boolean contactPhoneExist(String contactPhone);
 }
