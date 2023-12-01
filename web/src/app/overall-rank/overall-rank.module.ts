@@ -5,6 +5,7 @@ import { OverallRankRoutingModule } from './overall-rank-routing.module';
 import { IndexComponent } from './index/index.component';
 import { DetailComponent } from './detail/detail.component';
 import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
+import {MatTooltipModule} from "@angular/material/tooltip";
 
 /**
  * 总排名模块
@@ -18,7 +19,8 @@ import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
         CommonModule,
         OverallRankRoutingModule,
         YzPageModule,
-        YzSizeModule
+        YzSizeModule,
+        MatTooltipModule
     ]
 })
 export class OverallRankModule { }

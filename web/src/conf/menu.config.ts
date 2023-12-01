@@ -13,31 +13,31 @@ export const menus: Array<BaseMenu> = [
   {
     name: '周汇报管理',
     url: 'weekReport',
-    icon: '',
+    icon: 'bi bi-calendar2-week-fill',
     role: ['role_admin', 'role_old_user', 'role_user']
   },
   {
     name: '总排名管理',
     url: 'overallRank',
-    icon: '',
+    icon: 'bi bi-sort-down',
     role: ['role_admin', 'role_old_user', 'role_user']
   },
   {
     name: '成员管理',
     url: 'member',
-    icon: '',
+    icon: 'bi bi-people-fill',
     role: ['role_admin', 'role_old_user']
   },
   {
     name: '投票记录',
     url: 'vote',
-    icon: '',
+    icon: 'bi bi-list-ol',
     role: ['role_admin', 'role_old_user']
   },
   {
     name: '选人记录',
     url: 'randomSelection',
-    icon: '',
+    icon: 'bi bi-person-check-fill',
     role: ['role_admin', 'role_old_user', 'role_user']
   },
   {

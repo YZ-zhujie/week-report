@@ -14,6 +14,7 @@ import { EditComponent } from './edit/edit.component';
 import {NzSwitchModule} from "ng-zorro-antd/switch";
 import { MemberSelectComponent } from './member-select/member-select.component';
 import {NzSelectModule} from "ng-zorro-antd/select";
+import {MatTooltipModule} from "@angular/material/tooltip";
 
 /**
  * 成员模块
@@ -28,18 +29,19 @@ import {NzSelectModule} from "ng-zorro-antd/select";
   exports: [
     MemberSelectComponent
   ],
-  imports: [
-    CommonModule,
-    MemberRoutingModule,
-    ReactiveFormsModule,
-    YzSizeModule,
-    YzPageModule,
-    FormsModule,
-    DialogEntryModule,
-    PipeModule,
-    RoleModule,
-    NzSwitchModule,
-    NzSelectModule
-  ]
+    imports: [
+        CommonModule,
+        MemberRoutingModule,
+        ReactiveFormsModule,
+        YzSizeModule,
+        YzPageModule,
+        FormsModule,
+        DialogEntryModule,
+        PipeModule,
+        RoleModule,
+        NzSwitchModule,
+        NzSelectModule,
+        MatTooltipModule
+    ]
 })
 export class MemberModule { }

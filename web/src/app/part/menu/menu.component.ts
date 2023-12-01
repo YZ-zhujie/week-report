@@ -66,7 +66,7 @@ export class MenuComponent implements OnInit, OnDestroy {
 
   getTextColor(menu: BaseMenu): string | undefined {
     if (this.active(menu)) {
-      return 'white';
+      return 'black';
     }
     return undefined;
   }

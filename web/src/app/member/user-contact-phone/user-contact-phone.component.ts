@@ -11,8 +11,6 @@ import {UserService} from "../../../service/user.service";
 })
 export class UserContactPhoneComponent {
 
-  authorities = ['ROLE_ADMIN', 'user:getContactPhone'];
-
   @Input()
   user = {} as { id: number; contactPhone: string; dirtyContactPhone: string };
 
