@@ -28,4 +28,10 @@ public class UserDto {
        private Boolean status;
     }
 
+    @Data
+    public static class UpdatePassword {
+        private String oldPassword;
+        private String newPassword;
+    }
+
 }

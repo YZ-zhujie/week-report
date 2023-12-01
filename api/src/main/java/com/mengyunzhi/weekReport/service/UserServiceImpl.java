@@ -14,6 +14,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
@@ -24,11 +25,13 @@ import java.util.Optional;
 public class UserServiceImpl implements UserService, UserDetailsService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public UserServiceImpl(UserRepository userRepository, RoleRepository roleRepository) {
+    public UserServiceImpl(UserRepository userRepository, RoleRepository roleRepository, PasswordEncoder passwordEncoder) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Override
@@ -125,5 +128,22 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         Boolean status = user.getStatus();
         user.setStatus(!status);
         return this.userRepository.save(user).getStatus();
+    }
+
+    @Override
+    public Boolean checkPasswordIsRight(String oldPassword) {
+        return this.getCurrentLoginUser().isPresent() && this.passwordEncoder.matches(oldPassword, this.getCurrentLoginUser().get().getPassword());
+    }
+
+    @Override
+    public void updatePassword(String oldPassword, String newPassword) {
+        this.getCurrentLoginUser().ifPresent(user -> {
+            if (this.passwordEncoder.matches(oldPassword, user.getPassword())) {
+                user.setPassword(newPassword);
+                User currentUser = this.userRepository.findById(user.getId()).get();
+                currentUser.setPassword(newPassword);
+                this.userRepository.save(currentUser);
+            }
+        });
     }
 }
