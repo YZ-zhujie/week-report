@@ -3,7 +3,6 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { IndexComponent } from './index.component';
 import {RouterTestingModule} from "@angular/router/testing";
 import {HttpClientTestingModule} from "@angular/common/http/testing";
-import {ActivatedRoute} from "@angular/router";
 import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
 import {ReactiveFormsModule} from "@angular/forms";
 import {PipeModule} from "../../../share/pipe/pipe.module";
