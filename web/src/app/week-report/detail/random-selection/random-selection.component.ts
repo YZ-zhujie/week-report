@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 import {WeekReportService} from "../../../../service/week-report.service";
-import {filter, map, skip, takeUntil} from "rxjs";
+import {skip, takeUntil} from "rxjs";
 import {BaseComponent} from "../../../../share/component/base-component";
 import {Context} from "../../../../entity/context";
 import {FormControl, FormGroup} from "@angular/forms";
@@ -31,7 +31,10 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   });
 
 
-  constructor(private router: Router, private route: ActivatedRoute, private weekReportService: WeekReportService, private commonService: CommonService) {
+  constructor(private router: Router,
+              private route: ActivatedRoute,
+              private weekReportService: WeekReportService,
+              private commonService: CommonService) {
     super();
   }
 
@@ -65,18 +68,8 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   }
 
   onSubmit() {
-    let contextUserIds: string;
-    /**
-     * 这里是抽中人后，进行汇报，按理说是在后台进行，然后在去重新请求数据
-     */
-    // this.rolesMember.forEach((value) => {
-    //   if (value.hasOwnProperty('random')) {
-    //     value.random = true;
-    //   }
-    // });
-
-
-    this.weekReportService.updateContextAction(this.weekReportId, this.rolesMember.map((v => v.user.id)))
+  
+  this.weekReportService.updateContextAction(this.weekReportId, this.rolesMember.map((v => v.user.id)))
       .subscribe({
         next: () => {
           this.commonService.success(() => {

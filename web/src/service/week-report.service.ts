@@ -7,6 +7,7 @@ import {Assert} from "@yunzhi/utils";
 import {HttpClient} from "@angular/common/http";
 import {Context} from "../entity/context";
 import * as _ from 'lodash';
+import {User} from "../entity/user";
 
 
 /**
@@ -77,6 +78,15 @@ export class WeekReportService extends Store<WeekReportStatus> {
 
       this.next(state);
     }))
+  }
+
+  /**
+   * 内容里面被选中的用户
+   *
+   * @param id
+   */
+  getContextUsers(id: number): Observable<User[]> {
+    return this.httpClient.get<User[]>(`/weekReport/getContextUsers/${id}`);
   }
 
   @Action()

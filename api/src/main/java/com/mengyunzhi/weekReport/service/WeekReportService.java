@@ -2,6 +2,7 @@ package com.mengyunzhi.weekReport.service;
 
 import com.mengyunzhi.weekReport.dto.WeekReportDto;
 import com.mengyunzhi.weekReport.entity.Context;
+import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.entity.WeekReport;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -23,4 +24,6 @@ public interface WeekReportService {
     WeekReport getById(Long id);
 
     void delete(Long id);
+
+    List<User> getContextUsers(Long id);
 }

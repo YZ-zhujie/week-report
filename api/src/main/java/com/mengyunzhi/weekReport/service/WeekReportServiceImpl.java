@@ -18,6 +18,7 @@ import org.springframework.util.Assert;
 import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 
 @Service
@@ -125,6 +126,16 @@ public class WeekReportServiceImpl implements WeekReportService {
     @Override
     public void delete(Long id) {
         this.weekReportRepository.deleteById(id);
+    }
+
+    @Override
+    public List<User> getContextUsers(Long id) {
+        List<Context> contexts = this.getWeekReportContextsById(id);
+
+        return contexts.stream()
+                .filter(Context::getRandom) // Assuming there is a method isRandom in the Context class
+                .map(Context::getUser)
+                .collect(Collectors.toList());
     }
 
     /**

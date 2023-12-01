@@ -34,6 +34,7 @@ public class UserController {
     }
 
     @GetMapping("currentLoginUser")
+    @JsonView(GetCurrentLoginUser.class)
     public User getCurrentLoginUser() {
         Optional<User> user = this.userService.getCurrentLoginUser();
         if (user.isPresent()) {
@@ -101,9 +102,30 @@ public class UserController {
         this.userService.updatePassword(request.getOldPassword(), request.getNewPassword());
     }
 
+    @GetMapping("contactPhone/{id}")
+    @JsonView(GetContactPhoneJsonView.class)
+    public String contactPhone(@PathVariable Long id) {
+        return this.userService.getContactPhone(id);
+    }
+
+    @GetMapping("usernameExist")
+    public boolean usernameExist(@RequestParam String username) {
+        return this.userService.existsByUsername(username);
+    }
+
+    @GetMapping("contactPhoneExist")
+    public boolean contactPhoneExist(@RequestParam String contactPhone) {
+        return this.userService.contactPhoneExist(contactPhone);
+    }
+
     interface PageJsonView {
     }
 
     interface GetByIdJsonView extends User.ContactPhoneJsonView {
     }
+
+    interface GetContactPhoneJsonView extends User.ContactPhoneJsonView {
+    }
+
+    interface GetCurrentLoginUser {}
 }
