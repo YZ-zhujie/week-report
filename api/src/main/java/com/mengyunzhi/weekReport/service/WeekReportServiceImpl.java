@@ -54,17 +54,17 @@ public class WeekReportServiceImpl implements WeekReportService {
         List<User> users = this.getUsers();
         List<Context> contexts = new ArrayList<Context>();
 
-        for (User user1: users) {
-           Context context = new Context();
-           context.setUser(user1);
-           context.setLastStudyPlan(null);
-           context.setNextStudyPlan(null);
-           context.setFinishStatus(null);
-           context.setRandom(false);
-           context.setAttend(true);
-           context.setRank(0);
-           contexts.add(context);
-           this.contextRepository.save(context);
+        for (User user1 : users) {
+            Context context = new Context();
+            context.setUser(user1);
+            context.setLastStudyPlan(null);
+            context.setNextStudyPlan(null);
+            context.setFinishStatus(null);
+            context.setRandom(false);
+            context.setAttend(true);
+            context.setRank(0);
+            contexts.add(context);
+            this.contextRepository.save(context);
         }
         weekReport.setContents(contexts);
 
@@ -82,14 +82,13 @@ public class WeekReportServiceImpl implements WeekReportService {
         List<Context> contexts = this.getWeekReportContextsById(id);
         List<User> users = new ArrayList<User>();
 
-        for (Context context: contexts) {
-            for (Long contextUserId: contextUserIds ) {
-                if (context.getUser().getId() == contextUserId)
-                {
+        for (Context context : contexts) {
+            for (Long contextUserId : contextUserIds) {
+                if (context.getUser().getId() == contextUserId) {
                     context.setRandom(true);
                     this.contextRepository.save(context);
-                   User user =this.userRepository.findById(contextUserId).orElseThrow(EntityNotFoundException:: new);
-                   users.add(user);
+                    User user = this.userRepository.findById(contextUserId).orElseThrow(EntityNotFoundException::new);
+                    users.add(user);
                 }
             }
         }
@@ -100,6 +99,7 @@ public class WeekReportServiceImpl implements WeekReportService {
 
     /**
      * 保存选中的用户
+     *
      * @param users 选人的用户列表
      */
     public void saveRandomSelection(List<User> users) {
