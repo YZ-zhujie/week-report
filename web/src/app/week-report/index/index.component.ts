@@ -7,6 +7,8 @@ import {FormControl} from "@angular/forms";
 import {WeekReportService} from "../../../service/week-report.service";
 import {takeUntil} from "rxjs";
 import {CommonService} from "../../../service/common-service";
+import {UserService} from "../../../service/user.service";
+import {User} from "../../../entity/user";
 
 /**
  * 每周汇报的index组件
@@ -17,7 +19,7 @@ import {CommonService} from "../../../service/common-service";
   styleUrls: ['./index.component.css']
 })
 export class IndexComponent extends BaseComponent implements OnInit{
-
+  user: User;
   pageData = new Page<WeekReport>();
 
   param = {
@@ -29,11 +31,18 @@ export class IndexComponent extends BaseComponent implements OnInit{
   name = new FormControl<string>('');
 
   constructor(private weekReportService: WeekReportService,
-              private commonService: CommonService) {
+              private commonService: CommonService,
+              private userService: UserService) {
     super();
   }
 
   ngOnInit(): void {
+    this.userService.getCurrentLoginUser$().subscribe(user => {
+      if(user) {
+        this.user = user as User
+      }
+    });
+
     this.weekReportService.select(WeekReportService.pageData).pipe(takeUntil(this.ngOnDestroy$))
       .subscribe(data => {
         this.pageData = data;
