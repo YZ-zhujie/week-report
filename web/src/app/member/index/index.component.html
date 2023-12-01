@@ -36,9 +36,9 @@
       <nz-switch nzSize="small" dir="ltr" [ngModel]="user?.status" nzCheckedChildren="正常"
                  nzUnCheckedChildren="解冻" (ngModelChange)="onChangeState(user.id, user.status)"></nz-switch></td>
     <td>
-      <a class="text-primary mr-3" routerLink="edit/{{user.id}}">编辑</a>
-      <a class="text-danger mr-3" (click)="delete(user.name, user.id)">删除</a>
-      <a class="text-dark mr-3" (click)="resetPassword(user.id)">重置密码</a>
+      <a class="text-primary mr-3" routerLink="edit/{{user.id}}" matTooltip="编辑"><i class="bi bi-pencil-square"></i></a>
+      <a class="text-danger mr-3" (click)="delete(user.name, user.id)" matTooltip="删除"><i class="bi bi-trash3-fill"></i></a>
+      <a class="text-dark mr-3" (click)="resetPassword(user.id)" matTooltip="重置密码"><i class="bi bi-arrow-repeat"></i></a>
     </td>
   </tr>
   </tbody>

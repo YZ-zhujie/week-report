@@ -1,7 +1,7 @@
 <form [formGroup]="loginForm" (ngSubmit)="login()">
   <div class="form-group">
     <label for="username"><code>*</code>学号</label>
-    <input type="number" class="form-control" id="username" placeholder="请输入手机号" formControlName="username"/>
+    <input type="number" class="form-control" id="username" placeholder="请输入学号" formControlName="username"/>
   </div>
   <div class="form-group">
     <label for="password"><code>*</code>密码</label>
@@ -13,6 +13,6 @@
   </ng-template>
   <hr>
   <button type="submit" [disabled]="loginForm.invalid"
-          class="btn form-control btn-success">登录
+          class="btn form-control btn-success"><i class="bi bi-box-arrow-in-right"></i>登录
   </button>
 </form>

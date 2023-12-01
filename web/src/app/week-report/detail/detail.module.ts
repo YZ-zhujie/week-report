@@ -11,6 +11,7 @@ import {RandomSelectPipe} from "../../../share/pipe/random-select.pipe";
 import {IsAttendPipe} from "../../../share/pipe/is-attend.pipe";
 import { EditComponent } from './edit/edit.component';
 import {MemberModule} from "../../member/member.module";
+import {MatTooltipModule} from "@angular/material/tooltip";
 
 
 /**
@@ -19,15 +20,16 @@ import {MemberModule} from "../../member/member.module";
 @NgModule({
 
   declarations: [ IndexComponent, VoteComponent, RandomSelectionComponent, RandomSelectPipe, IsAttendPipe, EditComponent],
-  imports: [
-    CommonModule,
-    DetailRoutingModule,
-    DialogEntryModule,
-    RoleModule,
-    ReactiveFormsModule,
-    MemberModule,
-    FormsModule,
-  ],
+    imports: [
+        CommonModule,
+        DetailRoutingModule,
+        DialogEntryModule,
+        RoleModule,
+        ReactiveFormsModule,
+        MemberModule,
+        FormsModule,
+        MatTooltipModule,
+    ],
   exports: [
     RandomSelectionComponent
   ],
