@@ -91,6 +91,16 @@ public class UserController {
         return this.userService.changeState(id);
     }
 
+    @GetMapping("checkPasswordIsRight")
+    public Boolean checkPasswordIsRight(@RequestParam String oldPassword) {
+       return  this.userService.checkPasswordIsRight(oldPassword);
+    }
+
+    @PutMapping("updatePassword")
+    public void updatePassword(@RequestBody UserDto.UpdatePassword request) {
+        this.userService.updatePassword(request.getOldPassword(), request.getNewPassword());
+    }
+
     interface PageJsonView {
     }
 
