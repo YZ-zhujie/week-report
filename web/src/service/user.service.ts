@@ -1,5 +1,5 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpHeaders} from "@angular/common/http";
+import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Router} from "@angular/router";
 import {map, Observable, ReplaySubject, tap} from "rxjs";
 import {User} from "../entity/user";
@@ -208,5 +208,33 @@ export class UserService extends Store<UserStatus> {
   @Action()
   getAll(name?: string): Observable<User[]>{
     return this.httpClient.get<User[]>('/user/getAll', {params: {name}});
+  }
+
+  /**
+   * @param newPassword 新密码
+   * @param oldPassword 旧密码
+   */
+  updatePassword(newPassword: string, oldPassword: string): Observable<void> {
+    return this.httpClient.put<void>('/user/updatePassword', {oldPassword, newPassword});
+  }
+
+  /**
+   * 校验密码是否正确
+   * @param oldPassword 密码
+   */
+  checkPasswordIsRight(oldPassword: string): Observable<boolean> {
+    const param = new HttpParams().set('oldPassword', oldPassword);
+    return this.httpClient.get<boolean>('/user/checkPasswordIsRight', {params: param});
+  }
+
+  /**
+   * 根据id获取手机号
+   *
+   * @param id
+   * @return contactPhone
+   */
+  getContactPhone(id: number): Observable<string> {
+    Assert.isNumber(id, 'id类型不正确');
+    return this.httpClient.get<string>(`/user/contactPhone/${id}`);
   }
 }

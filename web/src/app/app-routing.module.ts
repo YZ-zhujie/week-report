@@ -43,6 +43,10 @@ const routes: Routes = [
       {
         path: 'overallRank',
         loadChildren: () => import('./overall-rank/overall-rank.module').then(m => m.OverallRankModule)
+      },
+      {
+        path: 'personal',
+        loadChildren: () => import('./personal/personal.module').then(m => m.PersonalModule)
       }
     ]
   }

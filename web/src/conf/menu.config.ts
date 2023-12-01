@@ -42,7 +42,7 @@ export const menus: Array<BaseMenu> = [
   },
   {
     name: '个人中心',
-    url: 'person',
+    url: 'personal',
     icon: 'bi bi-person-circle',
     role: ['role_admin', 'role_old_user', 'role_user']
   },

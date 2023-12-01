@@ -87,6 +87,8 @@ export class UserApi implements MockApiInterface {
             id: randomNumber(),
             username: randomString('userName', 4),
             name: randomString('name', 4),
+            dirtyContactPhone: '159****9890',
+            contactPhone: '15934649890',
             role: {
               name: 'role_admin'
             }
@@ -178,6 +180,31 @@ export class UserApi implements MockApiInterface {
           const param = options.params as HttpParams;
           const name = param.get('name') ? param.get('name') : '';
           return this.getUsers(randomNumber(20), name);
+        }
+      },
+      {
+        method: 'PUT',
+        url: '/user/updatePassword',
+        description: '修改密码'
+      },
+      {
+        method: 'GET',
+        url: '/user/checkPasswordIsRight',
+        description: '验证密码是否正确',
+        result: (urlMatches: any, options: RequestOptions) => {
+          const param = options.params as HttpParams;
+          const oldPassword = param.get('oldPassword');
+          Assert.isString(oldPassword, 'oldPassword 不能为空');
+
+          return oldPassword !== 'yunzhi';
+        }
+      },
+      {
+        url: '/user/contactPhone/(\\d+)',
+        method: 'GET',
+        description: '联系人电话',
+        result: () => {
+          return 159 + (Math.floor(Math.random() * (9999 - 1000 + 1)) + 1000).toString() + '9890';
         }
       }
     ];
