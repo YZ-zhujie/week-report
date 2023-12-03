@@ -42,7 +42,7 @@ export class WeekReportService extends Store<WeekReportStatus> {
   static getById(status: WeekReportStatus): WeekReport {
     return status.getById;
   }
-  
+
   /**
    * 创建本次汇报的排名
    * @param weekReportId
@@ -52,7 +52,7 @@ export class WeekReportService extends Store<WeekReportStatus> {
     return this.httpClient.get<void>(`/weekReport/createRanking/${weekReportId}`).pipe(tap(() => {
       this.getContextById(weekReportId);
     }));
-    
+
     }
 
   static getId(status: WeekReportStatus): number {
@@ -168,6 +168,9 @@ export class WeekReportService extends Store<WeekReportStatus> {
       this.pageAction(state.httpParams);
     }));
   }
-  
-  
+
+  GenerateRank(id: number): Observable<WeekReport>{
+    Assert.isNumber(id, 'id类型不正确');
+    return null;
+  }
 }

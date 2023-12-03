@@ -6,6 +6,7 @@ import {WeekReport} from "../entity/week-report";
 import {Role} from "../entity/role";
 import {User} from "../entity/user";
 import {Context} from "../entity/context";
+import {Vote} from "../entity/vote";
 
 export class WeekReportApi implements MockApiInterface{
   getInjectors(): ApiInjector[] {
@@ -24,11 +25,13 @@ export class WeekReportApi implements MockApiInterface{
           return generatePage<WeekReport>(page, size, index => {
             return {
               id: randomNumber(20),
+              name: randomString('第二次周汇报'),
               createTime: new Date().getTime(),
               reportTime: new Date(2023, 10, 28).getTime(),
               createUser: this.getCurrentUser() as User,
               users: this.getAllUsers() as User[],
               content: this.getContext() as Context[],
+              votes: {} as Vote,
             } as WeekReport;
           });
         }
@@ -162,11 +165,13 @@ export class WeekReportApi implements MockApiInterface{
   getOneWeekReport(id: number) {
     return {
       id,
+      name: randomString('第一次周汇报'),
       createTime: new Date().getTime(),
       reportTime: new Date(2023, 10, 28).getTime(),
       createUser: this.getCurrentUser(),
       users: this.getAllUsers(),
-      content: this.getContext()
+      content: this.getContext(),
+      votes: {} as Vote
     } as WeekReport
   }
 }

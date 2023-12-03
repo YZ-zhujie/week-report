@@ -6,6 +6,7 @@ import {Vote} from "../entity/vote";
 import {User} from "../entity/user";
 import {Role} from "../entity/role";
 import {roles} from "./user-api";
+import {WeekReport} from "../entity/week-report";
 
 /**
  *投票模拟Api
@@ -28,8 +29,20 @@ export class VoteApi implements MockApiInterface{
           return generatePage<Vote>(page, size, index => {
             return {
               id: index + 1,
-              voter: this.getVoter(),
-              voteTime: new Date().getTime(),
+              weekReport: {
+                id: randomNumber(10),
+                name: randomString('第几次周汇报')
+              } as WeekReport,
+              voteUser: this.getVoter(),
+              voteDetails: [{
+                rank: 1,
+                user: this.getVoter()
+              },
+                {
+                  rank: 2,
+                  user: this.getVoter()
+                }],
+              createTime: new Date().getTime(),
             } as Vote;
           });
         }

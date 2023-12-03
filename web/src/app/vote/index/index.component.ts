@@ -9,6 +9,7 @@ import {CommonService} from "../../../service/common-service";
 import {UserService} from "../../../service/user.service";
 import {takeUntil} from "rxjs";
 import {Vote} from "../../../entity/vote";
+import {WeekReportService} from "../../../service/week-report.service";
 
 
 /**
@@ -31,7 +32,8 @@ export class IndexComponent extends BaseComponent implements OnInit{
   });
 
   constructor(private voteService: VoteService,
-              private commonService: CommonService) {
+              private commonService: CommonService,
+              private weekReportService: WeekReportService) {
     super();
   }
   ngOnInit(): void {
@@ -39,6 +41,7 @@ export class IndexComponent extends BaseComponent implements OnInit{
     this.voteService.select(VoteService.pageData).pipe(takeUntil(this.ngOnDestroy$))
       .subscribe(data => {
         this.pageData = data;
+        console.log(data.content);
       });
   }
 

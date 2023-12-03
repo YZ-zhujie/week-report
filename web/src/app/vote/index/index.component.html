@@ -13,6 +13,7 @@
   <thead>
   <tr class="table-primary">
     <th>序号</th>
+    <th>周汇报名称</th>
     <th>投票情况</th>
     <th>投票人</th>
     <th>投票日期</th>
@@ -21,9 +22,14 @@
   <tbody>
   <tr *ngFor="let vote of pageData?.content; index as index">
     <td>{{ index + 1 }}</td>
-    <td></td>
-    <td>{{ vote.voter?.name }}</td>
-    <td>{{ vote.voteTime | date: 'yyyy-MM-dd'}}</td>
+    <td>{{ vote.weekReport?.name }}</td>
+    <td>
+      <label *ngFor="let voteDetail of vote?.voteDetails; let last = last">
+        <a>{{voteDetail?.rank}}{{voteDetail.user.name}} {{ last ? '' : '、' }}</a>
+      </label>
+    </td>
+    <td>{{ vote.voteUser?.name }}</td>
+    <td>{{ vote.createTime | date: 'yyyy-MM-dd'}}</td>
   </tr>
   </tbody>
 </table>
