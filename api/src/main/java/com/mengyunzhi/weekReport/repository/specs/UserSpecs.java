@@ -1,7 +1,10 @@
 package com.mengyunzhi.weekReport.repository.specs;
 
+import com.mengyunzhi.weekReport.entity.Role;
 import com.mengyunzhi.weekReport.entity.User;
 import org.springframework.data.jpa.domain.Specification;
+
+import javax.persistence.criteria.JoinType;
 
 public class UserSpecs {
 
@@ -11,6 +14,11 @@ public class UserSpecs {
         } else {
             return Specification.where(null);
         }
+    }
+
+    static public Specification<User> notEqualRoleAdmin() {
+        return (root, criteriaQuery, criteriaBuilder) ->
+                criteriaBuilder.notEqual(root.join("role", JoinType.LEFT).get("name"), Role.ROLE_ADMIN);
     }
 
 }

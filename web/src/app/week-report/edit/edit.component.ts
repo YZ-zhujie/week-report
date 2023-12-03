@@ -4,7 +4,7 @@ import {FormControl} from "@angular/forms";
 import {ActivatedRoute, Router} from "@angular/router";
 import {WeekReportService} from "../../../service/week-report.service";
 import {CommonService} from "../../../service/common-service";
-import {filter, map, skip, takeUntil} from "rxjs";
+import {filter, map} from "rxjs";
 import {WeekReport} from "../../../entity/week-report";
 
 /**

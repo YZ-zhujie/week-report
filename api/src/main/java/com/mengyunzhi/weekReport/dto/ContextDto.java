@@ -31,4 +31,15 @@ public class ContextDto {
     public static class UpdateContext {
         private List<Long> contextUserIds;
     }
+
+    @Data
+    public static class Update {
+        private String lastStudyPlan;
+        /*下周的学习计划*/
+        private String nextStudyPlan;
+        /*上周学习情况的完成情况*/
+        private String finishStatus;
+        /*考勤*/
+        private Boolean attend;
+    }
 }

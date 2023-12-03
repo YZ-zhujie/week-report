@@ -1,6 +1,7 @@
 package com.mengyunzhi.weekReport.entity;
 
 import javax.persistence.Entity;
+import javax.persistence.ManyToMany;
 import javax.persistence.OneToMany;
 import java.util.List;
 
@@ -8,7 +9,7 @@ import java.util.List;
 public class RandomSelection extends BaseEntity<Long> {
 
     /** 选到的人*/
-    @OneToMany
+    @ManyToMany
     private List<User> users;
 
     public List<User> getUsers() {
@@ -18,6 +19,4 @@ public class RandomSelection extends BaseEntity<Long> {
     public void setUsers(List<User> users) {
         this.users = users;
     }
-
-
 }

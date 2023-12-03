@@ -17,6 +17,4 @@ export interface WeekReport {
   createUser: User;
   /*汇报内容*/
   content: Context[];
-  /*投票情况*/
-  votes: Vote;
 }

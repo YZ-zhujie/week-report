@@ -16,8 +16,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
 import javax.persistence.EntityNotFoundException;
-import java.util.ArrayList;
-import java.util.List;
+import java.lang.reflect.Array;
+import java.util.*;
 import java.util.stream.Collectors;
 
 
@@ -66,22 +66,40 @@ public class WeekReportServiceImpl implements WeekReportService {
             context.setRank(0);
             context.setScore(0L);
             contexts.add(context);
-            this.contextRepository.save(context);
         }
+        contexts = this.setLastStudyPlan(contexts);
+        this.contextRepository.saveAll(contexts);
         weekReport.setContents(contexts);
 
         return this.weekReportRepository.save(weekReport);
     }
 
     /**
+     * 设置上次汇报的本周计划
+     */
+    private List<Context> setLastStudyPlan(List<Context> contexts) {
+        WeekReport topByOrderByIdDesc = this.weekReportRepository.findTopByOrderByIdDesc();
+        if (topByOrderByIdDesc != null) {
+            List<Context> lastContexts = topByOrderByIdDesc.getContents();
+            lastContexts.forEach(lastContext ->
+                    contexts.stream()
+                            .filter(context -> context.getUser().getId().equals(lastContext.getUser().getId()))
+                            .findFirst()
+                            .ifPresent(context -> context.setLastStudyPlan(lastContext.getNextStudyPlan()))
+            );
+        }
+        return contexts;
+    }
+
+    /**
      * 请求制定周汇报的内容
+     *
      * @param id 周汇报的id
      * @return
      */
     @Override
     public List<Context> getWeekReportContextsById(Long id) {
-        List<Context> contexts = this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new).getContents();
-        return contexts;
+        return this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new).getContents();
     }
 
     @Override
@@ -91,7 +109,7 @@ public class WeekReportServiceImpl implements WeekReportService {
 
         for (Context context : contexts) {
             for (Long contextUserId : contextUserIds) {
-                if (context.getUser().getId() == contextUserId) {
+                if (context.getUser().getId().equals(contextUserId)) {
                     context.setRandom(true);
                     this.contextRepository.save(context);
                     User user = this.userRepository.findById(contextUserId).orElseThrow(EntityNotFoundException::new);
@@ -150,22 +168,88 @@ public class WeekReportServiceImpl implements WeekReportService {
         List<Context> contexts = this.getWeekReportContextsById(id);
 
 
-        for(int i = 0 ; i < voteUserIds.size(); i++) {
-            for (Context contest: contexts) {
-                if (contest.getUser().getId() == voteUserIds.get(i)) {
+        for (int i = 0; i < voteUserIds.size(); i++) {
+            for (Context contest : contexts) {
+                if (contest.getUser().getId().equals(voteUserIds.get(i))) {
                     contest.setScore((long) (i + 1));
                 }
             }
         }
         weekReport.setContents(contexts);
-
         this.weekReportRepository.save(weekReport);
+    }
+
+    @Override
+    public void createRanking(Long id) {
+        WeekReport weekReport = this.getById(id);
+        List<Context> contexts = new ArrayList<>();
+        contexts = weekReport.getContents();
+
+
+        // 过滤出score不为零的Context并按score从低到高排序
+        List<Context> nonZeroScoreContexts = contexts.stream()
+                .filter(context -> context.getScore() != null && context.getScore() != 0)
+                .sorted(Comparator.comparingLong(Context::getScore))
+                .collect(Collectors.toList());
+
+        int maxHigh = nonZeroScoreContexts.size();
+        // 给非零分的Context设置rank
+        for (int i = 0; i < nonZeroScoreContexts.size(); i++) {
+            nonZeroScoreContexts.get(i).setRank(i + 1);
+        }
+
+        // 处理相同分数的情况，确保相同分数的Context排名相同
+        Map<Long, List<Context>> scoreGroups = contexts.stream()
+                .collect(Collectors.groupingBy(Context::getScore));
+
+        scoreGroups.values().forEach(group -> {
+            if (group.size() > 1) {
+                int rank = group.get(0).getRank().intValue(); // 取第一个元素的rank作为相同分数的排名
+                for (Context context : group) {
+                    context.setRank(rank);
+                }
+            }
+        });
+
+        // 找到最大的rank
+        maxHigh = contexts.stream()
+                .mapToInt(context -> context.getRank().intValue())
+                .max()
+                .orElse(0);
+
+
+        // 如果random为true且score为0，直接排到最后一名
+        List<Context> zeroScoreRandomTrueContexts = contexts.stream()
+                .filter(context -> context.getRandom() != null && context.getRandom() && context.getScore() == 0)
+                .collect(Collectors.toList());
+
+        // 如果random为false且score为0，排到倒数第二名
+        List<Context> zeroScoreRandomFalseContexts = contexts.stream()
+                .filter(context -> context.getRandom() != null && !context.getRandom() && context.getScore() == 0)
+                .collect(Collectors.toList());
+
+
+        // 给random为true且score为0的Context设置rank为最后一名
+        int lastRank = maxHigh + 2;
+        for (Context context : zeroScoreRandomTrueContexts) {
+            context.setRank(lastRank);
+        }
+
+        // 给random为false且score为0的Context设置rank为倒数第二名
+        int lastButOneRank = maxHigh + 1;
+        for (Context context : zeroScoreRandomFalseContexts) {
+            context.setRank(lastButOneRank);
+        }
+
+        weekReport.setContents(contexts);
+        this.weekReportRepository.save(weekReport);
+
     }
 
     /**
      * 得到用户
      */
     public List<User> getUsers() {
-        return (List<User>) this.userRepository.findAll();
+        return this.userRepository.findAllNotEqualRoleAdmin();
     }
 }

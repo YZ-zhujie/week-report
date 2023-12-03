@@ -2,7 +2,7 @@ import {Injectable} from '@angular/core';
 import {WeekReport} from "../entity/week-report";
 import {Page} from "@yunzhi/ng-common";
 import {Action, Store} from '@tethys/store';
-import {Observable, tap} from "rxjs";
+import {Observable, ReplaySubject, tap} from "rxjs";
 import {Assert} from "@yunzhi/utils";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Context} from "../entity/context";
@@ -18,13 +18,13 @@ export class WeekReportStatus extends Store<WeekReport> {
   httpParams: { page: number, size: number, name?: string };
   getById: WeekReport;
   getContextById: Context[];
+  id: number;
 }
 
 @Injectable({
   providedIn: 'root'
 })
 export class WeekReportService extends Store<WeekReportStatus> {
-
   constructor(private httpClient: HttpClient) {
     super({
       pageData: new Page<WeekReport>(), httpParams: {page: 0, size: 0, name: ''}
@@ -41,6 +41,22 @@ export class WeekReportService extends Store<WeekReportStatus> {
 
   static getById(status: WeekReportStatus): WeekReport {
     return status.getById;
+  }
+
+  /**
+   * 创建本次汇报的排名
+   * @param weekReportId
+   */
+  @Action()
+  createRankingAction(weekReportId: number): Observable<void> {
+    return this.httpClient.get<void>(`/weekReport/createRanking/${weekReportId}`).pipe(tap(() => {
+      this.getContextById(weekReportId);
+    }));
+
+    }
+
+  static getId(status: WeekReportStatus): number {
+    return status.id;
   }
 
   /**
@@ -72,10 +88,10 @@ export class WeekReportService extends Store<WeekReportStatus> {
 
   @Action()
   getContextById(id: number): Observable<Context[]> {
+    const state = this.getState();
     return this.httpClient.get<Context[]>(`/weekReport/getContexts/${id}`).pipe(tap(data => {
-      const state = this.getState();
       state.getContextById = data as Context[];
-
+      state.id = id;
       this.next(state);
     }))
   }
@@ -122,26 +138,24 @@ export class WeekReportService extends Store<WeekReportStatus> {
   @Action()
   updateContextAction(weekReportId: number, contextUserIds: number[]): Observable<Context[]> {
     Assert.isNumber(weekReportId, 'id类型不正确');
-    console.log('userIds',contextUserIds);
 
     const context = {contextUserIds};
     return this.httpClient.put<Context[]>(`/weekReport/contexts/${weekReportId}`, {contextUserIds})
       .pipe(tap(contexts => {
         const state = this.snapshot;
         this.getContextById(weekReportId);
+        this.next(state);
       }));
   }
 
   @Action()
   updateVoteAction(weekReportId: number, userIds : number[]): Observable<void> {
-    console.log('userIds',userIds);
-    // const params = new HttpParams();
-    // params.append('userIds', userIds);
+
     return this.httpClient.put<void>(`/weekReport/vote/${weekReportId}`, {userIds}).pipe(
       tap(() => {
         this.getContextById(weekReportId);
       })
-    )
+    );
   }
 
   @Action()
@@ -151,7 +165,6 @@ export class WeekReportService extends Store<WeekReportStatus> {
       const state = this.getState();
       state.pageData.content = state.pageData.content.filter(v => v.id !== id);
       this.next(state);
-
       this.pageAction(state.httpParams);
     }));
   }

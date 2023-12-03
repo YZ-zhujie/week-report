@@ -14,4 +14,6 @@ public interface WeekReportRepository extends PagingAndSortingRepository<WeekRep
         Specification specification = WeekReportSpecs.containingUserName(name);
         return this.findAll(specification, pageable);
     }
+
+    WeekReport findTopByOrderByIdDesc();
 }
