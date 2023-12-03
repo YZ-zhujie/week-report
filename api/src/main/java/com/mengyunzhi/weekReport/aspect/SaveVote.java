@@ -7,6 +7,7 @@ import com.mengyunzhi.weekReport.entity.VoteDetail;
 import com.mengyunzhi.weekReport.repository.UserRepository;
 import com.mengyunzhi.weekReport.repository.VoteDetailRepository;
 import com.mengyunzhi.weekReport.repository.VoteRepository;
+import com.mengyunzhi.weekReport.repository.WeekReportRepository;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
@@ -27,22 +28,29 @@ public class SaveVote {
     private final VoteRepository voteRepository;
     private final UserRepository userRepository;
     private final VoteDetailRepository voteDetailRepository;
+    private final WeekReportRepository weekReportRepository;
 
-    public SaveVote(VoteRepository voteRepository, UserRepository userRepository, VoteDetailRepository voteDetailRepository) {
+    public SaveVote(VoteRepository voteRepository,
+                    UserRepository userRepository,
+                    VoteDetailRepository voteDetailRepository, WeekReportRepository weekReportRepository) {
         this.voteRepository = voteRepository;
         this.userRepository = userRepository;
         this.voteDetailRepository = voteDetailRepository;
+        this.weekReportRepository = weekReportRepository;
     }
 
     @Before("execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateVote(..))")
     public void beforeSave(JoinPoint joinPoint) {
         Object[] args = joinPoint.getArgs();
+        Long weekReportId = (Long) args[0];
+
         if (args.length > 1 && args[1] instanceof VoteDto.UpdateVote) {
             VoteDto.UpdateVote updateVote = (VoteDto.UpdateVote) args[1];
             Vote vote = new Vote();
             User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
             vote.setVoteUser(user);
             vote.setVoteDetails(this.getVoteDetail(updateVote));
+            vote.setWeekReport(this.weekReportRepository.findById(weekReportId).get());
             this.voteRepository.save(vote);
         }
     }

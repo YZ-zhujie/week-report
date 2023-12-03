@@ -1,6 +1,5 @@
 package com.mengyunzhi.weekReport.entity;
 
-import com.fasterxml.jackson.annotation.JsonView;
 import lombok.Data;
 
 import javax.persistence.Entity;
