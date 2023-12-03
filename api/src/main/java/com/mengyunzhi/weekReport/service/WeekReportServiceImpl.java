@@ -103,7 +103,7 @@ public class WeekReportServiceImpl implements WeekReportService {
 
         for (Context context : contexts) {
             for (Long contextUserId : contextUserIds) {
-                if (context.getUser().getId() == contextUserId) {
+                if (context.getUser().getId().equals(contextUserId)) {
                     context.setRandom(true);
                     this.contextRepository.save(context);
                     User user = this.userRepository.findById(contextUserId).orElseThrow(EntityNotFoundException::new);
@@ -161,10 +161,9 @@ public class WeekReportServiceImpl implements WeekReportService {
         WeekReport weekReport = this.getById(id);
         List<Context> contexts = this.getWeekReportContextsById(id);
 
-
         for(int i = 0 ; i < voteUserIds.size(); i++) {
             for (Context contest: contexts) {
-                if (contest.getUser().getId() == voteUserIds.get(i)) {
+                if (contest.getUser().getId().equals(voteUserIds.get(i))) {
                     contest.setScore((long) (i + 1));
                 }
             }

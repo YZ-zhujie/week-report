@@ -8,6 +8,7 @@ import {Context} from "../../../../entity/context";
 import {FormControl, FormGroup, Validators} from "@angular/forms";
 import * as _ from "lodash";
 import {CommonService} from "../../../../service/common-service";
+import {WeekReportService} from "../../../../service/week-report.service";
 
 /**
  * 编辑汇报内容组件
@@ -33,6 +34,7 @@ export class EditComponent extends BaseComponent implements OnInit{
   constructor(private router: Router,
               private route: ActivatedRoute,
               private contextService: ContextService,
+              private weekReportService: WeekReportService,
               private commonService: CommonService) {
     super()
   }
@@ -55,11 +57,11 @@ export class EditComponent extends BaseComponent implements OnInit{
   }
 
   onSubmit() {
-    // 存储值 获取id
     const context = this.formGroup.value;
     this.contextService.updateAction(this.id, context).subscribe({
       next: () => {
         this.commonService.success(() => {
+         this.reloadContext();
           this.onClose();
         }, '修改成功');
       },
@@ -105,5 +107,15 @@ export class EditComponent extends BaseComponent implements OnInit{
     this.formGroup.get(this.key.nextStudyPlan).setValue(this.context.nextStudyPlan);
     this.formGroup.get(this.key.attend).setValue(this.context.attend);
     this.loadingDone = true;
+  }
+
+  /**
+   * 重新拉取内容数据
+   */
+  reloadContext() {
+    this.weekReportService.select(WeekReportService.getId).pipe(filter(v => !!v), takeUntil(this.ngOnDestroy$))
+      .subscribe(v => {
+        this.weekReportService.getContextById(v);
+      });
   }
 }

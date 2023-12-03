@@ -1,11 +1,10 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 import {VoteService} from "../../../../service/vote-service";
 import {CommonService} from "../../../../service/common-service";
 import {FormBuilder, FormGroup} from "@angular/forms";
 import {User} from "../../../../entity/user";
 import {WeekReportService} from "../../../../service/week-report.service";
-import {forEach} from "lodash";
 
 /**
  * 对本周汇报进行投票组件
@@ -15,7 +14,7 @@ import {forEach} from "lodash";
   templateUrl: './vote.component.html',
   styleUrls: ['./vote.component.css']
 })
-export class VoteComponent implements OnInit{
+export class VoteComponent implements OnInit {
   users: User[];
   abc: User[];
   form: FormGroup;
@@ -52,8 +51,7 @@ export class VoteComponent implements OnInit{
             }
 
             // 过滤掉与 idsToFilter 中任何一个 id 相同的元素
-            let filteredUsers = this.users.filter(user => !idsToFilter.includes(user.id));
-            this.abc = filteredUsers;
+            this.abc = this.users.filter(user => !idsToFilter.includes(user.id));
           })
         }
       });
@@ -61,33 +59,34 @@ export class VoteComponent implements OnInit{
 
   createGroup() {
     const group = this.fb.group({});
-    for (let i= 1 ; i <= this.users.length; i++) {
-        group.addControl(`${i}`, this.fb.control<User>(null))
+    for (let i = 1; i <= this.users.length; i++) {
+      group.addControl(`${i}`, this.fb.control<User>(null))
     }
     return group;
   }
 
-  onClose(): void{
+  onClose(): void {
     this.router.navigate(['../'], {relativeTo: this.route});
   }
 
   onSubmit() {
     //过滤出用户的id
-    console.log('form的值是', this.form.value, this.form.value.length);
-    const userIds = [] ;
-    for(let i = 0; i <  this.users.length; i++) {
+    const userIds = [];
+    for (let i = 0; i < this.users.length; i++) {
       userIds[i] = this.form.get(`${i + 1}`)?.value?.id;
-      console.log('zhi', this.form.get(`${i + 1}`)?.value);
     }
-    console.log('zhunhaunhou', userIds);
-    
+
     this.weekReportService.updateVoteAction(this.weekReportId, userIds)
       .subscribe({
         next: () => {
-          this.commonService.success(() => {this.onClose();}, '投票成功');
+          this.commonService.success(() => {
+            this.onClose();
+          }, '投票成功');
         },
         error: () => {
-          this.commonService.error(() => {this.onClose();}, '投票失败');
+          this.commonService.error(() => {
+            this.onClose();
+          }, '投票失败');
         }
       })
   }
