@@ -59,7 +59,7 @@ export class ContextService extends Store<ContextStatus>{
         context.finishStatus = data.finishStatus;
         context.nextStudyPlan = data.nextStudyPlan;
         context.lastStudyPlan = data.lastStudyPlan;
-        context.isAttend = data.isAttend;
+        context.attend = data.attend;
       }
 
       this.next(state);

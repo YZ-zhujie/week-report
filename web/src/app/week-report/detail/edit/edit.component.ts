@@ -27,7 +27,7 @@ export class EditComponent extends BaseComponent implements OnInit{
     lastStudyPlan: 'lastStudyPlan',
     nextStudyPlan: 'nextStudyPlan',
     finishStatus: 'finishStatus',
-    isAttend: 'isAttend'
+    attend: 'attend'
   }
   private loadingDone = false;
   constructor(private router: Router,
@@ -79,7 +79,7 @@ export class EditComponent extends BaseComponent implements OnInit{
       lastStudyPlan: new FormControl<string>(''),
       nextStudyPlan: new FormControl<string>(''),
       finishStatus: new FormControl<string>(''),
-      isAttend: new FormControl<boolean>(false)
+      attend: new FormControl<boolean>(false)
     });
   }
 
@@ -103,7 +103,7 @@ export class EditComponent extends BaseComponent implements OnInit{
     this.formGroup.get(this.key.finishStatus).setValue(this.context.finishStatus);
     this.formGroup.get(this.key.lastStudyPlan).setValue(this.context.lastStudyPlan);
     this.formGroup.get(this.key.nextStudyPlan).setValue(this.context.nextStudyPlan);
-    this.formGroup.get(this.key.isAttend).setValue(this.context.isAttend);
+    this.formGroup.get(this.key.attend).setValue(this.context.attend);
     this.loadingDone = true;
   }
 }
