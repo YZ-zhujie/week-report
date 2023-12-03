@@ -1,5 +1,6 @@
 package com.mengyunzhi.weekReport.service;
 
+import com.mengyunzhi.weekReport.dto.VoteDto;
 import com.mengyunzhi.weekReport.dto.WeekReportDto;
 import com.mengyunzhi.weekReport.entity.Context;
 import com.mengyunzhi.weekReport.entity.User;
@@ -27,5 +28,5 @@ public interface WeekReportService {
 
     List<User> getContextUsers(Long id);
 
-    void updateVote(Long id, List<Long> voteUserIds);
+    void updateVote(Long id, VoteDto.UpdateVote updateVote);
 }
