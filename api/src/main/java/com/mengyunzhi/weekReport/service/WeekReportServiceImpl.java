@@ -66,11 +66,23 @@ public class WeekReportServiceImpl implements WeekReportService {
             context.setRank(0);
             context.setScore(0L);
             contexts.add(context);
-            this.contextRepository.save(context);
         }
+        contexts = this.setLastStudyPlan(contexts);
+        this.contextRepository.saveAll(contexts);
         weekReport.setContents(contexts);
 
         return this.weekReportRepository.save(weekReport);
+    }
+
+    private List<Context> setLastStudyPlan(List<Context> contexts) {
+        List<Context> lastContexts = this.weekReportRepository.findTopByOrderByIdDesc().getContents();
+        lastContexts.forEach(lastContext ->
+                contexts.stream()
+                        .filter(context -> context.getUser().getId().equals(lastContext.getUser().getId()))
+                        .findFirst()
+                        .ifPresent(context -> context.setLastStudyPlan(lastContext.getNextStudyPlan()))
+        );
+        return contexts;
     }
 
     /**

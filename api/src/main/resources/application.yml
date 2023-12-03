@@ -6,9 +6,9 @@ spring:
     url: "jdbc:mysql://mysql/weekReport?characterEncoding=utf-8"
     username: "root"
     password: "root"
-     url: "jdbc:mysql://localhost:3312/weekReport?characterEncoding=utf-8"
-     username: "root"
-     password: "yunzhi"
+#     url: "jdbc:mysql://localhost:3312/weekReport?characterEncoding=utf-8"
+#     username: "root"
+#     password: "yunzhi"
   jpa:
     generate-ddl: true
     show-sql: true
