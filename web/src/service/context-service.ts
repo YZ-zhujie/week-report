@@ -46,10 +46,9 @@ export class ContextService extends Store<ContextStatus>{
   }
 
   @Action()
-  updateAction(id: number, context: Context): Observable<Context> {
+  updateAction(id: number, context: {finishStatus: string,nextStudyPlan: string, lastStudyPlan: string, attend: boolean}): Observable<Context> {
     Assert.isNumber(id, 'id类型不正确');
     Assert.isNotNullOrUndefined(context, 'patient类型不能为空');
-
     return this.httpClient.put<Context>(`/context/${id}`, context).pipe(tap(data => {
       Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
 
