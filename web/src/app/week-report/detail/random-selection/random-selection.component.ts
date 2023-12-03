@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 import {WeekReportService} from "../../../../service/week-report.service";
-import {skip, takeUntil} from "rxjs";
+import {filter, skip, takeUntil} from "rxjs";
 import {BaseComponent} from "../../../../share/component/base-component";
 import {Context} from "../../../../entity/context";
 import {FormControl, FormGroup} from "@angular/forms";
@@ -45,7 +45,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
     });
 
     this.weekReportService.select(WeekReportService.getContextById)
-      .pipe(takeUntil(this.ngOnDestroy$))
+      .pipe(filter(v => !!v), takeUntil(this.ngOnDestroy$))
       .subscribe({
         next: (contexts) => {
           if (contexts) {
@@ -68,8 +68,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   }
 
   onSubmit() {
-  
-  this.weekReportService.updateContextAction(this.weekReportId, this.rolesMember.map((v => v.user.id)))
+    this.weekReportService.updateContextAction(this.weekReportId, this.rolesMember.map((v => v.user.id)))
       .subscribe({
         next: () => {
           this.commonService.success(() => {
