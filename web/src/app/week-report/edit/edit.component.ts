@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from "../../../share/component/base-component";
-import {FormControl} from "@angular/forms";
+import {FormControl, Validators} from "@angular/forms";
 import {ActivatedRoute, Router} from "@angular/router";
 import {WeekReportService} from "../../../service/week-report.service";
 import {CommonService} from "../../../service/common-service";
@@ -16,7 +16,7 @@ import {WeekReport} from "../../../entity/week-report";
   styleUrls: ['./edit.component.css']
 })
 export class EditComponent extends BaseComponent implements OnInit{
-  reportTime = new FormControl<number>(null);
+  reportTime = new FormControl<number>(null, Validators.required);
   private weekReport: WeekReport;
   id: number;
 

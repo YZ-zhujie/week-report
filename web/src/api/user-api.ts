@@ -206,6 +206,16 @@ export class UserApi implements MockApiInterface {
         result: () => {
           return 159 + (Math.floor(Math.random() * (9999 - 1000 + 1)) + 1000).toString() + '9890';
         }
+      },
+      {
+        url: '/user/usernameExist',
+        method: 'GET',
+        result: false,
+      },
+      {
+        url: '/user/contactPhoneExist',
+        method: 'GET',
+        result: false,
       }
     ];
   }

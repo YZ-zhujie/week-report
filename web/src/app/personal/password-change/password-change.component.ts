@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
-import {FormControl, FormGroup, Validators} from '@angular/forms';
+import {AbstractControl, FormControl, FormGroup, ValidationErrors, Validators} from '@angular/forms';
 import {CommonValidator} from '../../../common/validator/common-validator';
 import {UserService} from '../../../service/user.service';
 import {CommonService} from "../../../service/common-service";
@@ -46,6 +46,18 @@ export class PasswordChangeComponent implements OnInit {
 
   onClose() {
     this.router.navigate(['../'], {relativeTo: this.route});
+  }
+
+  /**
+   * 同步验证
+   * 验证 电话号码 的格式
+   */
+  contactPhone(control: AbstractControl): ValidationErrors | null {
+    const phone = control.value;
+    if (/^1\d{10}$/.test(phone)) {
+      return null;
+    }
+    return phone === '' ? {required: '电话号码为空'} : {phone: '电话号码格式不符合'};
   }
 
 }

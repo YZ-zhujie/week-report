@@ -5,8 +5,8 @@
 </nav>
 
 <form (ngSubmit)="onSubmit()">
-  <div class="form-group row text-right">
-    <label class="col-4 col-form-label"><code>*</code>汇报时间</label>
+  <div class="form-group row ">
+    <label class="col-4 col-form-label text-right"><code>*</code>汇报时间</label>
     <div class="col-4">
       <nz-date-picker [nzDisabledDate]="disabledDate" [formControl]="reportTime" nzFormat="yyyy-MM-dd" ></nz-date-picker>
       <small class="text-danger"
