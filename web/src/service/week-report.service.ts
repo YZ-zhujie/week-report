@@ -4,7 +4,7 @@ import {Page} from "@yunzhi/ng-common";
 import {Action, Store} from '@tethys/store';
 import {Observable, tap} from "rxjs";
 import {Assert} from "@yunzhi/utils";
-import {HttpClient} from "@angular/common/http";
+import {HttpClient, HttpParams} from "@angular/common/http";
 import {Context} from "../entity/context";
 import * as _ from 'lodash';
 import {User} from "../entity/user";
@@ -122,6 +122,8 @@ export class WeekReportService extends Store<WeekReportStatus> {
   @Action()
   updateContextAction(weekReportId: number, contextUserIds: number[]): Observable<Context[]> {
     Assert.isNumber(weekReportId, 'id类型不正确');
+    console.log('userIds',contextUserIds);
+    
     const context = {contextUserIds};
     return this.httpClient.put<Context[]>(`/weekReport/contexts/${weekReportId}`, {contextUserIds})
       .pipe(tap(contexts => {
@@ -129,7 +131,18 @@ export class WeekReportService extends Store<WeekReportStatus> {
         this.getContextById(weekReportId);
       }));
   }
-
+  
+  @Action()
+  updateVoteAction(weekReportId: number, userIds : number[]): Observable<void> {
+    console.log('userIds',userIds);
+    // const params = new HttpParams();
+    // params.append('userIds', userIds);
+    return this.httpClient.put<void>(`/weekReport/vote/${weekReportId}`, {userIds}).pipe(
+      tap(() => {
+        this.getContextById(weekReportId);
+      })
+    )
+  }
 
   @Action()
   deleteAction(id: number): Observable<void> {
