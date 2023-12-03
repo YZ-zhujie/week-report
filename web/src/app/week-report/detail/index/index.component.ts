@@ -18,6 +18,7 @@ import {UserService} from "../../../../service/user.service";
 export class IndexComponent extends BaseComponent implements OnInit {
   user: User;
   contexts: Context[];
+  weekReportId: number;
 
   // weekReport: WeekReport;
 
@@ -57,4 +58,20 @@ export class IndexComponent extends BaseComponent implements OnInit {
       });
 
   }
+
+
+  // reload(): void {
+  //   this.weekReportService.getContext(this.id, this.param);
+  // }
+  
+  OgCreateRanking() {
+    this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
+      .subscribe(id => {
+          this.weekReportId = id;
+        }
+      );
+    console.log(this.weekReportId);
+    this.weekReportService.createRankingAction(this.weekReportId)
+  }
+
 }
