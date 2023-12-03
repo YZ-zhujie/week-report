@@ -15,4 +15,8 @@ export class RoleService {
   getAll(): Observable<Role[]> {
     return this.httpClient.get<Role[]>('/role/getAll');
   }
+
+  getExclusionAdmin() {
+    return this.httpClient.get<Role[]>('/role/getExclusionAdmin');
+  }
 }

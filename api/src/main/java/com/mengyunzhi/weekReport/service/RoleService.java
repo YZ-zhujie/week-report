@@ -7,4 +7,6 @@ import java.util.List;
 public interface RoleService {
 
     List<Role> getAll();
+
+    List<Role> getExclusionAdmin();
 }

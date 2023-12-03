@@ -30,7 +30,7 @@ export class RoleSelectComponent implements OnInit, ControlValueAccessor {
   }
 
   ngOnInit(): void {
-    this.roleService.getAll().subscribe((value => {
+    this.roleService.getExclusionAdmin().subscribe((value => {
       this.roles = value as Role[];
     }));
   }
