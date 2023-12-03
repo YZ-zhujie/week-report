@@ -1,11 +1,12 @@
 import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from "../../../../share/component/base-component";
-import {ActivatedRoute} from "@angular/router";
+import {ActivatedRoute, Router} from "@angular/router";
 import {filter, map} from "rxjs";
 import {WeekReportService, WeekReportStatus} from "../../../../service/week-report.service";
 import {Context} from "../../../../entity/context";
 import {User} from "../../../../entity/user";
 import {UserService} from "../../../../service/user.service";
+import {CommonService} from "../../../../service/common-service";
 
 /**
  * 内容index组件
@@ -18,6 +19,7 @@ import {UserService} from "../../../../service/user.service";
 export class IndexComponent extends BaseComponent implements OnInit {
   user: User;
   contexts: Context[];
+  weekReportId: number;
 
   // weekReport: WeekReport;
 
@@ -31,8 +33,10 @@ export class IndexComponent extends BaseComponent implements OnInit {
   // };
 
   constructor(private route: ActivatedRoute,
+              private router: Router,
               private weekReportService: WeekReportService,
-              private userService: UserService) {
+              private userService: UserService,
+              private commonService: CommonService) {
     super();
   }
 
@@ -45,6 +49,7 @@ export class IndexComponent extends BaseComponent implements OnInit {
 
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
       .subscribe(id => {
+        this.weekReportId = id;
         this.weekReportService.getContextById(id)
           .subscribe(data => {
             this.contexts = data;
@@ -56,6 +61,17 @@ export class IndexComponent extends BaseComponent implements OnInit {
       .subscribe(data => {
         this.contexts = data;
       });
+  }
 
+  GeneratedRank(): void{
+    this.commonService.confirm(() => {
+      this.weekReportService.GenerateRank(this.weekReportId).subscribe({
+          next: () => {
+            this.commonService.success(() => {
+            }, '删除成功');
+          }
+        }
+      );
+    }, '生成周排名及总排名');
   }
 }

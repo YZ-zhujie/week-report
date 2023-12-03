@@ -123,7 +123,7 @@ export class WeekReportService extends Store<WeekReportStatus> {
   updateContextAction(weekReportId: number, contextUserIds: number[]): Observable<Context[]> {
     Assert.isNumber(weekReportId, 'id类型不正确');
     console.log('userIds',contextUserIds);
-    
+
     const context = {contextUserIds};
     return this.httpClient.put<Context[]>(`/weekReport/contexts/${weekReportId}`, {contextUserIds})
       .pipe(tap(contexts => {
@@ -131,7 +131,7 @@ export class WeekReportService extends Store<WeekReportStatus> {
         this.getContextById(weekReportId);
       }));
   }
-  
+
   @Action()
   updateVoteAction(weekReportId: number, userIds : number[]): Observable<void> {
     console.log('userIds',userIds);
@@ -154,5 +154,10 @@ export class WeekReportService extends Store<WeekReportStatus> {
 
       this.pageAction(state.httpParams);
     }));
+  }
+
+  GenerateRank(id: number): Observable<WeekReport>{
+    Assert.isNumber(id, 'id类型不正确');
+    return null;
   }
 }
