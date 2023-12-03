@@ -1,5 +1,6 @@
 package com.mengyunzhi.weekReport.controller;
 
+import com.fasterxml.jackson.annotation.JsonView;
 import com.mengyunzhi.weekReport.dto.ContextDto;
 import com.mengyunzhi.weekReport.dto.VoteDto;
 import com.mengyunzhi.weekReport.dto.WeekReportDto;
@@ -26,6 +27,7 @@ public class WeekReportController {
     }
 
     @GetMapping("page")
+    @JsonView(PageJsonView.class)
     public Page<WeekReport> pageAll(@RequestParam(defaultValue = "") String name,
             @SortDefault.SortDefaults(@SortDefault(sort = "id", direction = Sort.Direction.DESC))
                                  Pageable pageable) {
@@ -76,4 +78,6 @@ public class WeekReportController {
     public WeekReport getById(@PathVariable Long id) {
         return this.weekReportService.getById(id);
     }
+
+    interface PageJsonView extends WeekReport.CreateUserJsonView {}
 }

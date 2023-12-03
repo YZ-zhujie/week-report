@@ -16,4 +16,7 @@ public class Vote extends BaseEntity<Long> {
 
     @ManyToMany
     private List<VoteDetail> voteDetails;
+
+    @ManyToOne
+    private WeekReport weekReport;
 }
