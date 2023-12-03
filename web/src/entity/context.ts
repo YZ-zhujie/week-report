@@ -18,5 +18,7 @@ export interface Context {
   /*考勤*/
   isAttend: boolean;
   /*排名*/
-  rank: number
+  rank: number;
+  score: number;
+  
 }

@@ -17,7 +17,7 @@ public interface WeekReportService {
 
     List<Context> getWeekReportContextsById(Long id);
 
-    List<Context> updateContextAction(Long id, List<Long> contextUserIds);
+    List<Context> updateContext(Long id, List<Long> contextUserIds);
 
     WeekReport update(Long id, WeekReportDto.UpdateRequest updateRequest);
 
@@ -26,4 +26,6 @@ public interface WeekReportService {
     void delete(Long id);
 
     List<User> getContextUsers(Long id);
+
+    void updateVote(Long id, List<Long> voteUserIds);
 }

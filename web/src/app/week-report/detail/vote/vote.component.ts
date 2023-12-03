@@ -72,6 +72,24 @@ export class VoteComponent implements OnInit{
   }
 
   onSubmit() {
+    //过滤出用户的id
+    console.log('form的值是', this.form.value, this.form.value.length);
+    const userIds = [] ;
+    for(let i = 0; i <  this.users.length; i++) {
+      userIds[i] = this.form.get(`${i + 1}`)?.value?.id;
+      console.log('zhi', this.form.get(`${i + 1}`)?.value);
+    }
+    console.log('zhunhaunhou', userIds);
+    
+    this.weekReportService.updateVoteAction(this.weekReportId, userIds)
+      .subscribe({
+        next: () => {
+          this.commonService.success(() => {this.onClose();}, '投票成功');
+        },
+        error: () => {
+          this.commonService.error(() => {this.onClose();}, '投票失败');
+        }
+      })
   }
 
   onUserSelected($event: string) {
