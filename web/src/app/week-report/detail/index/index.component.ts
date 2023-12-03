@@ -48,6 +48,7 @@ export class IndexComponent extends BaseComponent implements OnInit {
         this.weekReportService.getContextById(id)
           .subscribe(data => {
             this.contexts = data;
+            console.log('fan', data);
           });
       });
 
