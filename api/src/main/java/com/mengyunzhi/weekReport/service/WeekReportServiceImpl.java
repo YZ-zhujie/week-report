@@ -74,26 +74,32 @@ public class WeekReportServiceImpl implements WeekReportService {
         return this.weekReportRepository.save(weekReport);
     }
 
+    /**
+     * 设置上次汇报的本周计划
+     */
     private List<Context> setLastStudyPlan(List<Context> contexts) {
-        List<Context> lastContexts = this.weekReportRepository.findTopByOrderByIdDesc().getContents();
-        lastContexts.forEach(lastContext ->
-                contexts.stream()
-                        .filter(context -> context.getUser().getId().equals(lastContext.getUser().getId()))
-                        .findFirst()
-                        .ifPresent(context -> context.setLastStudyPlan(lastContext.getNextStudyPlan()))
-        );
+        WeekReport topByOrderByIdDesc = this.weekReportRepository.findTopByOrderByIdDesc();
+        if (topByOrderByIdDesc != null) {
+            List<Context> lastContexts = topByOrderByIdDesc.getContents();
+            lastContexts.forEach(lastContext ->
+                    contexts.stream()
+                            .filter(context -> context.getUser().getId().equals(lastContext.getUser().getId()))
+                            .findFirst()
+                            .ifPresent(context -> context.setLastStudyPlan(lastContext.getNextStudyPlan()))
+            );
+        }
         return contexts;
     }
 
     /**
      * 请求制定周汇报的内容
+     *
      * @param id 周汇报的id
      * @return
      */
     @Override
     public List<Context> getWeekReportContextsById(Long id) {
-        List<Context> contexts = this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new).getContents();
-        return contexts;
+        return this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new).getContents();
     }
 
     @Override
@@ -161,15 +167,14 @@ public class WeekReportServiceImpl implements WeekReportService {
         WeekReport weekReport = this.getById(id);
         List<Context> contexts = this.getWeekReportContextsById(id);
 
-        for(int i = 0 ; i < voteUserIds.size(); i++) {
-            for (Context contest: contexts) {
+        for (int i = 0; i < voteUserIds.size(); i++) {
+            for (Context contest : contexts) {
                 if (contest.getUser().getId().equals(voteUserIds.get(i))) {
                     contest.setScore((long) (i + 1));
                 }
             }
         }
         weekReport.setContents(contexts);
-
         this.weekReportRepository.save(weekReport);
     }
 
@@ -177,6 +182,6 @@ public class WeekReportServiceImpl implements WeekReportService {
      * 得到用户
      */
     public List<User> getUsers() {
-        return (List<User>) this.userRepository.findAll();
+        return this.userRepository.findAllNotEqualRoleAdmin();
     }
 }

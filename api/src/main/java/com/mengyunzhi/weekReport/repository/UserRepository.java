@@ -9,8 +9,10 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.util.Assert;
 
+
 import javax.validation.constraints.NotNull;
 import java.util.Optional;
+import java.util.List;
 
 public interface UserRepository extends PagingAndSortingRepository<User, Long>, JpaSpecificationExecutor<User> {
     Optional<User> findByUsernameAndDeletedIsFalse(String username);
@@ -26,4 +28,9 @@ public interface UserRepository extends PagingAndSortingRepository<User, Long>, 
     boolean existsByUsernameAndDeletedIsFalse(String username);
 
     boolean existsByContactPhoneAndDeletedIsFalse(String contactPhone);
+
+    default List<User> findAllNotEqualRoleAdmin() {
+        Specification specification = UserSpecs.notEqualRoleAdmin();
+        return this.findAll(specification);
+    }
 }
