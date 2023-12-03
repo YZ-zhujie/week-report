@@ -23,4 +23,11 @@ public class RoleController {
     List<Role> getAll() {
         return this.roleService.getAll();
     }
+
+
+    @GetMapping("getExclusionAdmin")
+    List<Role> getExclusionAdmin() {
+        return this.roleService.getExclusionAdmin();
+    }
+
 }

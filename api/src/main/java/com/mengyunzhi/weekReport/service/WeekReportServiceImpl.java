@@ -1,5 +1,6 @@
 package com.mengyunzhi.weekReport.service;
 
+import com.mengyunzhi.weekReport.dto.VoteDto;
 import com.mengyunzhi.weekReport.dto.WeekReportDto;
 import com.mengyunzhi.weekReport.entity.Context;
 import com.mengyunzhi.weekReport.entity.RandomSelection;
@@ -47,6 +48,8 @@ public class WeekReportServiceImpl implements WeekReportService {
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         weekReport.setCreateUser(user);
         weekReport.setReportTime(request.getReportTime());
+
+        weekReport.setName("第" +  ((int) this.weekReportRepository.count() + 1) + "次周汇报");
 
         /***
          * 1，有多少用户，创建多少内容数据
@@ -163,14 +166,13 @@ public class WeekReportServiceImpl implements WeekReportService {
     }
 
     @Override
-    public void updateVote(Long id, List<Long> voteUserIds) {
+    public void updateVote(Long id, VoteDto.UpdateVote updateVote) {
         WeekReport weekReport = this.getById(id);
         List<Context> contexts = this.getWeekReportContextsById(id);
 
-
-        for (int i = 0; i < voteUserIds.size(); i++) {
+        for (int i = 0; i < updateVote.getUserIds().size(); i++) {
             for (Context contest : contexts) {
-                if (contest.getUser().getId().equals(voteUserIds.get(i))) {
+                if (contest.getUser().getId().equals(updateVote.getUserIds().get(i))) {
                     contest.setScore((long) (i + 1));
                 }
             }

@@ -1,5 +1,7 @@
 package com.mengyunzhi.weekReport.entity;
 
+import com.fasterxml.jackson.annotation.JsonView;
+import lombok.Data;
 import org.hibernate.annotations.SQLDelete;
 
 import javax.persistence.Column;
@@ -13,8 +15,11 @@ import java.util.List;
  * 周汇报实体
  */
 @Entity
+@Data
 @SQLDelete(sql = "update `week_report` set deleted = 1, delete_at = UNIX_TIMESTAMP() where id = ?")
 public class WeekReport extends BaseEntity<Long> {
+    private String name;
+
     /*汇报内容*/
     @OneToMany
     private List<Context> contents;
@@ -24,29 +29,9 @@ public class WeekReport extends BaseEntity<Long> {
 
     /*创建汇报的人*/
     @ManyToOne
+    @JsonView(CreateUserJsonView.class)
     private User createUser;
 
-    public List<Context> getContents() {
-        return contents;
-    }
-
-    public void setContents(List<Context> contents) {
-        this.contents = contents;
-    }
-
-    public Timestamp getReportTime() {
-        return reportTime;
-    }
-
-    public void setReportTime(Timestamp reportTime) {
-        this.reportTime = reportTime;
-    }
-
-    public User getCreateUser() {
-        return createUser;
-    }
-
-    public void setCreateUser(User createUser) {
-        this.createUser = createUser;
+    public static interface CreateUserJsonView {
     }
 }
