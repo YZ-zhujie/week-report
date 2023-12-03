@@ -29,4 +29,5 @@ public interface WeekReportService {
     List<User> getContextUsers(Long id);
 
     void updateVote(Long id, VoteDto.UpdateVote updateVote);
+    void createRanking(Long id);
 }

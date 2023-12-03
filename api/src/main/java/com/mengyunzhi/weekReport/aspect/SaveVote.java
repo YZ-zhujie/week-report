@@ -18,6 +18,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
+/**
+ * 保存投票的记录的切面
+ */
 @Aspect
 @Component
 public class SaveVote {
@@ -33,26 +36,30 @@ public class SaveVote {
 
     @Before("execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateVote(..))")
     public void beforeSave(JoinPoint joinPoint) {
-
         Object[] args = joinPoint.getArgs();
         if (args.length > 1 && args[1] instanceof VoteDto.UpdateVote) {
             VoteDto.UpdateVote updateVote = (VoteDto.UpdateVote) args[1];
             Vote vote = new Vote();
             User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-            vote.setVotorUSer(user);
-            List<VoteDetail> voteDetails = new ArrayList<>();
-
-            AtomicInteger i = new AtomicInteger(0);
-            updateVote.getUserIds().forEach(v -> {
-                User detailUser = this.userRepository.findById(v).orElseThrow(EntityNotFoundException::new);
-                VoteDetail voteDetail = new VoteDetail();
-                voteDetail.setRank(i.incrementAndGet());
-                voteDetail.setDetailUser(detailUser);
-                voteDetails.add(voteDetail);
-            });
-            this.voteDetailRepository.saveAll(voteDetails);
-            vote.setVoteDetails(voteDetails);
+            vote.setVoteUser(user);
+            vote.setVoteDetails(this.getVoteDetail(updateVote));
             this.voteRepository.save(vote);
         }
+    }
+
+    /**
+     * 投票详细
+     */
+    public List<VoteDetail> getVoteDetail(VoteDto.UpdateVote updateVote) {
+        List<VoteDetail> voteDetails = new ArrayList<>();
+        AtomicInteger i = new AtomicInteger(0);
+        updateVote.getUserIds().forEach(v -> {
+            User user = this.userRepository.findById(v).orElseThrow(EntityNotFoundException::new);
+            VoteDetail voteDetail = new VoteDetail();
+            voteDetail.setRank(i.incrementAndGet());
+            voteDetail.setUser(user);
+            voteDetails.add(voteDetail);
+        });
+        return (List<VoteDetail>) this.voteDetailRepository.saveAll(voteDetails);
     }
 }

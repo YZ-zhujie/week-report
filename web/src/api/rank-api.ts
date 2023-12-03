@@ -4,6 +4,7 @@ import {Assert, randomNumber, randomString} from "@yunzhi/utils";
 import {generatePage} from "@yunzhi/ng-common";
 import {Rank} from "../entity/rank";
 import {User} from "../entity/user";
+import {WeekReport} from "../entity/week-report";
 
 /**
  * 总排名模拟Api
@@ -48,6 +49,10 @@ export class RankApi implements MockApiInterface{
           return generatePage<Rank>(page, size, index => {
             return {
               id: index + 1,
+              weekReport: {
+                id: randomNumber(10),
+                name: randomString('第三次周汇报')
+              } as WeekReport,
               detail: this.ranks,
               createTime: new Date().getTime()
             } as Rank;

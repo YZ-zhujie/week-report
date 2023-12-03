@@ -52,6 +52,11 @@ public class WeekReportController {
          this.weekReportService.updateVote(id, updateVote);
     }
 
+    @GetMapping("createRanking/{id}")
+    public void createRanking(@PathVariable Long id) {
+         this.weekReportService.createRanking(id);
+    }
+
     @PostMapping
     public WeekReport save(@RequestBody WeekReportDto.SaveRequest request) {
         return this.weekReportService.save(request);

@@ -12,7 +12,7 @@ import java.util.List;
 public class Vote extends BaseEntity<Long> {
 
     @ManyToOne
-    private User votorUSer;
+    private User voteUser;
 
     @ManyToMany
     private List<VoteDetail> voteDetails;

@@ -1,5 +1,6 @@
 package com.mengyunzhi.weekReport.entity;
 
+import com.fasterxml.jackson.annotation.JsonView;
 import lombok.Data;
 
 import javax.persistence.Entity;
@@ -11,5 +12,5 @@ public class VoteDetail extends BaseEntity<Long> {
     private Integer rank;
 
     @ManyToOne
-    private User detailUser;
+    private User user;
 }

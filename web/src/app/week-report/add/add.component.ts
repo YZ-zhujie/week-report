@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from "../../../share/component/base-component";
 import {ActivatedRoute, Router} from "@angular/router";
-import {FormControl} from "@angular/forms";
+import {FormControl, Validators} from "@angular/forms";
 import {WeekReport} from "../../../entity/week-report";
 import {WeekReportService} from "../../../service/week-report.service";
 import {CommonService} from "../../../service/common-service";
@@ -13,7 +13,7 @@ import {CommonService} from "../../../service/common-service";
 })
 export class AddComponent extends BaseComponent implements OnInit{
 
-  reportTime  = new FormControl<number>(null);
+  reportTime  = new FormControl<number>(null, Validators.required);
 
   disabledDate = (reportTime: Date): boolean => reportTime.getTime() < new Date().getTime();
 

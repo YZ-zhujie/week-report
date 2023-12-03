@@ -20,7 +20,8 @@ export class ContextApi implements MockApiInterface{
             user: this.getUser(),
             lastStudyPlan: randomString('学习php'),
             nextStudyPlan: randomString('学习angular'),
-            finishStatus: randomString('很好')
+            finishStatus: randomString('很好'),
+            attend: true,
           } as Context
         }
       },
