@@ -28,10 +28,7 @@
   <tr *ngFor="let weekReport of pageData?.content; index as index">
     <td>{{ index + 1 }}</td>
     <td>{{ weekReport?.createTime | date: 'yyyy-MM-dd' }}</td>
-    <td>
-      <span *ngIf="weekReport?.reportTime === null">还未汇报</span>
-      <span *ngIf="weekReport?.reportTime !== null">{{ weekReport?.reportTime | date: 'yyyy-MM-dd' }}</span>
-    </td>
+    <td>{{ weekReport?.reportTime | date: 'yyyy-MM-dd' }}</td>
     <td>{{ weekReport?.createUser?.name }}</td>
     <td>
       <a class="text-info mr-3 " matTooltip="查看" routerLink="detail/{{ weekReport?.id }}"><i class="bi bi-eye-fill"></i></a>

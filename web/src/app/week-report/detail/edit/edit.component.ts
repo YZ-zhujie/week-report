@@ -76,10 +76,10 @@ export class EditComponent extends BaseComponent implements OnInit{
    */
   initFormGroup(): void {
     this.formGroup = new FormGroup({
-      lastStudyPlan: new FormControl<string>(''),
-      nextStudyPlan: new FormControl<string>(''),
-      finishStatus: new FormControl<string>(''),
-      attend: new FormControl<boolean>(false)
+      lastStudyPlan: new FormControl<string>('', Validators.required),
+      nextStudyPlan: new FormControl<string>('', Validators.required),
+      finishStatus: new FormControl<string>('', Validators.required),
+      attend: new FormControl<boolean>(true, Validators.required)
     });
   }
 
