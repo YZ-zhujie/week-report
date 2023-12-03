@@ -1,14 +1,8 @@
 package com.mengyunzhi.weekReport.service;
 
 import com.mengyunzhi.weekReport.dto.WeekReportDto;
-import com.mengyunzhi.weekReport.entity.Context;
-import com.mengyunzhi.weekReport.entity.RandomSelection;
-import com.mengyunzhi.weekReport.entity.User;
-import com.mengyunzhi.weekReport.entity.WeekReport;
-import com.mengyunzhi.weekReport.repository.ContextRepository;
-import com.mengyunzhi.weekReport.repository.RandomSelectionRepository;
-import com.mengyunzhi.weekReport.repository.UserRepository;
-import com.mengyunzhi.weekReport.repository.WeekReportRepository;
+import com.mengyunzhi.weekReport.entity.*;
+import com.mengyunzhi.weekReport.repository.*;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -16,7 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
 import javax.persistence.EntityNotFoundException;
-import java.lang.reflect.Array;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -28,11 +21,15 @@ public class WeekReportServiceImpl implements WeekReportService {
     private final ContextRepository contextRepository;
     private final RandomSelectionRepository randomSelectionRepository;
 
-    public WeekReportServiceImpl(UserRepository userRepository, WeekReportRepository weekReportRepository, ContextRepository contextRepository, RandomSelectionRepository randomSelectionRepository) {
+    private final RankRepository rankRepository;
+
+    public WeekReportServiceImpl(UserRepository userRepository, WeekReportRepository weekReportRepository, ContextRepository contextRepository, RandomSelectionRepository randomSelectionRepository, RankRepository rankRepository) {
         this.userRepository = userRepository;
         this.weekReportRepository = weekReportRepository;
         this.contextRepository = contextRepository;
         this.randomSelectionRepository = randomSelectionRepository;
+
+        this.rankRepository = rankRepository;
     }
 
     @Override
@@ -167,7 +164,6 @@ public class WeekReportServiceImpl implements WeekReportService {
         WeekReport weekReport = this.getById(id);
         List<Context> contexts = this.getWeekReportContextsById(id);
 
-
         for (int i = 0; i < voteUserIds.size(); i++) {
             for (Context contest : contexts) {
                 if (contest.getUser().getId().equals(voteUserIds.get(i))) {
@@ -184,7 +180,6 @@ public class WeekReportServiceImpl implements WeekReportService {
         WeekReport weekReport = this.getById(id);
         List<Context> contexts = new ArrayList<>();
         contexts = weekReport.getContents();
-
 
         // 过滤出score不为零的Context并按score从低到高排序
         List<Context> nonZeroScoreContexts = contexts.stream()
@@ -243,6 +238,41 @@ public class WeekReportServiceImpl implements WeekReportService {
 
         weekReport.setContents(contexts);
         this.weekReportRepository.save(weekReport);
+
+        this.overallRank(id);
+
+    }
+
+    //总排名
+    void overallRank(Long id) {
+        WeekReport weekReport = this.getById(id);
+        List<Context> contexts = weekReport.getContents();
+        Rank rank = new Rank();
+        List<Detail> detail = new ArrayList<Detail>();
+
+        List<Rank> allRanks = this.rankRepository.findAll();
+
+        if (allRanks.size() > 0) {
+
+            if (allRanks.size() <= 3) {
+                for (int i = allRanks.size()-1; i >= 0 ; i++) {
+                    for (Rank rank1: allRanks) {
+                        for (Detail detail1: rank1.getDetail()) {
+
+                        }
+                    }
+                }
+            } else {
+                for (int i = allRanks.size(); i >= allRanks.size() -3 ; i++) {
+
+                }
+            }
+
+            // 这里可以使用上一个报告的数据
+        } else {
+            // 没有上一个报告的情况处理
+            System.out.println("没有上一个数据"+ allRanks.size());
+        }
 
     }
 
