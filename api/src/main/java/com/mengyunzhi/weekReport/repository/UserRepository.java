@@ -33,4 +33,6 @@ public interface UserRepository extends PagingAndSortingRepository<User, Long>, 
         Specification specification = UserSpecs.notEqualRoleAdmin();
         return this.findAll(specification);
     }
+
+    List<User> findByIdIn(List<Long> userIds);
 }

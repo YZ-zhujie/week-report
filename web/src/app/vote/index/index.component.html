@@ -25,7 +25,7 @@
     <td>{{ vote?.weekReport?.name }}</td>
     <td>
       <label *ngFor="let voteDetail of vote?.voteDetails; let last = last">
-        <a>{{voteDetail?.rank}}{{voteDetail?.user?.name}} {{ last ? '' : '、' }}</a>
+        <a>{{voteDetail?.rank}}：{{voteDetail?.user?.name}} {{ last ? '' : '、' }}</a>
       </label>
     </td>
     <td>{{ vote?.voteUser?.name }}</td>
