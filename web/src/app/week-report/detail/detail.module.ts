@@ -12,6 +12,7 @@ import {IsAttendPipe} from "../../../share/pipe/is-attend.pipe";
 import { EditComponent } from './edit/edit.component';
 import {MemberModule} from "../../member/member.module";
 import {MatTooltipModule} from "@angular/material/tooltip";
+import {AuthorityModule} from "../../../common/authority/authority.module";
 
 
 /**
@@ -29,6 +30,7 @@ import {MatTooltipModule} from "@angular/material/tooltip";
         MemberModule,
         FormsModule,
         MatTooltipModule,
+        AuthorityModule,
     ],
   exports: [
     RandomSelectionComponent
