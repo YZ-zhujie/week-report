@@ -1,8 +1,7 @@
 import {AbstractControl, AsyncValidatorFn, ValidationErrors, ValidatorFn} from "@angular/forms";
-import {map, Observable, of, shareReplay} from "rxjs";
+import {map, Observable, of } from "rxjs";
 import {Injectable} from "@angular/core";
 import {UserService} from "../../service/user.service";
-import {RoleService} from "../../service/role.service";
 
 @Injectable({
   providedIn: "root"
@@ -72,6 +71,18 @@ export class CommonValidator {
   }
 
   /**
+   * 同步验证
+   * 验证 学号的格式
+   */
+  username(control: AbstractControl): ValidationErrors | null {
+    const studentNumber = control.value;
+    if (/\d{10}$/.test(studentNumber)) {
+      return null;
+    }
+    return {phone: '学号格式不符合！'};
+  }
+
+  /**
    * 验证2次密码是否相等
    */
   passwordMatchValidator: ValidatorFn = (control: AbstractControl): ValidationErrors | null => {
@@ -102,8 +113,10 @@ export class CommonValidator {
   userUniqueUsername(): (control: AbstractControl) => Observable<ValidationErrors | null> {
     return (control: AbstractControl): Observable<ValidationErrors | null> => {
       const username = control.value;
+      console.log('1', username);
       return CommonValidator.userService.existsByUsername(username)
         .pipe(map(data => {
+          console.log('2', data)
           return data ? {uniqueUsername: data} : null;
         }));
     };

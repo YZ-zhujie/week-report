@@ -28,7 +28,9 @@
   <tbody>
   <tr *ngFor="let weekReport of pageData?.content; index as index">
     <td>{{ index + 1 }}</td>
-    <td>{{ weekReport.name }}</td>
+    <td>
+      <a routerLink="detail/{{ weekReport?.id }}">{{ weekReport.name }}</a>
+    </td>
     <td>{{ weekReport?.createTime | date: 'yyyy-MM-dd' }}</td>
     <td>{{ weekReport?.reportTime | date: 'yyyy-MM-dd' }}</td>
     <td>{{ weekReport?.createUser?.name }}</td>

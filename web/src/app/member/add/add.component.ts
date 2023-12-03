@@ -1,10 +1,11 @@
 import {Component, OnInit} from '@angular/core';
-import {FormControl, FormGroup} from "@angular/forms";
+import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {User} from "../../../entity/user";
 import {Role} from "../../../entity/role";
 import {UserService} from "../../../service/user.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {CommonService} from "../../../service/common-service";
+import {CommonValidator} from "../../../common/validator/common-validator";
 
 @Component({
   selector: 'app-add',
@@ -16,15 +17,16 @@ export class AddComponent implements OnInit {
   constructor(private userService: UserService,
               private route: ActivatedRoute,
               private router: Router,
-              private commonService: CommonService) {
+              private commonService: CommonService,
+              private commonValidator: CommonValidator) {
   }
 
 
   formGroup  = new FormGroup({
-    name: new FormControl<string>(''),
-    username: new FormControl<string>(''),
-    contactPhone: new FormControl<string>(''),
-    role: new FormControl<Role>(null),
+    name: new FormControl<string>('', Validators.required),
+    username: new FormControl<string>('', [Validators.required, this.commonValidator.username], [this.commonValidator.userUniqueUsername()]),
+    contactPhone: new FormControl<string>('', [Validators.required, this.commonValidator.phone], this.commonValidator.userUniqueContactPhone()),
+    role: new FormControl<Role>(null, Validators.required),
   });
 
   ngOnInit(): void {

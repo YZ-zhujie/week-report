@@ -2,11 +2,12 @@ import {Component, OnInit} from '@angular/core';
 import {UserService} from "../../../service/user.service";
 import {ActivatedRoute, Router} from "@angular/router";
 import {CommonService} from "../../../service/common-service";
-import {FormControl, FormGroup} from "@angular/forms";
+import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {Role} from "../../../entity/role";
 import {User} from "../../../entity/user";
 import {filter, map, skip, takeUntil} from "rxjs";
 import {BaseComponent} from "../../../share/component/base-component";
+import {CommonValidator} from "../../../common/validator/common-validator";
 
 @Component({
   selector: 'app-edit',
@@ -28,7 +29,8 @@ export class EditComponent extends BaseComponent implements OnInit {
   constructor(private userService: UserService,
               private route: ActivatedRoute,
               private router: Router,
-              private commonService: CommonService) {
+              private commonService: CommonService,
+              private commonValidator: CommonValidator) {
     super();
   }
 
@@ -45,10 +47,10 @@ export class EditComponent extends BaseComponent implements OnInit {
 
   initFromGroup(): void {
     this.formGroup =  new FormGroup({
-      name: new FormControl<string>(''),
-      username: new FormControl<string>(''),
-      contactPhone: new FormControl<string>(''),
-      role: new FormControl<Role>(null),
+      name: new FormControl<string>('', Validators.required),
+      username: new FormControl<string>('', [Validators.required, this.commonValidator.username], [this.commonValidator.userUniqueUsername()]),
+      contactPhone: new FormControl<string>('', [Validators.required, this.commonValidator.phone], this.commonValidator.userUniqueContactPhone()),
+      role: new FormControl<Role>(null, Validators.required),
     });
   }
 

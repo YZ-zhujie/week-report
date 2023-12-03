@@ -74,11 +74,6 @@ export class IndexComponent extends BaseComponent implements OnInit {
     }, '生成周排名及总排名');
   }
 
-
-  // reload(): void {
-  //   this.weekReportService.getContext(this.id, this.param);
-  // }
-  
   OgCreateRanking() {
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
       .subscribe(id => {

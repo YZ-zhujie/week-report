@@ -2,10 +2,19 @@
   <div class="form-group">
     <label for="username"><code>*</code>学号</label>
     <input type="number" class="form-control" id="username" placeholder="请输入学号" formControlName="username"/>
+    <small class="text-danger"
+           *ngIf="loginForm.get('username').invalid && (loginForm.get('username').touched || loginForm.get('username').dirty)">
+      <span>学号不能为空！</span>
+    </small>
+
   </div>
   <div class="form-group">
     <label for="password"><code>*</code>密码</label>
     <input type="password" class="form-control" id="password" placeholder="请输入密码" formControlName="password"/>
+    <small class="text-danger"
+           *ngIf="loginForm.get('password').invalid && (loginForm.get('password').touched || loginForm.get('password').dirty)">
+      <span>密码不能为空！</span>
+    </small>
   </div>
   <ng-template [ngIf]="errorInfo">
     <hr>
