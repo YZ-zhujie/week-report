@@ -1,9 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {Page} from "@yunzhi/ng-common";
-import {Vote} from "../../../entity/vote";
 import {environment} from "../../../environments/environment";
 import {FormControl, FormGroup} from "@angular/forms";
-import {VoteService} from "../../../service/vote-service";
 import {CommonService} from "../../../service/common-service";
 import {takeUntil} from "rxjs";
 import {BaseComponent} from "../../../share/component/base-component";
