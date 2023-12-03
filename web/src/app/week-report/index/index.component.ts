@@ -19,7 +19,6 @@ import {User} from "../../../entity/user";
   styleUrls: ['./index.component.css']
 })
 export class IndexComponent extends BaseComponent implements OnInit{
-  user: User;
   pageData = new Page<WeekReport>();
 
   param = {
@@ -31,17 +30,11 @@ export class IndexComponent extends BaseComponent implements OnInit{
   name = new FormControl<string>('');
 
   constructor(private weekReportService: WeekReportService,
-              private commonService: CommonService,
-              private userService: UserService) {
+              private commonService: CommonService) {
     super();
   }
 
   ngOnInit(): void {
-    this.userService.getCurrentLoginUser$().subscribe(user => {
-      if(user) {
-        this.user = user as User
-      }
-    });
 
     this.weekReportService.select(WeekReportService.pageData).pipe(takeUntil(this.ngOnDestroy$))
       .subscribe(data => {

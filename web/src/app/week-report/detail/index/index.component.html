@@ -5,9 +5,11 @@
 </div>
 
 <div class="row">
-  <div class="col-12 text-right" *ngIf="user?.role?.name === 'role_old_user' || user?.role?.name === 'role_admin' ">
-    <button type="button" class="btn btn-primary mr-3" ><i class="bi bi-plus-square"></i>生成周排名及总排名</button>
-    <a class="btn btn-primary mr-3" routerLink="randomSelection"><i class="bi bi-person-check-fill"></i>选人</a>
+  <div class="col-12 text-right" >
+    <label *appAnyAuthority="['role_admin', 'role_old_user']">
+      <button type="button" class="btn btn-primary mr-3" ><i class="bi bi-plus-square"></i>生成周排名及总排名</button>
+      <a class="btn btn-primary mr-3" routerLink="randomSelection"><i class="bi bi-person-check-fill"></i>选人</a>
+    </label>
     <a class="btn btn-primary" routerLink="vote"><i class="bi bi-list-ol"></i>投票</a>
   </div>
 </div>
@@ -36,8 +38,13 @@
     <td>{{ context?.isAttend | isAttend }}</td>
     <td>{{ context?.random | trueOrFalse}}</td>
     <td>{{ context?.rank }}</td>
-    <td *ngIf="user?.role?.name === 'role_old_user' || user?.role?.name === 'role_admin' || context?.user?.id === user?.id">
-      <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
+    <td>
+      <span *ngIf="context.user.id === user.id">
+        <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
+      </span>
+      <span *appAnyAuthority="['role_admin', 'role_old_user']">
+        <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
+      </span>
     </td>
   </tr>
   </tbody>

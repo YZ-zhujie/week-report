@@ -57,9 +57,4 @@ export class IndexComponent extends BaseComponent implements OnInit {
       });
 
   }
-
-  // reload(): void {
-  //   this.weekReportService.getContext(this.id, this.param);
-  // }
-
 }

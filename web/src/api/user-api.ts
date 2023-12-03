@@ -90,7 +90,7 @@ export class UserApi implements MockApiInterface {
             dirtyContactPhone: '159****9890',
             contactPhone: '15934649890',
             role: {
-              name: 'role_user'
+              name: 'role_admin'
             }
           } as User;
         }
