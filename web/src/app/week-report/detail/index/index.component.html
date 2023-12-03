@@ -44,7 +44,7 @@
       <span *ngIf="context.user.id === user.id">
         <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
       </span>
-      <span *appAnyAuthority="['role_admin', 'role_old_user']">
+      <span *appAnyAuthority="['role_admin']">
         <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
       </span>
     </td>
