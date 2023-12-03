@@ -9,8 +9,8 @@ variables:
   DB_USER: "weekReport"
   DB_PASSWORD: "weekReport"
   DB_ROOT_PASSWORD: "yunzhi.club"
-  HTTP_EXPORT_PORT: 17121
-  DB_EXPORT_PORT: 17122
+  HTTP_EXPORT_PORT: 17131
+  DB_EXPORT_PORT: 17132
 
 
 # 设置步骤（步骤间串行）
