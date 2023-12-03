@@ -1,5 +1,6 @@
 package com.mengyunzhi.weekReport.service;
 
+import com.mengyunzhi.weekReport.dto.VoteDto;
 import com.mengyunzhi.weekReport.dto.WeekReportDto;
 import com.mengyunzhi.weekReport.entity.*;
 import com.mengyunzhi.weekReport.repository.*;
@@ -8,6 +9,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
+import org.springframework.data.domain.Sort;
 
 import javax.persistence.EntityNotFoundException;
 import java.util.*;
@@ -20,16 +22,21 @@ public class WeekReportServiceImpl implements WeekReportService {
     private final WeekReportRepository weekReportRepository;
     private final ContextRepository contextRepository;
     private final RandomSelectionRepository randomSelectionRepository;
-
     private final RankRepository rankRepository;
+    private final DetailRepository detailRepository;
 
-    public WeekReportServiceImpl(UserRepository userRepository, WeekReportRepository weekReportRepository, ContextRepository contextRepository, RandomSelectionRepository randomSelectionRepository, RankRepository rankRepository) {
+    public WeekReportServiceImpl(UserRepository userRepository,
+                                 DetailRepository detailRepository,
+                                 WeekReportRepository weekReportRepository,
+                                 ContextRepository contextRepository,
+                                 RandomSelectionRepository randomSelectionRepository,
+                                 RankRepository rankRepository) {
         this.userRepository = userRepository;
         this.weekReportRepository = weekReportRepository;
         this.contextRepository = contextRepository;
         this.randomSelectionRepository = randomSelectionRepository;
-
         this.rankRepository = rankRepository;
+        this.detailRepository = detailRepository;
     }
 
     @Override
@@ -44,6 +51,8 @@ public class WeekReportServiceImpl implements WeekReportService {
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         weekReport.setCreateUser(user);
         weekReport.setReportTime(request.getReportTime());
+
+        weekReport.setName("第" +  ((int) this.weekReportRepository.count() + 1) + "次周汇报");
 
         /***
          * 1，有多少用户，创建多少内容数据
@@ -160,13 +169,14 @@ public class WeekReportServiceImpl implements WeekReportService {
     }
 
     @Override
-    public void updateVote(Long id, List<Long> voteUserIds) {
+    public void updateVote(Long id, VoteDto.UpdateVote updateVote) {
         WeekReport weekReport = this.getById(id);
         List<Context> contexts = this.getWeekReportContextsById(id);
 
-        for (int i = 0; i < voteUserIds.size(); i++) {
+
+        for (int i = 0; i < updateVote.getUserIds().size(); i++) {
             for (Context contest : contexts) {
-                if (contest.getUser().getId().equals(voteUserIds.get(i))) {
+                if (contest.getUser().getId().equals(updateVote.getUserIds().get(i))) {
                     contest.setScore((long) (i + 1));
                 }
             }
@@ -238,7 +248,6 @@ public class WeekReportServiceImpl implements WeekReportService {
 
         weekReport.setContents(contexts);
         this.weekReportRepository.save(weekReport);
-
         this.overallRank(id);
 
     }
@@ -247,32 +256,118 @@ public class WeekReportServiceImpl implements WeekReportService {
     void overallRank(Long id) {
         WeekReport weekReport = this.getById(id);
         List<Context> contexts = weekReport.getContents();
+
+        // 创建一个 Sort 对象，表示按照 ID 降序排列
+        Sort sort = Sort.by(Sort.Direction.DESC, "id");
+        List<Rank> allRanks = this.rankRepository.findAll(sort);
+        int size = allRanks.size();
+        if (size > 3) {
+            allRanks = allRanks.subList(size - 3, size);
+        }
+
         Rank rank = new Rank();
-        List<Detail> detail = new ArrayList<Detail>();
+        List<Detail> details = new ArrayList<Detail>();
 
-        List<Rank> allRanks = this.rankRepository.findAll();
+        if (size > 0) {
 
-        if (allRanks.size() > 0) {
+            Long[][] ids = new Long[contexts.size()][3];
 
-            if (allRanks.size() <= 3) {
-                for (int i = allRanks.size()-1; i >= 0 ; i++) {
-                    for (Rank rank1: allRanks) {
-                        for (Detail detail1: rank1.getDetail()) {
+            // 初始化数组
+            for (int i = 0; i < contexts.size(); i++) {
+                ids[i][0] = 0L; // 设置第一列的值 id
+                ids[i][1] = 0L; // 设置第二列的初始值为0L，分数
+                ids[i][2] = 0L; // 设置第3列的初始值为0L，排名
+            }
 
+            System.out.println("----初始话后-----"+  ids.length);
+            for (Long[] row : ids) {
+                System.out.println(Arrays.toString(row));
+            }
+
+            System.out.println("----contexts.size()-----"+  contexts.size());
+
+            for (int i = 0 ; i < contexts.size()  ; i++) {
+                System.out.println("userid : "+  contexts.get(i).getUser().getId());
+                ids[i][0] = contexts.get(i).getUser().getId();//拿到id
+                ids[i][1] = (contexts.get(i ).getRank()).longValue();//排名
+            }
+
+            System.out.println("----再次初始话后-----"+  ids.length);
+            for (Long[] row : ids) {
+                System.out.println(Arrays.toString(row));
+            }
+
+                for (int z = 0 ; z < size; z++) {
+                    Rank rank1 = allRanks.get(z);
+                    for (Detail detail1: rank1.getDetail()) {
+                        for (int i = 0; i < contexts.size(); i++) {
+                            if (detail1.getUser().getId() == ids[i][0]) {
+                                ids[i][1] += detail1.getRank();
+                                break;
+                            }
                         }
                     }
                 }
-            } else {
-                for (int i = allRanks.size(); i >= allRanks.size() -3 ; i++) {
-
-                }
+            System.out.println("----排除前-----");
+            for (int i=0 ; i< contexts.size(); i++) {
+                for (int j= 0; j<= 2; j++)
+                    System.out.print(ids[i][j]+ "   ");
+                System.out.println();
             }
 
-            // 这里可以使用上一个报告的数据
+            System.out.println("----排除后-----");
+            // 使用Comparator对第二列进行排序，如果分数相同则按原始顺序
+            Arrays.sort(ids, Comparator.comparingLong((Long[] a) -> a[1]).thenComparingLong(Arrays::hashCode));
+            System.out.println("----分数-----");
+
+            for (int i = 0; i < ids.length; i++) {
+                System.out.println(Arrays.toString(ids[i]));
+            }
+            System.out.println("----分数-----");
+
+            // 对第三列进行排名
+            Long currentRank = 1L;
+            for (int i = 0; i < ids.length; i++) {
+                if (i > 0 && ids[i][1] != ids[i - 1][1]) {
+                    // 分数不同，更新排名
+                    currentRank++;
+                }
+                ids[i][2] = currentRank;
+            }
+
+            // 打印结果
+            for (int i = 0; i < ids.length; i++) {
+                System.out.println(Arrays.toString(ids[i]));
+            }
+
+            for (int i = 0 ; i< contexts.size(); i++) {
+                Detail  detail = new Detail();
+                User  user = new User();
+                user.setId((ids[i][0]).longValue());
+                detail.setUser(user);
+                detail.setRank((ids[i][2]).intValue());
+                this.detailRepository.save(detail);
+                details.add(detail);
+            }
+
         } else {
             // 没有上一个报告的情况处理
-            System.out.println("没有上一个数据"+ allRanks.size());
+            System.out.println("没有上一个数据"+ size);
+            for (int i = 0; i < contexts.size(); i++) {
+                Detail detail = new Detail();
+                User user = new User();
+
+                user.setId(contexts.get(i).getUser().getId());
+                detail.setUser(user);
+                detail.setRank(contexts.get(i).getRank().intValue());
+                this.detailRepository.save(detail);
+                details.add(detail);
+            }
+
         }
+        rank.setDetail(details);
+        rank.setWeekReport(weekReport);
+        this.rankRepository.save(rank);
 
     }
 

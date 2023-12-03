@@ -21,4 +21,9 @@ public class RoleServiceImpl implements RoleService {
     public List<Role> getAll() {
         return (List<Role>) this.roleRepository.findAll();
     }
+
+    @Override
+    public List<Role> getExclusionAdmin() {
+        return this.roleRepository.findAllExclusionAdmin();
+    }
 }

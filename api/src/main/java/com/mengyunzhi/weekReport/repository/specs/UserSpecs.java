@@ -16,7 +16,7 @@ public class UserSpecs {
         }
     }
 
-    static public Specification<User> notEqualRoleAdmin() {
+    static public Specification<User> exclusionAdmin() {
         return (root, criteriaQuery, criteriaBuilder) ->
                 criteriaBuilder.notEqual(root.join("role", JoinType.LEFT).get("name"), Role.ROLE_ADMIN);
     }
