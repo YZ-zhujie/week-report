@@ -91,7 +91,7 @@ export class WeekReportApi implements MockApiInterface{
 
   getCurrentUser() {
     return {
-      id: randomNumber(),
+      id: randomNumber(10),
       name: randomString('姓名', 2),
       contactPhone: randomString('18100000000'),
       dirtyContactPhone: randomString('181****0000'),

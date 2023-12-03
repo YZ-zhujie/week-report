@@ -12,6 +12,7 @@ import {NzDatePickerModule} from "ng-zorro-antd/date-picker";
 import { registerLocaleData } from '@angular/common';
 import zh from '@angular/common/locales/zh';
 import {MatTooltipModule} from "@angular/material/tooltip";
+import {AuthorityModule} from "../../common/authority/authority.module";
 registerLocaleData(zh);
 
 /**
@@ -23,17 +24,18 @@ registerLocaleData(zh);
     EditComponent,
     AddComponent
   ],
-    imports: [
-        CommonModule,
-        RouterLink,
-        WeekReportRoutingModule,
-        YzSizeModule,
-        YzPageModule,
-        FormsModule,
-        ReactiveFormsModule,
-        DialogEntryModule,
-        NzDatePickerModule,
-        MatTooltipModule
-    ],
+  imports: [
+    CommonModule,
+    RouterLink,
+    WeekReportRoutingModule,
+    YzSizeModule,
+    YzPageModule,
+    FormsModule,
+    ReactiveFormsModule,
+    DialogEntryModule,
+    NzDatePickerModule,
+    MatTooltipModule,
+    AuthorityModule
+  ],
 })
 export class WeekReportModule { }
