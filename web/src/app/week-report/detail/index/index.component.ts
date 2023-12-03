@@ -4,6 +4,8 @@ import {ActivatedRoute} from "@angular/router";
 import {filter, map} from "rxjs";
 import {WeekReportService, WeekReportStatus} from "../../../../service/week-report.service";
 import {Context} from "../../../../entity/context";
+import transformJavaScript
+  from "@angular-devkit/build-angular/src/builders/browser-esbuild/javascript-transformer-worker";
 
 /**
  * 内容index组件
@@ -16,6 +18,7 @@ import {Context} from "../../../../entity/context";
 export class IndexComponent extends BaseComponent implements OnInit {
 
   contexts: Context[];
+  weekReportId: number;
 
   // weekReport: WeekReport;
 
@@ -53,5 +56,14 @@ export class IndexComponent extends BaseComponent implements OnInit {
   // reload(): void {
   //   this.weekReportService.getContext(this.id, this.param);
   // }
-
+  
+  OgCreateRanking() {
+    this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
+      .subscribe(id => {
+          this.weekReportId = id;
+        }
+      );
+    console.log(this.weekReportId);
+    this.weekReportService.createRankingAction(this.weekReportId)
+  }
 }

@@ -42,6 +42,18 @@ export class WeekReportService extends Store<WeekReportStatus> {
   static getById(status: WeekReportStatus): WeekReport {
     return status.getById;
   }
+  
+  /**
+   * 创建本次汇报的排名
+   * @param weekReportId
+   */
+  @Action()
+  createRankingAction(weekReportId: number): Observable<void> {
+    return this.httpClient.get<void>(`/weekReport/createRanking/${weekReportId}`).pipe(tap(() => {
+      this.getContextById(weekReportId);
+    }));
+    
+    }
 
   /**
    * @Action 调用时会自动订阅返回的Observable
@@ -122,7 +134,6 @@ export class WeekReportService extends Store<WeekReportStatus> {
   @Action()
   updateContextAction(weekReportId: number, contextUserIds: number[]): Observable<Context[]> {
     Assert.isNumber(weekReportId, 'id类型不正确');
-    console.log('userIds',contextUserIds);
     
     const context = {contextUserIds};
     return this.httpClient.put<Context[]>(`/weekReport/contexts/${weekReportId}`, {contextUserIds})
@@ -134,14 +145,11 @@ export class WeekReportService extends Store<WeekReportStatus> {
   
   @Action()
   updateVoteAction(weekReportId: number, userIds : number[]): Observable<void> {
-    console.log('userIds',userIds);
-    // const params = new HttpParams();
-    // params.append('userIds', userIds);
     return this.httpClient.put<void>(`/weekReport/vote/${weekReportId}`, {userIds}).pipe(
       tap(() => {
         this.getContextById(weekReportId);
       })
-    )
+    );
   }
 
   @Action()
@@ -155,4 +163,6 @@ export class WeekReportService extends Store<WeekReportStatus> {
       this.pageAction(state.httpParams);
     }));
   }
+  
+  
 }

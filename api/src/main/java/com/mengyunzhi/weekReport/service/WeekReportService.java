@@ -28,4 +28,6 @@ public interface WeekReportService {
     List<User> getContextUsers(Long id);
 
     void updateVote(Long id, List<Long> voteUserIds);
+
+    void createRanking(Long id);
 }
