@@ -1,6 +1,7 @@
 package com.mengyunzhi.weekReport.controller;
 
 import com.mengyunzhi.weekReport.dto.ContextDto;
+import com.mengyunzhi.weekReport.dto.VoteDto;
 import com.mengyunzhi.weekReport.dto.WeekReportDto;
 import com.mengyunzhi.weekReport.entity.Context;
 import com.mengyunzhi.weekReport.entity.User;
@@ -42,8 +43,13 @@ public class WeekReportController {
     }
 
     @PutMapping("contexts/{id}")
-    public List<Context> updateContextsAction(@PathVariable Long id, @RequestBody ContextDto.UpdateContext updateContext) {
-        return this.weekReportService.updateContextAction(id, updateContext.getContextUserIds());
+    public List<Context> updateContexts(@PathVariable Long id, @RequestBody ContextDto.UpdateContext updateContext) {
+        return this.weekReportService.updateContext(id, updateContext.getContextUserIds());
+    }
+
+    @PutMapping("vote/{id}")
+    public void updateVote(@PathVariable Long id, @RequestBody VoteDto.UpdateVote updateVote) {
+         this.weekReportService.updateVote(id, updateVote.getUserIds());
     }
 
     @PostMapping
