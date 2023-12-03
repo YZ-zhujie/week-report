@@ -49,7 +49,7 @@ public class WeekReportController {
 
     @PutMapping("vote/{id}")
     public void updateVote(@PathVariable Long id, @RequestBody VoteDto.UpdateVote updateVote) {
-         this.weekReportService.updateVote(id, updateVote.getUserIds());
+         this.weekReportService.updateVote(id, updateVote);
     }
 
     @PostMapping
