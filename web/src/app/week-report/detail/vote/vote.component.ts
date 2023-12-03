@@ -19,6 +19,7 @@ export class VoteComponent implements OnInit {
   abc: User[];
   form: FormGroup;
   weekReportId: number;
+  isVote = false;
 
   constructor(private router: Router,
               private route: ActivatedRoute,
@@ -80,6 +81,7 @@ export class VoteComponent implements OnInit {
       .subscribe({
         next: () => {
           this.commonService.success(() => {
+            this.isVote = true;
             this.onClose();
           }, '投票成功');
         },
