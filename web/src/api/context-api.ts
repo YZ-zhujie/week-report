@@ -35,7 +35,8 @@ export class ContextApi implements MockApiInterface{
             user: this.getUser(),
             lastStudyPlan: body.lastStudyPlan,
             nextStudyPlan: body.nextStudyPlan,
-            finishStatus: body.finishStatus
+            finishStatus: body.finishStatus,
+            isAttend: body.isAttend,
           } as Context
         }
       },
