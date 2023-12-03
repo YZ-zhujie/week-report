@@ -4,6 +4,7 @@ import { EditComponent } from './edit.component';
 import {RouterTestingModule} from "@angular/router/testing";
 import {HttpClientTestingModule} from "@angular/common/http/testing";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
+import {AuthorityModule} from "../../../../common/authority/authority.module";
 
 describe('EditComponent', () => {
   let component: EditComponent;
@@ -16,7 +17,8 @@ describe('EditComponent', () => {
         RouterTestingModule,
         HttpClientTestingModule,
         ReactiveFormsModule,
-        FormsModule
+        FormsModule,
+        AuthorityModule
       ]
     })
     .compileComponents();

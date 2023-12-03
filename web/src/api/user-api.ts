@@ -84,7 +84,7 @@ export class UserApi implements MockApiInterface {
         description: '获取当前登录用户',
         result: () => {
           return {
-            id: randomNumber(),
+            id: 1,
             username: randomString('userName', 4),
             name: randomString('name', 4),
             dirtyContactPhone: '159****9890',

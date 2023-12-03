@@ -64,6 +64,7 @@ public class WeekReportServiceImpl implements WeekReportService {
             context.setRandom(false);
             context.setAttend(true);
             context.setRank(0);
+            context.setScore(0L);
             contexts.add(context);
             this.contextRepository.save(context);
         }
@@ -72,6 +73,11 @@ public class WeekReportServiceImpl implements WeekReportService {
         return this.weekReportRepository.save(weekReport);
     }
 
+    /**
+     * 请求制定周汇报的内容
+     * @param id 周汇报的id
+     * @return
+     */
     @Override
     public List<Context> getWeekReportContextsById(Long id) {
         List<Context> contexts = this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new).getContents();
@@ -79,7 +85,7 @@ public class WeekReportServiceImpl implements WeekReportService {
     }
 
     @Override
-    public List<Context> updateContextAction(Long id, List<Long> contextUserIds) {
+    public List<Context> updateContext(Long id, List<Long> contextUserIds) {
         List<Context> contexts = this.getWeekReportContextsById(id);
         List<User> users = new ArrayList<User>();
 
@@ -136,6 +142,24 @@ public class WeekReportServiceImpl implements WeekReportService {
                 .filter(Context::getRandom) // Assuming there is a method isRandom in the Context class
                 .map(Context::getUser)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public void updateVote(Long id, List<Long> voteUserIds) {
+        WeekReport weekReport = this.getById(id);
+        List<Context> contexts = this.getWeekReportContextsById(id);
+
+
+        for(int i = 0 ; i < voteUserIds.size(); i++) {
+            for (Context contest: contexts) {
+                if (contest.getUser().getId() == voteUserIds.get(i)) {
+                    contest.setScore((long) (i + 1));
+                }
+            }
+        }
+        weekReport.setContents(contexts);
+
+        this.weekReportRepository.save(weekReport);
     }
 
     /**

@@ -1,5 +1,6 @@
 import {Directive, Input, OnInit, TemplateRef, ViewContainerRef} from '@angular/core';
 import {UserService} from '../../service/user.service';
+import {Subject, takeUntil} from "rxjs";
 
 /**
  * any权限指令
@@ -8,6 +9,7 @@ import {UserService} from '../../service/user.service';
   selector: '[appAnyAuthority]'
 })
 export class AnyAuthorityDirective implements OnInit {
+  private ngUserSubject$ = new Subject<void>();
   private showing = false;
   constructor(private readonly templateRef: TemplateRef<any>,
               private viewContainer: ViewContainerRef,
@@ -17,17 +19,19 @@ export class AnyAuthorityDirective implements OnInit {
   @Input('appAnyAuthority') authorities: string[];
 
   ngOnInit(): void {
-    const currentUser = this.userService.currentLoginUser;
-    if (currentUser) {
-      if (this.authorities.map(v => v.toUpperCase()).includes(currentUser.role?.name.toUpperCase())) {
-        if (!this.showing) {
-          this.viewContainer.createEmbeddedView(this.templateRef);
-          this.showing = true;
-        }
+    this.userService.getCurrentLoginUser$().pipe(takeUntil(this.ngUserSubject$)).subscribe((user => {
+      if (!this.showing && user && this?.authorities.includes(user.role.name)) {
+        this.showing = true;
+        this.viewContainer.createEmbeddedView(this.templateRef);
+      } else if (this.showing) {
+        this.showing = false;
+        this.viewContainer.clear();
       }
-    } else if (this.showing) {
-      this.showing = false;
-      this.viewContainer.clear();
-    }
+    }));
+  }
+
+  ngOnDestroy(): void {
+    this.ngUserSubject$.next();
+    this.ngUserSubject$.complete();
   }
 }

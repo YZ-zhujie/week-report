@@ -4,6 +4,8 @@ import {ActivatedRoute} from "@angular/router";
 import {filter, map} from "rxjs";
 import {WeekReportService, WeekReportStatus} from "../../../../service/week-report.service";
 import {Context} from "../../../../entity/context";
+import {User} from "../../../../entity/user";
+import {UserService} from "../../../../service/user.service";
 
 /**
  * 内容index组件
@@ -14,7 +16,7 @@ import {Context} from "../../../../entity/context";
   styleUrls: ['./index.component.css']
 })
 export class IndexComponent extends BaseComponent implements OnInit {
-
+  user: User;
   contexts: Context[];
 
   // weekReport: WeekReport;
@@ -29,16 +31,24 @@ export class IndexComponent extends BaseComponent implements OnInit {
   // };
 
   constructor(private route: ActivatedRoute,
-              private weekReportService: WeekReportService) {
+              private weekReportService: WeekReportService,
+              private userService: UserService) {
     super();
   }
 
   ngOnInit(): void {
+    this.userService.getCurrentLoginUser$().subscribe(user => {
+      if(user) {
+        this.user = user as User
+      }
+    });
+
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
       .subscribe(id => {
         this.weekReportService.getContextById(id)
           .subscribe(data => {
             this.contexts = data;
+            console.log('fan', data);
           });
       });
 
@@ -48,9 +58,4 @@ export class IndexComponent extends BaseComponent implements OnInit {
       });
 
   }
-
-  // reload(): void {
-  //   this.weekReportService.getContext(this.id, this.param);
-  // }
-
 }

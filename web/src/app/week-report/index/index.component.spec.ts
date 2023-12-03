@@ -5,6 +5,7 @@ import {HttpClientTestingModule} from "@angular/common/http/testing";
 import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {RouterTestingModule} from "@angular/router/testing";
+import {AuthorityModule} from "../../../common/authority/authority.module";
 
 describe('weekReport->IndexComponent', () => {
   let component: IndexComponent;
@@ -19,7 +20,8 @@ describe('weekReport->IndexComponent', () => {
         YzSizeModule,
         FormsModule,
         ReactiveFormsModule,
-        RouterTestingModule
+        RouterTestingModule,
+        AuthorityModule
       ]
     })
     .compileComponents();

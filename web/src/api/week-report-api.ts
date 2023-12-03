@@ -91,7 +91,7 @@ export class WeekReportApi implements MockApiInterface{
 
   getCurrentUser() {
     return {
-      id: randomNumber(),
+      id: randomNumber(10),
       name: randomString('姓名', 2),
       contactPhone: randomString('18100000000'),
       dirtyContactPhone: randomString('181****0000'),
@@ -151,7 +151,7 @@ export class WeekReportApi implements MockApiInterface{
         nextStudyPlan: randomString(studyPlans[Math.floor(Math.random() * studyPlans.length)]),
         finishStatus: randomString(finish[Math.floor(Math.random() * finish.length)]),
         random: false,
-        isAttend: true,
+        attend: true,
         rank: 0 as number
       } as Context;
       contexts.push(context);
