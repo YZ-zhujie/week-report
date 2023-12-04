@@ -12,6 +12,18 @@ export class RandomSelectPipe implements PipeTransform{
   }
 
   transform(value: boolean): SafeHtml {
-    return value ? '是' : '否';
+    let textStyle = '';
+    let text = '';
+
+    if(value) {
+      textStyle = 'badge badge-success mt-1';
+      text = '是';
+    } else {
+      textStyle = 'badge badge-dark mt-1';
+      text = '否';
+    }
+
+    const html = `<span class="${textStyle}">${text}</span>`;
+    return this.sanitizer.bypassSecurityTrustHtml(html);
   }
 }

@@ -36,9 +36,9 @@
     <td>{{ context?.lastStudyPlan }}</td>
 <!--    <td>{{ context?.finishStatus }}</td>-->
     <td>{{ context?.nextStudyPlan }}</td>
-    <td>{{ context?.attend | isAttend }}</td>
-    <td>{{ context?.random | trueOrFalse}}</td>
-    <td>{{ context?.rank }}</td>
+    <td bind-innerHTML="context?.attend | isAttend"></td>
+    <td bind-innerHTML="context?.random | trueOrFalse"></td>
+    <td><strong>{{ context?.rank }}</strong></td>
     <td>{{ context?.score }}</td>
     <td>
       <span *ngIf="context?.user?.id === user?.id">

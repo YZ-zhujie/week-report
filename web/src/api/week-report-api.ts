@@ -1,6 +1,6 @@
 import {ApiInjector, MockApiInterface, RequestOptions} from "@yunzhi/ng-mock-api";
 import {HttpParams} from "@angular/common/http";
-import {Assert, randomNumber, randomString} from "@yunzhi/utils";
+import {Assert, randomBoolean, randomNumber, randomString} from "@yunzhi/utils";
 import {generatePage} from "@yunzhi/ng-common";
 import {WeekReport} from "../entity/week-report";
 import {Role} from "../entity/role";
@@ -149,12 +149,11 @@ export class WeekReportApi implements MockApiInterface{
       const context = {
         id: i,
         user: this.getCurrentUser(),
-        // lastStudyPlan: contexts[ i-1 ].nextStudyPlan ? null : contexts[ i-1 ].nextStudyPlan,
         lastStudyPlan: randomString(studyPlans[Math.floor(Math.random() * studyPlans.length)]),
         nextStudyPlan: randomString(studyPlans[Math.floor(Math.random() * studyPlans.length)]),
         finishStatus: randomString(finish[Math.floor(Math.random() * finish.length)]),
-        random: false,
-        attend: true,
+        random: randomBoolean(),
+        attend: randomBoolean(),
         rank: 0 as number
       } as Context;
       contexts.push(context);
