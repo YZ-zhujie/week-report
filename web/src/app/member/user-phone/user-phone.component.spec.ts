@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { UserPhoneComponent } from './user-phone.component';
+import {HttpClientTestingModule} from "@angular/common/http/testing";
 
 describe('UserPhoneComponent', () => {
   let component: UserPhoneComponent;
@@ -8,7 +9,10 @@ describe('UserPhoneComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ UserPhoneComponent ]
+      declarations: [ UserPhoneComponent ],
+      imports: [
+        HttpClientTestingModule
+      ]
     })
     .compileComponents();
 
