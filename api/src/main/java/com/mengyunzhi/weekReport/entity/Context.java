@@ -26,7 +26,7 @@ public class Context extends BaseEntity<Long> {
     private Number rank;
 
     /* 得分*/
-    Long score;
+    Long score = 0L;
 
     public Long getScore() {
         return score;
