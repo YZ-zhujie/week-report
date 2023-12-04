@@ -6,7 +6,6 @@ import com.mengyunzhi.weekReport.entity.Vote;
 import com.mengyunzhi.weekReport.entity.VoteDetail;
 import com.mengyunzhi.weekReport.repository.*;
 import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.security.core.context.SecurityContextHolder;
