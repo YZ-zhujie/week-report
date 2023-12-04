@@ -238,6 +238,7 @@ deploy:
         java -jar app.jar \
         --spring.config.location=/opt/app/
       fi
+    - docker rm ${PROJECT_NAME}-nginx
     - docker ps 
     - docker start ${PROJECT_NAME}-db
     - sleep 1m
