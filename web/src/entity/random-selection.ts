@@ -12,6 +12,4 @@ export interface RandomSelection {
   users: User[];
   /*选人日期*/
   createTime: number;
-
-  weekReport: WeekReport;
 }
