@@ -162,7 +162,7 @@ deploy:
             docker stop ${PROJECT_NAME}-nginx
       fi
       if [ "$(docker ps -q -f name=${PROJECT_NAME}-db)" ]; then
-            docker stop ${PROJECT_NAME}-db
+            docker rmi ${PROJECT_NAME}-db
       fi
     - |
       if [[ $CI_COMMIT_TAG == *"#resetapi"* ]]; then
