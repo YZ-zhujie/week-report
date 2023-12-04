@@ -1,9 +1,10 @@
 import {ApiInjector, MockApiInterface, RequestOptions} from "@yunzhi/ng-mock-api";
 import {HttpParams} from "@angular/common/http";
-import {Assert, randomNumber} from "@yunzhi/utils";
+import {Assert, randomNumber, randomString} from "@yunzhi/utils";
 import {generatePage} from "@yunzhi/ng-common";
 import {RandomSelection} from "../entity/random-selection";
 import {User} from "../entity/user";
+import {WeekReport} from "../entity/week-report";
 
 /**
  * 随机选人模拟Api
@@ -24,6 +25,7 @@ export class RandomSelectionApi implements MockApiInterface{
           return generatePage<RandomSelection>(page, size, index => {
             return {
               id: randomNumber(20),
+              weekReport: {name: randomString('第四次周汇报')} as WeekReport,
               users: [
                 {
                   name: '张三'

@@ -31,6 +31,7 @@ export class ContextApi implements MockApiInterface{
         result: (urlMather: string[], options: RequestOptions) => {
           const id = urlMather ? +urlMather[1] : randomNumber(10);
           const body = options.body as Context;
+
           return {
             id,
             user: this.getUser(),

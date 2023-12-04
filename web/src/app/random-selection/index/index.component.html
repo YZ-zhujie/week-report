@@ -9,6 +9,7 @@
   <thead>
   <tr class="table-primary">
     <th>序号</th>
+    <th>周汇报名称</th>
     <th>选中的人</th>
     <th>选人日期</th>
   </tr>
@@ -16,6 +17,7 @@
   <tbody>
   <tr *ngFor="let randomSelection of pageData?.content; index as index">
     <td>{{ index + 1 }}</td>
+    <td>{{ randomSelection?.weekReport?.name }}</td>
     <td>
       <label *ngFor="let user of randomSelection?.users; let last = last">
         <a>{{user?.name}}{{ last ? '' : '、' }}</a>
