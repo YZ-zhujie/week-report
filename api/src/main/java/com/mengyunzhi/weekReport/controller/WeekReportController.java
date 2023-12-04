@@ -50,8 +50,8 @@ public class WeekReportController {
     }
 
     @PutMapping("vote/{id}")
-    public void updateVote(@PathVariable Long id, @RequestBody VoteDto.UpdateVote updateVote) {
-         this.weekReportService.updateVote(id, updateVote);
+    public Boolean updateVote(@PathVariable Long id, @RequestBody VoteDto.UpdateVote updateVote) {
+         return this.weekReportService.updateVote(id, updateVote);
     }
 
     @GetMapping("createRanking/{id}")

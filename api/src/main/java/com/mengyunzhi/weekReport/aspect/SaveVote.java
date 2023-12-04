@@ -9,6 +9,7 @@ import com.mengyunzhi.weekReport.repository.VoteDetailRepository;
 import com.mengyunzhi.weekReport.repository.VoteRepository;
 import com.mengyunzhi.weekReport.repository.WeekReportRepository;
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -39,7 +40,7 @@ public class SaveVote {
         this.weekReportRepository = weekReportRepository;
     }
 
-    @Before("execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateVote(..))")
+    @After("execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateVote(..))")
     public void beforeSave(JoinPoint joinPoint) {
         Object[] args = joinPoint.getArgs();
         Long weekReportId = (Long) args[0];
