@@ -14,6 +14,18 @@ export class IsAttendPipe implements PipeTransform{
 
   }
   transform(value: boolean): SafeHtml {
-    return value ? '正常' : '请假';
+    let textStyle = '';
+    let text = '';
+
+    if(value) {
+      textStyle = 'badge badge-primary mt-1';
+      text = '正常';
+    } else {
+      textStyle = 'badge badge-danger mt-1';
+      text = '请假';
+    }
+
+    const html = `<span class="${textStyle}">${text}</span>`;
+    return this.sanitizer.bypassSecurityTrustHtml(html);
   }
 }
