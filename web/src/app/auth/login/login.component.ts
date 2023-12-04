@@ -44,7 +44,6 @@ export class LoginComponent implements OnInit {
       username: this.loginForm.get('username').value as string,
       password: this.loginForm.get('password').value as string,
     };
-    console.log('1', user)
 
     this.userService.login(user)
       .subscribe({

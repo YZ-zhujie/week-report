@@ -25,7 +25,6 @@ export class DetailComponent implements OnInit{
         this.rankService.getById(id)
           .subscribe(data => {
             this.rank = data;
-            console.log(data);
           })
       });
   }

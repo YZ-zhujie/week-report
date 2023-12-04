@@ -41,7 +41,6 @@ export class IndexComponent extends BaseComponent implements OnInit{
     this.voteService.select(VoteService.pageData).pipe(takeUntil(this.ngOnDestroy$))
       .subscribe(data => {
         this.pageData = data;
-        console.log(data.content);
       });
   }
 

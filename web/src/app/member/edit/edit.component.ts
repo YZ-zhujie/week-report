@@ -57,7 +57,6 @@ export class EditComponent extends BaseComponent implements OnInit {
   initDetail(): void {
     this.userService.select(UserService.getById).pipe(takeUntil(this.ngOnDestroy$))
       .subscribe((value => {
-        console.log('初始化数据', value)
         if (value !== null) {
           this.user = value;
           this.setFormGroup();
