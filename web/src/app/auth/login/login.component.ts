@@ -26,9 +26,7 @@ export class LoginComponent implements OnInit {
   ) {
     /** 创建登录表单 */
     this.loginForm = this.builder.group({
-      username: ['', [
-        Validators.pattern('\\d+'),
-        Validators.required]],
+      username: ['', [Validators.required]],
       password: ['', Validators.required],
     });
   }
@@ -46,6 +44,7 @@ export class LoginComponent implements OnInit {
       username: this.loginForm.get('username').value as string,
       password: this.loginForm.get('password').value as string,
     };
+    console.log('1', user)
 
     this.userService.login(user)
       .subscribe({
