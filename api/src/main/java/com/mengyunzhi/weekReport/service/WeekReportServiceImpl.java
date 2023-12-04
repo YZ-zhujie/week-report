@@ -164,6 +164,9 @@ public class WeekReportServiceImpl implements WeekReportService {
      */
     @Override
     public Boolean updateVote(Long id, VoteDto.UpdateVote updateVote) {
+
+
+
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         List<Vote> votes = voteRepository.findByWeekReportIdAndVoteUserId(id, user.getId());
         if (votes.size() > 0) {
@@ -193,8 +196,19 @@ public class WeekReportServiceImpl implements WeekReportService {
         return false;
     }
 
+    /**
+     * 周排名以及总排名
+     * @param id 周汇报id
+     * @return
+     */
     @Override
-    public void createRanking(Long id) {
+    public Boolean createRanking(Long id) {
+
+        List<Rank> ranks = this.rankRepository.findByWeekReportId(id);
+        if (ranks.size() > 0) {
+            return true;
+        }
+
         WeekReport weekReport = this.getById(id);
         List<Context> contexts = new ArrayList<>();
         contexts = weekReport.getContents();
@@ -256,8 +270,8 @@ public class WeekReportServiceImpl implements WeekReportService {
 
         weekReport.setContents(contexts);
         this.weekReportRepository.save(weekReport);
-        this.overallRank(id);
-
+        this.overallRank(id);//生成总排名
+        return false;
     }
 
     //总排名

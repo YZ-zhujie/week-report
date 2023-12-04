@@ -55,8 +55,8 @@ public class WeekReportController {
     }
 
     @GetMapping("createRanking/{id}")
-    public void createRanking(@PathVariable Long id) {
-         this.weekReportService.createRanking(id);
+    public Boolean createRanking(@PathVariable Long id) {
+        return this.weekReportService.createRanking(id);
     }
 
     @PostMapping
