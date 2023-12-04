@@ -110,13 +110,14 @@ export class CommonValidator {
   /**
    * 用户的用户名是否存在
    */
-  userUniqueUsername(): (control: AbstractControl) => Observable<ValidationErrors | null> {
+  userUniqueUsername(initValue?: string): (control: AbstractControl) => Observable<ValidationErrors | null> {
     return (control: AbstractControl): Observable<ValidationErrors | null> => {
       const username = control.value;
-      console.log('1', username);
+      if (username === '' || username?.trim() === initValue) {
+        return of(null);
+      }
       return CommonValidator.userService.existsByUsername(username)
         .pipe(map(data => {
-          console.log('2', data)
           return data ? {uniqueUsername: data} : null;
         }));
     };

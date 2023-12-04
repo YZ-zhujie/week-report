@@ -15,7 +15,8 @@ export class AddComponent extends BaseComponent implements OnInit{
 
   reportTime  = new FormControl<number>(null, Validators.required);
 
-  disabledDate = (reportTime: Date): boolean => reportTime.getTime() < new Date().getTime();
+  disabledDate = (reportTime: Date): boolean => reportTime.getTime() < (new Date().getTime() - 24*60*60*1000)
+
 
   constructor(private route: ActivatedRoute,
               private router: Router,
