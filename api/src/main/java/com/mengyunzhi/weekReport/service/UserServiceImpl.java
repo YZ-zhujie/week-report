@@ -98,7 +98,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         User user = this.getById(id);
 
         user.setRole(this.roleRepository.findById(updateRequest.getRole().getId()).orElseThrow(EntityNotFoundException::new));
-        user.setUsername(updateRequest.getUsername());
+        user.setUsername(updateRequest.getUsername().trim());
         user.setName(updateRequest.getName());
         user.setContactPhone(updateRequest.getContactPhone());
         return this.userRepository.save(user);
@@ -133,17 +133,16 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     @Override
     public Boolean checkPasswordIsRight(String oldPassword) {
-        return !(this.getCurrentLoginUser().isPresent() && this.passwordEncoder.matches(oldPassword, this.getCurrentLoginUser().get().getPassword()));
+        return !(this.getCurrentLoginUser().isPresent() && this.passwordEncoder.matches(oldPassword.trim(), this.getCurrentLoginUser().get().getPassword()));
     }
 
     @Override
     public void updatePassword(String oldPassword, String newPassword) {
         this.getCurrentLoginUser().ifPresent(user -> {
-            System.out.println(this.passwordEncoder.matches(oldPassword, user.getPassword().trim()) + "3333");
-            if (this.passwordEncoder.matches(oldPassword, user.getPassword().trim())) {
-                user.setPassword(newPassword);
+            if (this.passwordEncoder.matches(oldPassword.trim(), user.getPassword().trim())) {
+                user.setPassword(newPassword.trim());
                 User currentUser = this.getById(user.getId());
-                currentUser.setPassword(newPassword);
+                currentUser.setPassword(newPassword.trim());
                 this.userRepository.save(currentUser);
             }
         });

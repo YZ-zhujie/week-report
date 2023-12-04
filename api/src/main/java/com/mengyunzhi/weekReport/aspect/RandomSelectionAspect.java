@@ -32,8 +32,7 @@ public class RandomSelectionAspect {
         this.userRepository = userRepository;
     }
 
-    @AfterReturning(value = "execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateContext(..))",
-            returning = "result")
+    @AfterReturning(value = "execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateContext(..))", returning = "result")
     public void save(JoinPoint joinPoint, Object result) {
         try {
             Object[] args = joinPoint.getArgs();
