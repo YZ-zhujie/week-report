@@ -205,6 +205,27 @@ export class UserService extends Store<UserStatus> {
     }));
   }
 
+  /**
+   * 获取电话号码
+   * @param id
+   */
+  @Action()
+  getPhone(id: number): Observable<string> {
+    return this.httpClient.get<string>(`/user/getPhone/${id}`).pipe(
+      tap(phone => {
+        const state = this.snapshot;
+        if (state.pageData.content) {
+          state.pageData.content.forEach(user => {
+            if (user.id === id) {
+              user.contactPhone = phone;
+            }
+            this.next(state);
+          });
+        }
+      })
+    );
+  }
+
   @Action()
   getAll(name?: string): Observable<User[]>{
     return this.httpClient.get<User[]>('/user/getAll', {params: {name}});
