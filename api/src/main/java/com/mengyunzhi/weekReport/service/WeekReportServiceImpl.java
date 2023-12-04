@@ -184,7 +184,7 @@ public class WeekReportServiceImpl implements WeekReportService {
         for (int i = 0; i < updateVote.getUserIds().size(); i++) {
             for (Context contest : contexts) {
                 if (contest.getUser().getId().equals(updateVote.getUserIds().get(i))) {
-                    contest.setScore((long) (i + 1));
+                    contest.setScore((long) (i + 1) + contest.getScore());
                 }
             }
         }
