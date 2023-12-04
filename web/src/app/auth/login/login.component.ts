@@ -26,10 +26,9 @@ export class LoginComponent implements OnInit {
   ) {
     /** 创建登录表单 */
     this.loginForm = this.builder.group({
-      username: ['', [Validators.minLength(10),
-        Validators.maxLength(10),
+      username: ['', [
         Validators.pattern('\\d+'),
-        Validators.required, this.commonValidator.userUniqueUsername]],
+        Validators.required]],
       password: ['', Validators.required],
     });
   }
