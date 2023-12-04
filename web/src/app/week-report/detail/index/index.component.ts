@@ -62,26 +62,24 @@ export class IndexComponent extends BaseComponent implements OnInit {
       });
   }
 
-  GeneratedRank(): void{
-    this.commonService.confirm(() => {
-      this.weekReportService.GenerateRank(this.weekReportId).subscribe({
-          next: () => {
-            this.commonService.success(() => {
-            }, '删除成功');
-          }
-        }
-      );
-    }, '生成周排名及总排名');
-  }
-
   OgCreateRanking() {
+    // 获取周汇报id
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
       .subscribe(id => {
           this.weekReportId = id;
         }
       );
-    console.log(this.weekReportId);
-    this.weekReportService.createRankingAction(this.weekReportId)
+
+    // 弹窗
+    this.commonService.confirm(() => {
+      this.weekReportService.createRankingAction(this.weekReportId).subscribe({
+          next: () => {
+            this.commonService.success(() => {
+            }, '生成成功');
+          }
+        }
+      );
+    }, '生成周排名及总排名');
   }
 
 }

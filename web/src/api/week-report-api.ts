@@ -88,7 +88,13 @@ export class WeekReportApi implements MockApiInterface{
             reportTime: reportTime
           } as WeekReport;
         }
-      }
+      },
+      {
+        method: 'GET',
+        url: '/weekReport/createRanking/(\\d+)',
+        result: (urlMatches: any, options: {body: {reportTime: number | null }}) => {
+        }
+      },
     ];
   }
 
