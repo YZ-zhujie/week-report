@@ -2,7 +2,7 @@ import {Injectable} from '@angular/core';
 import {WeekReport} from "../entity/week-report";
 import {Page} from "@yunzhi/ng-common";
 import {Action, Store} from '@tethys/store';
-import {Observable, ReplaySubject, tap} from "rxjs";
+import {filter, Observable, ReplaySubject, tap} from "rxjs";
 import {Assert} from "@yunzhi/utils";
 import {HttpClient, HttpParams} from "@angular/common/http";
 import {Context} from "../entity/context";
@@ -89,7 +89,8 @@ export class WeekReportService extends Store<WeekReportStatus> {
   @Action()
   getContextById(id: number): Observable<Context[]> {
     const state = this.getState();
-    return this.httpClient.get<Context[]>(`/weekReport/getContexts/${id}`).pipe(tap(data => {
+    return this.httpClient.get<Context[]>(`/weekReport/getContexts/${id}`)
+      .pipe(tap(data => {
       state.getContextById = data as Context[];
       state.id = id;
       this.next(state);
