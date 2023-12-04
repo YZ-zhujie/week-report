@@ -111,33 +111,19 @@ public class WeekReportServiceImpl implements WeekReportService {
     @Override
     public List<Context> updateContext(Long id, List<Long> contextUserIds) {
         List<Context> contexts = this.getWeekReportContextsById(id);
-        List<User> users = new ArrayList<User>();
 
         for (Context context : contexts) {
             for (Long contextUserId : contextUserIds) {
                 if (context.getUser().getId().equals(contextUserId)) {
                     context.setRandom(true);
                     this.contextRepository.save(context);
-                    User user = this.userRepository.findById(contextUserId).orElseThrow(EntityNotFoundException::new);
-                    users.add(user);
                 }
             }
         }
 
-        this.saveRandomSelection(users);
         return contexts;
     }
 
-    /**
-     * 保存选中的用户
-     *
-     * @param users 选人的用户列表
-     */
-    public void saveRandomSelection(List<User> users) {
-        RandomSelection randomSelection = new RandomSelection();
-        randomSelection.setUsers(users);
-        this.randomSelectionRepository.save(randomSelection);
-    }
 
     @Override
     public WeekReport update(Long id, WeekReportDto.UpdateRequest updateRequest) {
@@ -301,7 +287,7 @@ public class WeekReportServiceImpl implements WeekReportService {
                     Rank rank1 = allRanks.get(z);
                     for (Detail detail1: rank1.getDetail()) {
                         for (int i = 0; i < contexts.size(); i++) {
-                            if (detail1.getUser().getId() == ids[i][0]) {
+                            if (detail1.getUser().getId().equals(ids[i][0]) ) {
                                 ids[i][1] += detail1.getRank();
                                 break;
                             }
@@ -310,8 +296,9 @@ public class WeekReportServiceImpl implements WeekReportService {
                 }
             System.out.println("----排除前-----");
             for (int i=0 ; i< contexts.size(); i++) {
-                for (int j= 0; j<= 2; j++)
+                for (int j= 0; j<= 2; j++) {
                     System.out.print(ids[i][j]+ "   ");
+                }
                 System.out.println();
             }
 
