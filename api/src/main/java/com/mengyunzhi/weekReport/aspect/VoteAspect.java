@@ -1,15 +1,13 @@
 package com.mengyunzhi.weekReport.aspect;
 
 import com.mengyunzhi.weekReport.dto.VoteDto;
-import com.mengyunzhi.weekReport.entity.RandomSelection;
 import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.entity.Vote;
 import com.mengyunzhi.weekReport.entity.VoteDetail;
 import com.mengyunzhi.weekReport.repository.*;
 import org.aspectj.lang.JoinPoint;
-import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.After;
 import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
@@ -38,7 +36,7 @@ public class VoteAspect {
         this.weekReportRepository = weekReportRepository;
     }
 
-    @Before("execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateVote(..))")
+    @After("execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateVote(..))")
     public void beforeSave(JoinPoint joinPoint) {
         Object[] args = joinPoint.getArgs();
         Long weekReportId = (Long) args[0];

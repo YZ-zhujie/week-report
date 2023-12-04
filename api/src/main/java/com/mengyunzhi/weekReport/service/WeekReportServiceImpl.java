@@ -24,19 +24,22 @@ public class WeekReportServiceImpl implements WeekReportService {
     private final RandomSelectionRepository randomSelectionRepository;
     private final RankRepository rankRepository;
     private final DetailRepository detailRepository;
+    private final VoteRepository voteRepository;
 
     public WeekReportServiceImpl(UserRepository userRepository,
                                  DetailRepository detailRepository,
                                  WeekReportRepository weekReportRepository,
                                  ContextRepository contextRepository,
                                  RandomSelectionRepository randomSelectionRepository,
-                                 RankRepository rankRepository) {
+                                 RankRepository rankRepository,
+                                 VoteRepository voteRepository) {
         this.userRepository = userRepository;
         this.weekReportRepository = weekReportRepository;
         this.contextRepository = contextRepository;
         this.randomSelectionRepository = randomSelectionRepository;
         this.rankRepository = rankRepository;
         this.detailRepository = detailRepository;
+        this.voteRepository = voteRepository;
     }
 
     @Override
@@ -154,10 +157,28 @@ public class WeekReportServiceImpl implements WeekReportService {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * 根据汇报进行投票
+     * @param id 周汇报id
+     * @param updateVote
+     */
     @Override
-    public void updateVote(Long id, VoteDto.UpdateVote updateVote) {
+    public Boolean updateVote(Long id, VoteDto.UpdateVote updateVote) {
+        User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        List<Vote> votes = voteRepository.findByWeekReportIdAndVoteUserId(id, user.getId());
+        if (votes.size() > 0) {
+            return true;
+        }
         WeekReport weekReport = this.getById(id);
         List<Context> contexts = this.getWeekReportContextsById(id);
+
+        System.out.println("WeekReport " + id);
+        System.out.println("user" + user.getId() + 1);
+        // 处理结果
+        for (Vote vote : votes) {
+            System.out.println("Vote ID: " + vote.getId());
+            // 可以根据需要打印其他属性
+        }
 
 
         for (int i = 0; i < updateVote.getUserIds().size(); i++) {
@@ -169,6 +190,7 @@ public class WeekReportServiceImpl implements WeekReportService {
         }
         weekReport.setContents(contexts);
         this.weekReportRepository.save(weekReport);
+        return false;
     }
 
     @Override
@@ -357,6 +379,13 @@ public class WeekReportServiceImpl implements WeekReportService {
         this.rankRepository.save(rank);
 
     }
+
+    /**
+     * 根据周汇报id，获取到投票记录
+     */
+//    Vote getWeekVote(Long id) {
+//
+//    }
 
     /**
      * 得到用户
