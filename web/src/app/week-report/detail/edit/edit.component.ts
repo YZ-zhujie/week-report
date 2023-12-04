@@ -18,10 +18,11 @@ import {WeekReportService} from "../../../../service/week-report.service";
   templateUrl: './edit.component.html',
   styleUrls: ['./edit.component.css']
 })
-export class EditComponent extends BaseComponent implements OnInit{
+export class EditComponent extends BaseComponent implements OnInit {
   context: Context;
   formGroup: FormGroup;
   id: number;
+  weekReportId: number;
 
 
   key = {
@@ -31,6 +32,7 @@ export class EditComponent extends BaseComponent implements OnInit{
     attend: 'attend'
   }
   private loadingDone = false;
+
   constructor(private router: Router,
               private route: ActivatedRoute,
               private contextService: ContextService,
@@ -39,18 +41,19 @@ export class EditComponent extends BaseComponent implements OnInit{
     super()
   }
 
-    ngOnInit(): void {
-      this.route.params.subscribe(params => {
-        this.id = params['contextId'];
-        this.contextService.getById(this.id).subscribe(data => {
-          Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
+  ngOnInit(): void {
+    this.getParentRoute();
 
-          this.context = data as Context;
-        });
+    this.route.params.subscribe(params => {
+      this.id = params['contextId'];
+      this.contextService.getById(this.id).subscribe(data => {
+        Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
+        this.context = data as Context;
       });
-      this.initFormGroup();
-      this.initDetail();
-    }
+    });
+    this.initFormGroup();
+    this.initDetail();
+  }
 
   onClose() {
     this.router.navigate(['../../'], {relativeTo: this.route});
@@ -58,10 +61,11 @@ export class EditComponent extends BaseComponent implements OnInit{
 
   onSubmit() {
     const context = this.formGroup.value;
-    this.contextService.updateAction(this.id, context).subscribe({
+    const weekReportId = this.weekReportId;
+    this.contextService.updateAction(this.id, { ...context, weekReportId}).subscribe({
       next: () => {
         this.commonService.success(() => {
-         this.reloadContext();
+          this.reloadContext();
           this.onClose();
         }, '修改成功');
       },
@@ -117,5 +121,15 @@ export class EditComponent extends BaseComponent implements OnInit{
       .subscribe(v => {
         this.weekReportService.getContextById(v);
       });
+  }
+
+  /**
+   * 获取父组件的id
+   */
+  getParentRoute() {
+    const parentRoute = this.route.parent; // 获取父级路由
+    parentRoute?.params.subscribe(params => {
+      this.weekReportId = params['id']; // 获取父级路由中的 id 参数
+    });
   }
 }
