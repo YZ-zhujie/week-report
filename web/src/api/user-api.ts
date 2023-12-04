@@ -14,10 +14,11 @@ export class UserApi implements MockApiInterface {
 
   private sessionKey = 'currentLoginUser';
 
-  getOneUser(): User {
+  getOneUser(id: number): User {
+    console.log('api')
     return {
-      id: randomNumber(10),
-      username: randomString('userName', 4),
+      id,
+      username: randomString('username', 4),
       name: randomString('name', 4),
       contactPhone: '13800138000',
       role: {
@@ -146,7 +147,10 @@ export class UserApi implements MockApiInterface {
       {
         url: '/user/(\\d+)',
         method: 'GET',
-        result: this.getOneUser()
+        result: (urlMatcher: any) => {
+          const id = urlMatcher['id'] ?  +urlMatcher['id']: randomNumber(10);
+          return this.getOneUser(id);
+    }
       },
       {
         url: '/user/(\\d+)',

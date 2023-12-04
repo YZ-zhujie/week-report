@@ -48,8 +48,8 @@ export class EditComponent extends BaseComponent implements OnInit {
   initFromGroup(): void {
     this.formGroup =  new FormGroup({
       name: new FormControl<string>('', Validators.required),
-      username: new FormControl<string>('', [Validators.required, this.commonValidator.username], [this.commonValidator.userUniqueUsername()]),
-      contactPhone: new FormControl<string>('', [Validators.required, this.commonValidator.phone], this.commonValidator.userUniqueContactPhone()),
+      username: new FormControl<string>('', Validators.required),
+      contactPhone: new FormControl<string>('', [Validators.required]),
       role: new FormControl<Role>(null, Validators.required),
     });
   }
@@ -57,12 +57,14 @@ export class EditComponent extends BaseComponent implements OnInit {
   initDetail(): void {
     this.userService.select(UserService.getById).pipe(takeUntil(this.ngOnDestroy$))
       .subscribe((value => {
+        console.log('初始化数据', value)
         if (value !== null) {
           this.user = value;
           this.setFormGroup();
         }
       }))
   }
+
   onSubmit() {
     const user = this.formGroup.value as User;
     this.userService.updateAction(this.id, user).subscribe({
