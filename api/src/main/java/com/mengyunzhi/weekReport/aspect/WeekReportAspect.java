@@ -27,7 +27,6 @@ public class WeekReportAspect {
     }
 
 
-
     @AfterReturning(value = "execution(* com.mengyunzhi.weekReport.service.ContextService.update(..))", returning = "result")
     public void updateNextWeekReportContext(JoinPoint joinPoint, Object result) {
         Object[] args = joinPoint.getArgs();
