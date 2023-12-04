@@ -18,4 +18,6 @@ public interface VoteRepository extends PagingAndSortingRepository<Vote, Long>, 
         Specification<Vote> specification = VoteSpecs.containingVotorUserName(name);
         return this.findAll(specification, pageable);
     }
+
+
 }
