@@ -147,7 +147,6 @@ export class UserService extends Store<UserStatus> {
     return this.httpClient.get<User>(`/user/${id}`).pipe(tap(data => {
       const state = this.getState();
       state.getById = data as User;
-      console.log(data);
       this.next(state);
     }))
   }
