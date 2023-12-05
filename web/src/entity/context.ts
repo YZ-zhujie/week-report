@@ -7,6 +7,8 @@ export interface Context {
   id: number;
   /*汇报内容的所属者*/
   user: User;
+  /*上周排名*/
+  lastRank: number;
   /*上周的学习计划*/
   lastStudyPlan: string;
   /*下周的学习计划*/
@@ -20,5 +22,5 @@ export interface Context {
   /*排名*/
   rank: number;
   score: number;
-  
+
 }

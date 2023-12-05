@@ -8,7 +8,7 @@
   <div class="form-group row ">
     <label class="col-4 col-form-label text-right"><code>*</code>汇报时间</label>
     <div class="col-4">
-      <nz-date-picker [nzDisabledDate]="disabledDate" [formControl]="reportTime" nzFormat="yyyy-MM-dd" ></nz-date-picker>
+      <nz-date-picker [formControl]="reportTime" nzFormat="yyyy-MM-dd" ></nz-date-picker>
       <small class="text-danger"
              *ngIf="reportTime.invalid && (reportTime.touched || reportTime.dirty)">
         <span>汇报日期不能为空！</span>
