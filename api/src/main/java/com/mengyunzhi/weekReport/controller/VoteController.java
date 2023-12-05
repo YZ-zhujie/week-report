@@ -20,7 +20,6 @@ public class VoteController {
         this.voteService = voteService;
     }
 
-
     @GetMapping("page")
     Page<Vote> page(@SortDefault.SortDefaults(@SortDefault(sort = "id", direction = Sort.Direction.DESC))
                     Pageable pageable, @RequestParam(defaultValue = "") String name) {

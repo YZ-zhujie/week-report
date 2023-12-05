@@ -8,7 +8,6 @@ public class Detail extends BaseEntity<Long> {
     //本次排名
     private int rank;
 
-
     @OneToOne
     private User user;
 

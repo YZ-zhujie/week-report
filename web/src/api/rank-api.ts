@@ -5,12 +5,13 @@ import {generatePage} from "@yunzhi/ng-common";
 import {Rank} from "../entity/rank";
 import {User} from "../entity/user";
 import {WeekReport} from "../entity/week-report";
+import {Detail} from "../entity/detail";
 
 /**
  * 总排名模拟Api
  */
 export class RankApi implements MockApiInterface{
-  private ranks = [
+  private details = [
     {
       rank: randomNumber(10),
       user: {
@@ -53,7 +54,7 @@ export class RankApi implements MockApiInterface{
                 id: randomNumber(10),
                 name: randomString('第三次周汇报')
               } as WeekReport,
-              detail: this.ranks,
+              detail: this.details,
               createTime: new Date().getTime()
             } as Rank;
           });
@@ -67,10 +68,15 @@ export class RankApi implements MockApiInterface{
           Assert.isTrue(Number.isInteger(id), 'id must be number');
           return {
             id,
-            detail: this.ranks,
+            detail: this.details,
             createTime: new Date().getTime()
           } as Rank;
         }
+      },
+      {
+        method: 'GET',
+        url: '/rank/getByRankDetail/(\\d+)',
+        result: this.details as Detail[]
       }
     ];
   }
