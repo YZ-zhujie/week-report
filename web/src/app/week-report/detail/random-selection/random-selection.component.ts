@@ -27,7 +27,8 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   weekReportId: number;
 
   formGroup = new FormGroup({
-    roles: new FormControl<Array<Role>>(null), numbers: new FormControl<number>(null)
+  //  roles: new FormControl<Array<Role>>(null),
+    numbers: new FormControl<number>(null)
   });
 
 
@@ -55,16 +56,6 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
           }
         }
       });
-
-    this.formGroup.valueChanges.subscribe(v => {
-      if (this.formGroup.get('roles').value) {
-        this.rolesMember = this.contexts.filter((value => {
-          return this.formGroup.get('roles').value.some(role => role.id === value.user.role.id);
-        }));
-      } else {
-        this.rolesMember = this.contexts;
-      }
-    })
   }
 
   onSubmit() {
@@ -110,4 +101,17 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
     }
     return contexts.slice(0, number);
   }
+
+  // RoleValueChange() {
+  //   this.formGroup.valueChanges.subscribe(v => {
+  //     if (this.formGroup.get('roles').value) {
+  //       this.rolesMember = this.contexts.filter((value => {
+  //         return this.formGroup.get('roles').value.some(role => role.id === value.user.role.id);
+  //       }));
+  //     } else {
+  //       this.rolesMember = this.contexts;
+  //     }
+  //   });
+  // }
+
 }
