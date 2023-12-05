@@ -111,7 +111,7 @@ export class UserApi implements MockApiInterface {
             return {
               id: index + 1,
               name: name ? randomString(name, 2) : randomString(this.names[Math.floor(Math.random() * this.names.length)]),
-              contactPhone: randomString('18100000000'),
+              // contactPhone: randomString('18100000000'),
               dirtyContactPhone: randomString('181****0000'),
               username: randomString('0304210123'),
               password: randomString('yunzhi'),
