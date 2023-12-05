@@ -49,7 +49,11 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
       .subscribe({
         next: (contexts) => {
           if (contexts) {
+<<<<<<< HEAD
             this.contexts = contexts.filter((value => value.attend === true));
+=======
+            this.contexts = contexts.filter((value => value.attend === true) );
+>>>>>>> eb0fe99e026342f877148af803b408d63a9c63e4
             this.oldMember = this.contexts.filter((value => value.user.role.id === 2));
             this.newMember = this.contexts.filter((value => value.user.role.id === 3));
           }

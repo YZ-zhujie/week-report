@@ -15,7 +15,6 @@ export class UserApi implements MockApiInterface {
   private sessionKey = 'currentLoginUser';
 
   getOneUser(id: number): User {
-    console.log('api')
     return {
       id,
       username: randomString('username', 4),

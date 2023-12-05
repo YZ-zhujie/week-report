@@ -147,7 +147,6 @@ export class UserService extends Store<UserStatus> {
     return this.httpClient.get<User>(`/user/${id}`).pipe(tap(data => {
       const state = this.getState();
       state.getById = data as User;
-      console.log(data);
       this.next(state);
     }))
   }
@@ -203,6 +202,27 @@ export class UserService extends Store<UserStatus> {
       this.next(state);
       this.pageDataAction(state.httpParams);
     }));
+  }
+
+  /**
+   * 获取电话号码
+   * @param id
+   */
+  @Action()
+  getPhone(id: number): Observable<string> {
+    return this.httpClient.get<string>(`/user/getPhone/${id}`).pipe(
+      tap(phone => {
+        const state = this.snapshot;
+        if (state.pageData.content) {
+          state.pageData.content.forEach(user => {
+            if (user.id === id) {
+              user.contactPhone = phone;
+            }
+            this.next(state);
+          });
+        }
+      })
+    );
   }
 
   @Action()

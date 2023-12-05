@@ -15,6 +15,7 @@ import {NzSwitchModule} from "ng-zorro-antd/switch";
 import { MemberSelectComponent } from './member-select/member-select.component';
 import {NzSelectModule} from "ng-zorro-antd/select";
 import {MatTooltipModule} from "@angular/material/tooltip";
+import { UserPhoneComponent } from './user-phone/user-phone.component';
 
 /**
  * 成员模块
@@ -24,7 +25,8 @@ import {MatTooltipModule} from "@angular/material/tooltip";
     IndexComponent,
     AddComponent,
     EditComponent,
-    MemberSelectComponent
+    MemberSelectComponent,
+    UserPhoneComponent
   ],
   exports: [
     MemberSelectComponent
