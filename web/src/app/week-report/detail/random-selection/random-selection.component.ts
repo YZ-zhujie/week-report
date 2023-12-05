@@ -49,7 +49,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
       .subscribe({
         next: (contexts) => {
           if (contexts) {
-            this.contexts = contexts.filter((value => value.user.role.id !== 1));
+            this.contexts = contexts.filter((value => value.attend === true));
             this.oldMember = this.contexts.filter((value => value.user.role.id === 2));
             this.newMember = this.contexts.filter((value => value.user.role.id === 3));
           }
@@ -73,11 +73,11 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
         next: () => {
           this.commonService.success(() => {
             this.onClose();
-          }, '修改成功');
+          }, '选人成功');
         }, error: () => {
           this.commonService.error(() => {
             this.onClose();
-          }, '修改失败');
+          }, '选人失败');
         }
       })
 

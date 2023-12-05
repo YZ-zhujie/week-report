@@ -48,8 +48,8 @@ export class WeekReportService extends Store<WeekReportStatus> {
    * @param weekReportId
    */
   @Action()
-  createRankingAction(weekReportId: number): Observable<void> {
-    return this.httpClient.get<void>(`/weekReport/createRanking/${weekReportId}`).pipe(tap(() => {
+  createRankingAction(weekReportId: number): Observable<boolean> {
+    return this.httpClient.get<boolean>(`/weekReport/createRanking/${weekReportId}`).pipe(tap(() => {
       this.getContextById(weekReportId);
     }));
 
