@@ -79,11 +79,18 @@ export class VoteComponent implements OnInit {
 
     this.weekReportService.updateVoteAction(this.weekReportId, userIds)
       .subscribe({
-        next: () => {
-          this.commonService.success(() => {
-            this.isVote = true;
-            this.onClose();
-          }, '投票成功');
+        next: (data) => {
+          if (data) {
+            this.commonService.error(() => {
+              this.onClose();
+            }, '投票失败，你已投过票或者投票已截止');
+          }
+          else {
+            this.commonService.success(() => {
+              this.onClose();
+            }, '投票成功');
+          }
+          
         },
         error: () => {
           this.commonService.error(() => {

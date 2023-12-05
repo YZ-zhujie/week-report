@@ -15,7 +15,6 @@ export class UserContactPhoneComponent {
   user = {} as { id: number; contactPhone: string; dirtyContactPhone: string };
 
   constructor(private userService: UserService) {
-    console.log('', this.user.id);
   }
 
   onShowContactPhone(id: number): void {

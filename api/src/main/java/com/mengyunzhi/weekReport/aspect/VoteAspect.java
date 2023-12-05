@@ -4,13 +4,10 @@ import com.mengyunzhi.weekReport.dto.VoteDto;
 import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.entity.Vote;
 import com.mengyunzhi.weekReport.entity.VoteDetail;
-import com.mengyunzhi.weekReport.repository.UserRepository;
-import com.mengyunzhi.weekReport.repository.VoteDetailRepository;
-import com.mengyunzhi.weekReport.repository.VoteRepository;
-import com.mengyunzhi.weekReport.repository.WeekReportRepository;
+import com.mengyunzhi.weekReport.repository.*;
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 
@@ -24,27 +21,29 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 @Aspect
 @Component
-public class SaveVote {
+public class VoteAspect {
     private final VoteRepository voteRepository;
     private final UserRepository userRepository;
     private final VoteDetailRepository voteDetailRepository;
     private final WeekReportRepository weekReportRepository;
 
-    public SaveVote(VoteRepository voteRepository,
-                    UserRepository userRepository,
-                    VoteDetailRepository voteDetailRepository, WeekReportRepository weekReportRepository) {
+    public VoteAspect(VoteRepository voteRepository,
+                      UserRepository userRepository,
+                      VoteDetailRepository voteDetailRepository, WeekReportRepository weekReportRepository, RandomSelectionRepository randomSelectionRepository) {
         this.voteRepository = voteRepository;
         this.userRepository = userRepository;
         this.voteDetailRepository = voteDetailRepository;
         this.weekReportRepository = weekReportRepository;
     }
 
-    @Before("execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateVote(..))")
-    public void beforeSave(JoinPoint joinPoint) {
+    @AfterReturning(value = "execution(* com.mengyunzhi.weekReport.service.WeekReportService.updateVote(..))",
+            returning = "result")
+    public void beforeSave(JoinPoint joinPoint, Object result) {
+        Boolean status = (Boolean) result;
         Object[] args = joinPoint.getArgs();
         Long weekReportId = (Long) args[0];
 
-        if (args.length > 1 && args[1] instanceof VoteDto.UpdateVote) {
+        if (status.equals(false) && args.length > 1 && args[1] instanceof VoteDto.UpdateVote) {
             VoteDto.UpdateVote updateVote = (VoteDto.UpdateVote) args[1];
             Vote vote = new Vote();
             User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();

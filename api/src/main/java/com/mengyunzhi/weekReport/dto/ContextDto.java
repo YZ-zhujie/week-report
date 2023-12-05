@@ -41,5 +41,7 @@ public class ContextDto {
         private String finishStatus;
         /*考勤*/
         private Boolean attend;
+
+        private Long weekReportId;
     }
 }
