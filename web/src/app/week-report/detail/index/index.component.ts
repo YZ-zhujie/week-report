@@ -21,17 +21,6 @@ export class IndexComponent extends BaseComponent implements OnInit {
   contexts: Context[];
   weekReportId: number;
 
-  // weekReport: WeekReport;
-
-  // 用分页获取详细内容
-  // pageData = new Page<WeekReport>();
-  // id: number;
-  // param = {
-  //   page: 0,
-  //   size: environment.size,
-  //   name: ''
-  // };
-
   constructor(private route: ActivatedRoute,
               private router: Router,
               private weekReportService: WeekReportService,
@@ -73,13 +62,21 @@ export class IndexComponent extends BaseComponent implements OnInit {
     // 弹窗
     this.commonService.confirm(() => {
       this.weekReportService.createRankingAction(this.weekReportId).subscribe({
-          next: () => {
-            this.commonService.success(() => {
-            }, '生成成功');
+          next: (data) => {
+            if (data) {
+              this.commonService.error(() => {
+              
+              }, '在本次的汇报中，已经生成过周排名和总排名了');
+            }
+            else {
+              this.commonService.success(() => {
+              }, '生成成功');
+            }
+           
           }
         }
       );
-    }, '生成周排名及总排名');
+    }, '生成周排名及总排名，生成成后，此操作不可逆');
   }
 
 }
