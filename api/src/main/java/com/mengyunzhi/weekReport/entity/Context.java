@@ -22,8 +22,17 @@ public class Context extends BaseEntity<Long> {
     private Boolean random;
     /*考勤*/
     private Boolean isAttend;
+
+    public Integer getRank() {
+        return rank;
+    }
+
+    public void setRank(Integer rank) {
+        this.rank = rank;
+    }
+
     /*排名*/
-    private Number rank;
+    private Integer rank;
 
     /* 得分*/
     Long score = 0L;
@@ -84,11 +93,6 @@ public class Context extends BaseEntity<Long> {
         isAttend = attend;
     }
 
-    public Number getRank() {
-        return rank;
-    }
 
-    public void setRank(Number rank) {
-        this.rank = rank;
-    }
+
 }
