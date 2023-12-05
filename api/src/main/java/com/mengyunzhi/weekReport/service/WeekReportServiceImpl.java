@@ -395,16 +395,9 @@ public class WeekReportServiceImpl implements WeekReportService {
     }
 
     /**
-     * 根据周汇报id，获取到投票记录
-     */
-//    Vote getWeekVote(Long id) {
-//
-//    }
-
-    /**
      * 得到用户
      */
     public List<User> getUsers() {
-        return this.userRepository.findAllNotEqualRoleAdmin();
+        return this.userRepository.findByRoleIsUser();
     }
 }
