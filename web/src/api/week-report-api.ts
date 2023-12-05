@@ -155,6 +155,7 @@ export class WeekReportApi implements MockApiInterface{
       const context = {
         id: i,
         user: this.getCurrentUser(),
+        lastRank: randomNumber(10),
         lastStudyPlan: randomString(studyPlans[Math.floor(Math.random() * studyPlans.length)]),
         nextStudyPlan: randomString(studyPlans[Math.floor(Math.random() * studyPlans.length)]),
         finishStatus: randomString(finish[Math.floor(Math.random() * finish.length)]),

@@ -65,18 +65,18 @@ export class IndexComponent extends BaseComponent implements OnInit {
           next: (data) => {
             if (data) {
               this.commonService.error(() => {
-              
+
               }, '在本次的汇报中，已经生成过周排名和总排名了');
             }
             else {
               this.commonService.success(() => {
               }, '生成成功');
             }
-           
+
           }
         }
       );
-    }, '生成周排名及总排名，生成成后，此操作不可逆');
+    }, '生成周排名及总排名，生成后，此操作不可逆');
   }
 
 }
