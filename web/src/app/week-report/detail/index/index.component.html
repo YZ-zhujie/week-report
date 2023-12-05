@@ -33,7 +33,17 @@
     <td>{{ index + 1 }}</td>
     <td>{{ context?.user.name }}</td>
     <td>{{ context?.lastStudyPlan }}</td>
-    <td>{{ context?.finishStatus }}</td>
+    <td>
+      <span *ngIf="context?.user?.id === user?.id">
+        {{ context?.finishStatus }}
+      </span>
+      <span *ngIf="context?.user?.id !== user?.id">
+        *
+      </span>
+      <span *appAnyAuthority="['role_admin', 'role_old_user']">
+        {{ context?.finishStatus }}
+      </span>
+    </td>
     <td>{{ context?.nextStudyPlan }}</td>
     <td bind-innerHTML="context?.attend | isAttend"></td>
     <td bind-innerHTML="context?.random | trueOrFalse"></td>
