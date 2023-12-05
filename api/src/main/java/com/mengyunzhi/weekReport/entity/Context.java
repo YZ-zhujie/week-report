@@ -17,11 +17,27 @@ public class Context extends BaseEntity<Long> {
     /*下周的学习计划*/
     private String nextStudyPlan;
     /*上周学习情况的完成情况*/
-    private String finishStatus ;
+    private String finishStatus;
     /*是否选中需要参与本周汇报*/
     private Boolean random;
     /*考勤*/
     private Boolean isAttend;
+
+    private Integer lastRank;
+
+    public Integer getLastRank() {
+        return lastRank;
+    }
+
+    public void setLastRank(Integer lastRank) {
+        this.lastRank = lastRank;
+    }
+
+    /*排名*/
+    private Integer rank;
+
+    /* 得分*/
+    private Long score = 0L;
 
     public Integer getRank() {
         return rank;
@@ -30,12 +46,6 @@ public class Context extends BaseEntity<Long> {
     public void setRank(Integer rank) {
         this.rank = rank;
     }
-
-    /*排名*/
-    private Integer rank;
-
-    /* 得分*/
-    Long score = 0L;
 
     public Long getScore() {
         return score;
@@ -92,7 +102,6 @@ public class Context extends BaseEntity<Long> {
     public void setAttend(Boolean attend) {
         isAttend = attend;
     }
-
 
 
 }
