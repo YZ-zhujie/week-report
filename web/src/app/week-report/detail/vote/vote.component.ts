@@ -83,7 +83,7 @@ export class VoteComponent implements OnInit {
           if (data) {
             this.commonService.error(() => {
               this.onClose();
-            }, '投票失败，你已投过票');
+            }, '投票失败，你已投过票或者投票已截止');
           }
           else {
             this.commonService.success(() => {
