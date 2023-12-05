@@ -20,7 +20,7 @@ export class EditComponent extends BaseComponent implements OnInit{
   private weekReport: WeekReport;
   id: number;
 
-  disabledDate = (reportTime: Date): boolean => reportTime.getTime() < new Date().getTime();
+  // disabledDate = (reportTime: Date): boolean => reportTime.getTime() < new Date().getTime();
 
   constructor(private route: ActivatedRoute,
               private router: Router,
