@@ -20,7 +20,7 @@
     <th>序号</th>
     <th>姓名</th>
     <th>上周学习计划</th>
-<!--    <th>自我评分</th>-->
+    <th>自我评分</th>
     <th>本周学习计划</th>
     <th>考勤</th>
     <th>是否参与线下汇报</th>
@@ -34,7 +34,7 @@
     <td>{{ index + 1 }}</td>
     <td>{{ context?.user.name }}</td>
     <td>{{ context?.lastStudyPlan }}</td>
-<!--    <td>{{ context?.finishStatus }}</td>-->
+    <td>{{ context?.finishStatus }}</td>
     <td>{{ context?.nextStudyPlan }}</td>
     <td bind-innerHTML="context?.attend | isAttend"></td>
     <td bind-innerHTML="context?.random | trueOrFalse"></td>
@@ -44,7 +44,7 @@
       <span *ngIf="context?.user?.id === user?.id">
         <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
       </span>
-      <span *appAnyAuthority="['role_admin']">
+      <span *appAnyAuthority="['role_admin', 'role_old_user']">
         <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
       </span>
     </td>

@@ -16,7 +16,8 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-
+import java.util.Collections;
+import java.util.Comparator;
 
 @Service
 public class WeekReportServiceImpl implements WeekReportService {
@@ -57,7 +58,7 @@ public class WeekReportServiceImpl implements WeekReportService {
         weekReport.setCreateUser(user);
         weekReport.setReportTime(request.getReportTime());
 
-        weekReport.setName("第" +  ((int) this.weekReportRepository.count() + 1) + "次周汇报");
+        weekReport.setName("第" + ((int) this.weekReportRepository.count() + 1) + "次周汇报");
 
         /***
          * 1，有多少用户，创建多少内容数据
@@ -110,7 +111,15 @@ public class WeekReportServiceImpl implements WeekReportService {
      */
     @Override
     public List<Context> getWeekReportContextsById(Long id) {
-        return this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new).getContents();
+        List<Context> contexts = this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new).getContents();
+
+        Collections.sort(contexts, new Comparator<Context>() {
+            @Override
+            public int compare(Context c1, Context c2) {
+                return Integer.compare(c1.getRank(), c2.getRank());
+            }
+        });
+        return contexts;
     }
 
     @Override
@@ -161,14 +170,12 @@ public class WeekReportServiceImpl implements WeekReportService {
 
     /**
      * 根据汇报进行投票
-     * @param id 周汇报id
+     *
+     * @param id         周汇报id
      * @param updateVote
      */
     @Override
     public Boolean updateVote(Long id, VoteDto.UpdateVote updateVote) {
-
-
-
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         List<Vote> votes = voteRepository.findByWeekReportIdAndVoteUserId(id, user.getId());
         if (votes.size() > 0) {
@@ -200,12 +207,12 @@ public class WeekReportServiceImpl implements WeekReportService {
 
     /**
      * 周排名以及总排名
+     *
      * @param id 周汇报id
      * @return
      */
     @Override
     public Boolean createRanking(Long id) {
-
         List<Rank> ranks = this.rankRepository.findByWeekReportId(id);
         if (ranks.size() > 0) {
             return true;
@@ -239,10 +246,9 @@ public class WeekReportServiceImpl implements WeekReportService {
         }
 
 
-
         System.out.println("前" + maxHigh);
-        for (Context context: contexts) {
-            System.out.println("id: "+ context.getUser().getId()+ "   paim"+ context.getRank());
+        for (Context context : contexts) {
+            System.out.println("id: " + context.getUser().getId() + "   paim" + context.getRank());
 
         }
         // 找到最大的rank
@@ -316,40 +322,52 @@ public class WeekReportServiceImpl implements WeekReportService {
                 ids[i][2] = 0L; // 设置第3列的初始值为0L，排名
             }
 
-            System.out.println("----初始话后-----"+  ids.length);
+            System.out.println("----初始话后-----" + ids.length);
             for (Long[] row : ids) {
                 System.out.println(Arrays.toString(row));
             }
 
-            System.out.println("----contexts.size()-----"+  contexts.size());
+            System.out.println("----contexts.size()-----" + contexts.size());
 
-            for (int i = 0 ; i < contexts.size()  ; i++) {
-                System.out.println("userid : "+  contexts.get(i).getUser().getId());
+            for (int i = 0; i < contexts.size(); i++) {
+                System.out.println("userid : " + contexts.get(i).getUser().getId());
                 ids[i][0] = contexts.get(i).getUser().getId();//拿到id
-                ids[i][1] = (contexts.get(i ).getRank()).longValue();//排名
+                ids[i][1] = (contexts.get(i).getRank()).longValue();//排名
             }
 
-            System.out.println("----再次初始话后-----"+  ids.length);
+            System.out.println("----再次初始话后-----" + ids.length);
             for (Long[] row : ids) {
                 System.out.println(Arrays.toString(row));
             }
-            System.out.println("size: "+size);
-            System.out.println("allRanks:  "+allRanks.size());
-                for (int z = 0 ; z < size; z++) {
-                    Rank rank1 = allRanks.get(z);
-                    for (Detail detail1: rank1.getDetail()) {
-                        for (int i = 0; i < contexts.size(); i++) {
-                            if (detail1.getUser().getId().equals(ids[i][0]) ) {
-                                ids[i][1] += detail1.getRank();
-                                break;
-                            }
+            System.out.println("size: " + size);
+            System.out.println("allRanks:  " + allRanks.size());
+            for (int z = 0; z < size; z++) {
+                Rank rank1 = allRanks.get(z);
+                for (Detail detail1 : rank1.getDetail()) {
+                    for (int i = 0; i < contexts.size(); i++) {
+                        if (detail1.getUser().getId().equals(ids[i][0])) {
+                            ids[i][1] += detail1.getRank();
+                            break;
                         }
                     }
                 }
+            }
+
+            for (int z = 0; z < size; z++) {
+                Rank rank1 = allRanks.get(z);
+                for (Detail detail1 : rank1.getDetail()) {
+                    for (int i = 0; i < contexts.size(); i++) {
+                        if (detail1.getUser().getId().equals(ids[i][0])) {
+                            ids[i][1] += detail1.getRank();
+                            break;
+                        }
+                    }
+                }
+            }
             System.out.println("----排除前-----");
-            for (int i=0 ; i< contexts.size(); i++) {
-                for (int j= 0; j<= 2; j++) {
-                    System.out.print(ids[i][j]+ "   ");
+            for (int i = 0; i < contexts.size(); i++) {
+                for (int j = 0; j <= 2; j++) {
+                    System.out.print(ids[i][j] + "   ");
                 }
                 System.out.println();
             }
@@ -379,9 +397,9 @@ public class WeekReportServiceImpl implements WeekReportService {
                 System.out.println(Arrays.toString(ids[i]));
             }
 
-            for (int i = 0 ; i< contexts.size(); i++) {
-                Detail  detail = new Detail();
-                User  user = new User();
+            for (int i = 0; i < contexts.size(); i++) {
+                Detail detail = new Detail();
+                User user = new User();
                 user.setId((ids[i][0]).longValue());
                 detail.setUser(user);
                 detail.setRank((ids[i][2]).intValue());
@@ -391,7 +409,7 @@ public class WeekReportServiceImpl implements WeekReportService {
 
         } else {
             // 没有上一个报告的情况处理
-            System.out.println("没有上一个数据"+ size);
+            System.out.println("没有上一个数据" + size);
             for (int i = 0; i < contexts.size(); i++) {
                 Detail detail = new Detail();
                 User user = new User();
