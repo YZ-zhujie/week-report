@@ -13,16 +13,19 @@ import {UserContactPhoneComponent} from "../member/user-contact-phone/user-conta
  * 个人中心模块
  */
 @NgModule({
-  declarations: [IndexComponent, PasswordChangeComponent, UserContactPhoneComponent],
-  imports: [
-    CommonModule,
-    FormsModule,
-    HttpClientModule,
-    PersonalRoutingModule,
-    DialogEntryModule,
-    ReactiveFormsModule,
-    PipeModule,
-  ],
+    declarations: [IndexComponent, PasswordChangeComponent, UserContactPhoneComponent],
+    imports: [
+        CommonModule,
+        FormsModule,
+        HttpClientModule,
+        PersonalRoutingModule,
+        DialogEntryModule,
+        ReactiveFormsModule,
+        PipeModule,
+    ],
+    exports: [
+        UserContactPhoneComponent
+    ]
 })
 export class PersonalModule {
 }
