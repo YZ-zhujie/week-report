@@ -6,6 +6,7 @@ import {HttpClient} from "@angular/common/http";
 import {Router} from "@angular/router";
 import {Observable, tap} from "rxjs";
 import {Assert} from "@yunzhi/utils";
+import {Detail} from "../entity/detail";
 
 /**
  * 总排名存储状态
@@ -58,5 +59,9 @@ export class RankService extends Store<RankStatus>{
   @Action()
   getById(id: number): Observable<Rank> {
     return this.httpClient.get<Rank>(`/rank/${id}`);
+  }
+
+  getByRankDetail(id: number): Observable<Detail[]> {
+    return this.httpClient.get<Detail[]>(`/rank/getByRankDetail/${id}`);
   }
 }
