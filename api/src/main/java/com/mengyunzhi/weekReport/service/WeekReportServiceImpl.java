@@ -56,7 +56,7 @@ public class WeekReportServiceImpl implements WeekReportService {
         weekReport.setCreateUser(user);
         weekReport.setReportTime(request.getReportTime());
 
-        weekReport.setName("第" + ((int) this.weekReportRepository.count() + 1) + "次周汇报");
+        weekReport.setName("第" + ((int) this.weekReportRepository.countByDeletedIsNotNull() + 1) + "次周汇报");
 
         /***
          * 1，有多少用户，创建多少内容数据

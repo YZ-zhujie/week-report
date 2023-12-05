@@ -20,4 +20,7 @@ public interface WeekReportRepository extends PagingAndSortingRepository<WeekRep
     WeekReport findTopByOrderByIdDesc();
 
     Optional<WeekReport> findTop1ByIdGreaterThanOrderByIdAsc(Long weekReportId);
+
+    long countByDeletedIsNotNull();
+
 }
