@@ -21,7 +21,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   contexts: Context[];
   showYzModal = false;
   rolesMember: Context[];
-  oldMember: Context[];
+  attendMember: Context[];
   newMember: Context[];
 
   weekReportId: number;
@@ -51,7 +51,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
         next: (contexts) => {
           if (contexts) {
             this.contexts = contexts.filter((value => value.attend === true));
-            this.oldMember = this.contexts.filter((value => value.user.role.id === 2));
+            this.attendMember = contexts.filter((value => value.attend === false));
             this.newMember = this.contexts.filter((value => value.user.role.id === 3));
           }
         }

@@ -7,7 +7,7 @@
 <form *ngIf="contexts" (ngSubmit)="onSubmit()" [formGroup]="formGroup">
   <div class="form-group row">
     <div class="col-12 text-center">
-<!--      <h3>一共有<b>{{contexts.length}}</b>新人</h3>-->
+      <h3>一共有<b>{{contexts.length + attendMember.length}} </b>人 ，请假的有<b>{{attendMember ? attendMember.length : 0}}</b>人</h3>
     </div>
   </div>
 <!--  <div class="form-group row">-->

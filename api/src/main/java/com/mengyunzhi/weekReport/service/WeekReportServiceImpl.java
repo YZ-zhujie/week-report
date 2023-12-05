@@ -13,6 +13,8 @@ import org.springframework.data.domain.Sort;
 
 import javax.persistence.EntityNotFoundException;
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Function;
 import java.util.stream.Collectors;
 
 
@@ -219,53 +221,66 @@ public class WeekReportServiceImpl implements WeekReportService {
                 .sorted(Comparator.comparingLong(Context::getScore))
                 .collect(Collectors.toList());
 
-        int maxHigh = nonZeroScoreContexts.size();
-        // 给非零分的Context设置rank
+        int maxHigh = nonZeroScoreContexts.size();// 给非零分的Context设置rank
+
+        // 初始化rank值
+        int currentRank = 1;
+
+        // 遍历排序后的集合，为每个元素设置rank值
         for (int i = 0; i < nonZeroScoreContexts.size(); i++) {
-            nonZeroScoreContexts.get(i).setRank(i + 1);
+            // 如果不是第一个元素，并且当前元素的score与前一个元素的score相同，保持相同的rank值
+            if (i > 0 && nonZeroScoreContexts.get(i).getScore().equals(nonZeroScoreContexts.get(i - 1).getScore())) {
+                nonZeroScoreContexts.get(i).setRank(nonZeroScoreContexts.get(i - 1).getRank());
+            } else {
+                // 否则，使用当前rank值，并更新rank值
+                nonZeroScoreContexts.get(i).setRank(currentRank);
+                currentRank++;
+            }
         }
 
-        // 处理相同分数的情况，确保相同分数的Context排名相同
-        Map<Long, List<Context>> scoreGroups = contexts.stream()
-                .collect(Collectors.groupingBy(Context::getScore));
 
-        scoreGroups.values().forEach(group -> {
-            if (group.size() > 1) {
-                int rank = group.get(0).getRank().intValue(); // 取第一个元素的rank作为相同分数的排名
-                for (Context context : group) {
-                    context.setRank(rank);
-                }
-            }
-        });
 
+        System.out.println("前" + maxHigh);
+        for (Context context: contexts) {
+            System.out.println("id: "+ context.getUser().getId()+ "   paim"+ context.getRank());
+
+        }
         // 找到最大的rank
         maxHigh = contexts.stream()
                 .mapToInt(context -> context.getRank().intValue())
                 .max()
                 .orElse(0);
 
-
-        // 如果random为true且score为0，直接排到最后一名
+        System.out.println("zuida1:" + maxHigh);
+        // 如果isAttend为true且score为0，直接排到倒数第二名
         List<Context> zeroScoreRandomTrueContexts = contexts.stream()
-                .filter(context -> context.getRandom() != null && context.getRandom() && context.getScore() == 0)
+                .filter(context -> context.getAttend() != null && context.getAttend() && context.getScore() == 0)
                 .collect(Collectors.toList());
 
-        // 如果random为false且score为0，排到倒数第二名
+        // 如果isAttend为false且score为0，排到倒数最后一名
         List<Context> zeroScoreRandomFalseContexts = contexts.stream()
-                .filter(context -> context.getRandom() != null && !context.getRandom() && context.getScore() == 0)
+                .filter(context -> context.getAttend() != null && !context.getAttend() && context.getScore() == 0)
                 .collect(Collectors.toList());
 
 
-        // 给random为true且score为0的Context设置rank为最后一名
-        int lastRank = maxHigh + 2;
-        for (Context context : zeroScoreRandomTrueContexts) {
-            context.setRank(lastRank);
+        // 给attend为true且score为0的Context设置rank为倒数第二名
+        if (zeroScoreRandomTrueContexts.size() > 0) {
+            int lastRank = maxHigh + 1;
+            for (Context context : zeroScoreRandomTrueContexts) {
+                context.setRank(maxHigh + 1);
+            }
         }
 
-        // 给random为false且score为0的Context设置rank为倒数第二名
-        int lastButOneRank = maxHigh + 1;
-        for (Context context : zeroScoreRandomFalseContexts) {
-            context.setRank(lastButOneRank);
+        if (zeroScoreRandomFalseContexts.size() > 0 && zeroScoreRandomTrueContexts.size() > 0) {
+            for (Context context : zeroScoreRandomFalseContexts) {
+                context.setRank(maxHigh + 2);
+            }
+        }
+
+        if (zeroScoreRandomFalseContexts.size() > 0 && zeroScoreRandomTrueContexts.size() == 0) {
+            for (Context context : zeroScoreRandomFalseContexts) {
+                context.setRank(maxHigh + 1);
+            }
         }
 
         weekReport.setContents(contexts);
@@ -318,7 +333,8 @@ public class WeekReportServiceImpl implements WeekReportService {
             for (Long[] row : ids) {
                 System.out.println(Arrays.toString(row));
             }
-
+            System.out.println("size: "+size);
+            System.out.println("allRanks:  "+allRanks.size());
                 for (int z = 0 ; z < size; z++) {
                     Rank rank1 = allRanks.get(z);
                     for (Detail detail1: rank1.getDetail()) {
