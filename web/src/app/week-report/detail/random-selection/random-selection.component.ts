@@ -1,11 +1,10 @@
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from "@angular/router";
 import {WeekReportService} from "../../../../service/week-report.service";
-import {filter, skip, takeUntil} from "rxjs";
+import {filter, takeUntil} from "rxjs";
 import {BaseComponent} from "../../../../share/component/base-component";
 import {Context} from "../../../../entity/context";
 import {FormControl, FormGroup} from "@angular/forms";
-import {Role} from "../../../../entity/role";
 import {CommonService} from "../../../../service/common-service";
 
 /**
@@ -91,6 +90,8 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
    */
   getRandomSelection(number: number, contexts: Context[]) {
     if (contexts.length < number) {
+      this.commonService.error(() => {
+      }, '超过最大人数, 请重新选择');
       throw new Error('选取的人数超过最大人数');
     }
 
