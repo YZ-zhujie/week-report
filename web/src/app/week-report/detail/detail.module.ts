@@ -14,6 +14,7 @@ import {MemberModule} from "../../member/member.module";
 import {MatTooltipModule} from "@angular/material/tooltip";
 import {AuthorityModule} from "../../../common/authority/authority.module";
 import { ManualSelectionComponent } from './manual-selection/manual-selection.component';
+import {NzSwitchModule} from "ng-zorro-antd/switch";
 
 
 /**
@@ -32,6 +33,7 @@ import { ManualSelectionComponent } from './manual-selection/manual-selection.co
         FormsModule,
         MatTooltipModule,
         AuthorityModule,
+        NzSwitchModule,
     ],
   exports: [
     RandomSelectionComponent

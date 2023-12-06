@@ -28,8 +28,7 @@ export class EditComponent extends BaseComponent implements OnInit {
   key = {
     lastStudyPlan: 'lastStudyPlan',
     nextStudyPlan: 'nextStudyPlan',
-    finishStatus: 'finishStatus',
-    attend: 'attend'
+    finishStatus: 'finishStatus'
   }
   private loadingDone = false;
 
@@ -83,9 +82,8 @@ export class EditComponent extends BaseComponent implements OnInit {
   initFormGroup(): void {
     this.formGroup = new FormGroup({
       lastStudyPlan: new FormControl<string>(''),
-      nextStudyPlan: new FormControl<string>(''),
-      finishStatus: new FormControl<string>(''),
-      attend: new FormControl<boolean>(true, Validators.required)
+      nextStudyPlan: new FormControl<string>('', Validators.required),
+      finishStatus: new FormControl<number>(null, [Validators.required, Validators.min(0), Validators.max(100)])
     });
   }
 
@@ -109,7 +107,6 @@ export class EditComponent extends BaseComponent implements OnInit {
     this.formGroup.get(this.key.finishStatus).setValue(this.context.finishStatus);
     this.formGroup.get(this.key.lastStudyPlan).setValue(this.context.lastStudyPlan);
     this.formGroup.get(this.key.nextStudyPlan).setValue(this.context.nextStudyPlan);
-    this.formGroup.get(this.key.attend).setValue(this.context.attend);
     this.loadingDone = true;
   }
 
