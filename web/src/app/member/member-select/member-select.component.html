@@ -1,4 +1,4 @@
-<nz-select nzSize="large" nzShowSearch nzAllowClear nzPlaceHolder="请选择成员"  [compareWith]="compareFn" [formControl]="memberSelect" (nzOnSearch)="onSearch($event)">
+<nz-select nzSize="large" nzShowSearch nzAllowClear nzPlaceHolder="请选择成员" nzMode="multiple" [compareWith]="compareFn" [formControl]="memberSelect" (nzOnSearch)="onSearch($event)">
   <nz-option nzCustomContent *ngFor="let member of members" [nzLabel]="member.name" [nzValue]="member">
     {{member?.name}}
   </nz-option>

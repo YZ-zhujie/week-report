@@ -4,12 +4,12 @@ import {BaseMenu} from "../entity/base-menu";
  * 菜单配置
  */
 export const menus: Array<BaseMenu> = [
-  // {
-  //   name: '首页',
-  //   url: 'dashboard',
-  //   icon: 'bi bi-speedometer2',
-  //   role: ['role_admin', 'role_old_user', 'role_user']
-  // },
+  {
+    name: '首页',
+    url: 'dashboard',
+    icon: 'bi bi-speedometer2',
+    role: ['role_admin', 'role_old_user', 'role_user']
+  },
   {
     name: '周汇报管理',
     url: 'weekReport',
@@ -32,7 +32,7 @@ export const menus: Array<BaseMenu> = [
     name: '投票记录',
     url: 'vote',
     icon: 'bi bi-list-ol',
-    role: ['role_admin', 'role_old_user']
+    role: ['role_admin', 'role_old_user', 'role_user']
   },
   {
     name: '选人记录',

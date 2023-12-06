@@ -8,7 +8,8 @@
   <div class="col-12 text-right" >
     <label *appAnyAuthority="['role_admin', 'role_old_user']">
       <button type="button" class="btn btn-primary mr-3" (click)="OgCreateRanking()"><i class="bi bi-plus-square"></i>生成周排名及总排名</button>
-      <a class="btn btn-primary mr-3" routerLink="randomSelection"><i class="bi bi-person-check-fill"></i>选人</a>
+      <a class="btn btn-primary mr-3" routerLink="randomSelection"><i class="bi bi-person-check-fill"></i>随机选人</a>
+      <a class="btn btn-primary mr-3" routerLink="manualSelection"><i class="bi bi-person-check-fill"></i>手动选人</a>
     </label>
     <a class="btn btn-primary" routerLink="vote"><i class="bi bi-list-ol"></i>投票</a>
   </div>
@@ -47,7 +48,10 @@
       </span>
     </td>
     <td>{{ context?.nextStudyPlan }}</td>
-    <td bind-innerHTML="context?.attend | isAttend"></td>
+    <td bind-innerHTML="context?.attend | isAttend">
+<!--      <nz-switch nzSize="small" dir="ltr" [ngModel]="user?.status" nzCheckedChildren="正常"-->
+<!--                 nzUnCheckedChildren="请假" (ngModelChange)="onChangeState(user.id, user.status)"></nz-switch>-->
+    </td>
     <td bind-innerHTML="context?.random | trueOrFalse"></td>
     <td><strong>{{ context?.rank }}</strong></td>
     <td>

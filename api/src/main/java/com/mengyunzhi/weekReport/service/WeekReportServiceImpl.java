@@ -175,7 +175,7 @@ public class WeekReportServiceImpl implements WeekReportService {
     @Override
     public Boolean updateVote(Long id, VoteDto.UpdateVote updateVote) {
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        List<Vote> votes = voteRepository.findByWeekReportIdAndVoteUserId(id, user.getId());
+        List<Vote> votes = voteRepository.findByWeekReportIdAndVoteUserIdAndDeletedIsFalse(id, user.getId());
 
         List<Rank> ranks = this.rankRepository.findByWeekReportId(id);
         if (votes.size() > 0 || ranks.size() > 0) {

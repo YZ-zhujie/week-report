@@ -6,6 +6,7 @@ import {VoteComponent} from "./vote/vote.component";
 import {RandomSelectionComponent} from "./random-selection/random-selection.component";
 import {EditComponent} from "./edit/edit.component";
 import {UserGuard} from "../../auth/route-guard/user-guard";
+import {ManualSelectionComponent} from "./manual-selection/manual-selection.component";
 
 const routes: Routes = [
   {
@@ -24,6 +25,13 @@ const routes: Routes = [
         component: DialogEntryComponent,
         data: {
           component: RandomSelectionComponent
+        }
+      },
+      {
+        path: 'manualSelection',
+        component: DialogEntryComponent,
+        data: {
+          component: ManualSelectionComponent
         }
       },
       {

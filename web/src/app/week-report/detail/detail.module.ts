@@ -13,6 +13,8 @@ import { EditComponent } from './edit/edit.component';
 import {MemberModule} from "../../member/member.module";
 import {MatTooltipModule} from "@angular/material/tooltip";
 import {AuthorityModule} from "../../../common/authority/authority.module";
+import { ManualSelectionComponent } from './manual-selection/manual-selection.component';
+import {NzSwitchModule} from "ng-zorro-antd/switch";
 
 
 /**
@@ -20,7 +22,7 @@ import {AuthorityModule} from "../../../common/authority/authority.module";
  */
 @NgModule({
 
-  declarations: [ IndexComponent, VoteComponent, RandomSelectionComponent, RandomSelectPipe, IsAttendPipe, EditComponent],
+  declarations: [ IndexComponent, VoteComponent, RandomSelectionComponent, RandomSelectPipe, IsAttendPipe, EditComponent, ManualSelectionComponent],
     imports: [
         CommonModule,
         DetailRoutingModule,
@@ -31,6 +33,7 @@ import {AuthorityModule} from "../../../common/authority/authority.module";
         FormsModule,
         MatTooltipModule,
         AuthorityModule,
+        NzSwitchModule,
     ],
   exports: [
     RandomSelectionComponent
