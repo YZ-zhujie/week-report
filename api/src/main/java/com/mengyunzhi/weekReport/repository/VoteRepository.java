@@ -21,8 +21,5 @@ public interface VoteRepository extends PagingAndSortingRepository<Vote, Long>, 
         return this.findAll(specification, pageable);
     }
 
-    List<Vote> findByWeekReportIdAndVoteUserId(Long weekReportId, Long voteUserId);
-
-
-
+    List<Vote> findByWeekReportIdAndVoteUserIdAndDeletedIsFalse(Long weekReportId, Long voteUserId);
 }
