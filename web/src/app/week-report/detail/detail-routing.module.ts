@@ -5,6 +5,7 @@ import {DialogEntryComponent} from "../../../common/dialog-entry/dialog-entry-co
 import {VoteComponent} from "./vote/vote.component";
 import {RandomSelectionComponent} from "./random-selection/random-selection.component";
 import {EditComponent} from "./edit/edit.component";
+import {UserGuard} from "../../auth/route-guard/user-guard";
 
 const routes: Routes = [
   {
@@ -27,10 +28,12 @@ const routes: Routes = [
       },
       {
         path: 'edit/:contextId',
+        canActivate: [UserGuard],
         component: DialogEntryComponent,
         data: {
-          component: EditComponent
-        }
+          component: EditComponent,
+        },
+       
       }
     ]
   }
