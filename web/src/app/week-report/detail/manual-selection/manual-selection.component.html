@@ -1,0 +1,20 @@
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb">
+    <li class="breadcrumb-item active" aria-current="page">手动选人</li>
+  </ol>
+</nav>
+
+<form [formGroup]="formGroup">
+  <div class="form-group row">
+    <label class="col-4 text-right col-form-label"><code>*</code>选择成员：</label>
+    <div class="col-sm-4 ">
+      <app-member-select formControlName="members"></app-member-select>
+    </div>
+  </div>
+  <div class="form-group row ">
+    <div class="col-12 text-right">
+      <button type="button" class="btn btn-secondary mr-1" (click)="onClose()"><i class="bi bi-x"></i>关闭</button>
+      <button type="button" class="btn btn-primary" (click)="onSubmit()"><i class="bi bi-check-lg"></i>保存</button>
+    </div>
+  </div>
+</form>
