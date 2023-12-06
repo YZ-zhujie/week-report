@@ -54,4 +54,12 @@ export class VoteService extends Store<VoteStatus>{
       }));
   }
 
+  /*
+  * 根据id获取用户的投票记录
+  * */
+  @Action()
+  getVoteById(id: number): Observable<Vote[]>{
+    return this.httpClient.get<Vote[]>(`/vote/getVoteById/${id}`);
+  }
+
 }
