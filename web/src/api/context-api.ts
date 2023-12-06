@@ -42,6 +42,11 @@ export class ContextApi implements MockApiInterface{
           } as Context
         }
       },
+      {
+        method: 'PUT',
+        url: '/context/changeAttendState/(\\d+)',
+        result: true,
+      }
     ];
   }
 

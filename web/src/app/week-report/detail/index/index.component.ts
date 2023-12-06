@@ -7,6 +7,7 @@ import {Context} from "../../../../entity/context";
 import {User} from "../../../../entity/user";
 import {UserService} from "../../../../service/user.service";
 import {CommonService} from "../../../../service/common-service";
+import {ContextService} from "../../../../service/context-service";
 
 /**
  * 内容index组件
@@ -25,7 +26,8 @@ export class IndexComponent extends BaseComponent implements OnInit {
               private router: Router,
               private weekReportService: WeekReportService,
               private userService: UserService,
-              private commonService: CommonService) {
+              private commonService: CommonService,
+              private contextService: ContextService) {
     super();
   }
 
@@ -82,16 +84,16 @@ export class IndexComponent extends BaseComponent implements OnInit {
   /*
   * 请假开关
   * */
-  // onChangeState(id: number, status: boolean) {
-  //   const description =  status ? '冻结' : '解冻';
-  //
-  //   this.userService.changeState(id).subscribe((value) => {
-  //     this.commonService.success(() => {
-  //     }, description + '成功');
-  //   }, error => {
-  //     this.commonService.error(() => {
-  //     }, description + '失败' + error);
-  //   });
-  // }
+  onChangeState(contextId: number, attend: boolean) {
+    const description =  attend ? '请假' : '取消请假';
+
+    this.contextService.changeAttendState(contextId, attend).subscribe((value) => {
+      this.commonService.success(() => {
+      }, description + '成功');
+    }, error => {
+      this.commonService.error(() => {
+      }, description + '失败' + error);
+    });
+  }
 
 }
