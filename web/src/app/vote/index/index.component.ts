@@ -49,7 +49,7 @@ export class IndexComponent extends BaseComponent implements OnInit{
             this.pageData = data;
           });
       } else {
-        this.voteService.getVoteById(user.id).subscribe(data => {
+        this.voteService.getVoteById(user.id, this.param).subscribe(data => {
           this.pageData.content = data;
           console.log('11', this.pageData.content)
         })
