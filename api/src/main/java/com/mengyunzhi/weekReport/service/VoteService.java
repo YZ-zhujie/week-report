@@ -7,4 +7,6 @@ import org.springframework.data.domain.Pageable;
 
 public interface VoteService {
     Page<Vote> page(String name, Pageable pageable);
+
+    Page<Vote> getVoteById(Long id, Pageable pageable, String name);
 }
