@@ -9,7 +9,8 @@ export const environment = {
   title: '周汇报统计',
   style: 'record',
   size: 10,
-  dev: true
+  dev: true,
+  uploadMaxSize: 10 * 1024 * 1024
 };
 
 /*

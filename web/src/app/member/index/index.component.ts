@@ -4,9 +4,18 @@ import {User} from "../../../entity/user";
 import {environment} from "../../../environments/environment";
 import {FormControl, FormGroup} from "@angular/forms";
 import {UserService} from "../../../service/user.service";
-import {takeUntil} from "rxjs";
+import {Observable, takeUntil} from "rxjs";
 import {BaseComponent} from "../../../share/component/base-component";
 import {CommonService} from "../../../service/common-service";
+import {HttpEvent} from "@angular/common/http";
+
+
+const IMMETypes = {
+  xlsx: [
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    'application/wps-office.xlsx'
+  ]
+};
 
 /**
  * 用户（成员）index组件
@@ -16,6 +25,14 @@ import {CommonService} from "../../../service/common-service";
 })
 export class IndexComponent extends BaseComponent implements OnInit {
   pageData: Page<User> = new Page<User>();
+  showImportComponent = false;
+
+  excelIMME = IMMETypes.xlsx;
+
+  /**
+   * 导入函数.
+   */
+  importFun: (file: File) => Observable<HttpEvent<object>>;
 
   param = {
     page: 0, size: environment.size, name: ''
@@ -30,6 +47,10 @@ export class IndexComponent extends BaseComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.importFun = (file: File) => {
+      return this.userService.import(file);
+    }
+
     this.reload();
     // select ProjectService.pageData值发生变化会重新订阅
     this.userService.select(UserService.pageData).pipe(takeUntil(this.ngOnDestroy$))
@@ -104,5 +125,25 @@ export class IndexComponent extends BaseComponent implements OnInit {
       }, description + '失败' + error);
     });
 
+  }
+
+  onImportButtonClick() {
+    this.showImportComponent = true;
+  }
+
+  /**
+   * 导入完成
+   */
+  onImported(): void {
+    this.showImportComponent = false;
+    this.commonService.success(() => {
+    }, '', '上传成功');
+  }
+
+  /**
+   * 取消导入
+   */
+  onImportCancel(): void {
+    this.showImportComponent = false;
   }
 }

@@ -26,4 +26,8 @@ public class UserSpecs {
                 criteriaBuilder.notEqual(root.join("role", JoinType.LEFT).get("name"), Role.ROLE_OLD_USER);
     }
 
+    static public Specification<User> deletedIsFalse() {
+        return (root, criteriaQuery, criteriaBuilder) -> criteriaBuilder.equal(root.get("deleted"), false);
+    }
+
 }

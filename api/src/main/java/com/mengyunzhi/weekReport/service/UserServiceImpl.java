@@ -1,6 +1,7 @@
 package com.mengyunzhi.weekReport.service;
 
 import com.mengyunzhi.weekReport.dto.UserDto;
+import com.mengyunzhi.weekReport.entity.Role;
 import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.repository.RoleRepository;
 import com.mengyunzhi.weekReport.repository.UserRepository;
@@ -20,6 +21,8 @@ import org.springframework.util.Assert;
 import org.springframework.util.SocketUtils;
 
 import javax.persistence.EntityNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @Service
@@ -162,4 +165,22 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     public boolean contactPhoneExist(String contactPhone) {
         return this.userRepository.existsByContactPhoneAndDeletedIsFalse(contactPhone);
     }
+
+    @Override
+    public void saveAll(List<UserDto.BatchRequest> request) {
+        Role role = this.roleRepository.findName().orElse(null);
+        List<User> users = new ArrayList<>();
+        request.forEach(r -> {
+            User user = new User();
+            user.setUsername("0" + r.getUsername());
+            user.setPassword("yunzhi");
+            user.setName(r.getName());
+            user.setStatus(true);
+            user.setRole(role);
+            user.setContactPhone(r.getContactPhone());
+            this.userRepository.save(user);
+        });
+
+    }
+
 }

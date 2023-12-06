@@ -30,7 +30,7 @@ public interface UserRepository extends PagingAndSortingRepository<User, Long>, 
     boolean existsByContactPhoneAndDeletedIsFalse(String contactPhone);
 
     default List<User> findByRoleIsUser() {
-        Specification specification = UserSpecs.exclusionAdmin().and(UserSpecs.exclusionOldUser());
+        Specification specification = UserSpecs.exclusionAdmin().and(UserSpecs.exclusionOldUser()).and(UserSpecs.deletedIsFalse());
         return this.findAll(specification);
     }
 

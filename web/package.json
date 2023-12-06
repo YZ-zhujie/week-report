@@ -39,7 +39,8 @@
     "popper.js": "1.16.1",
     "rxjs": "7.8.0",
     "sweetalert2": "11.7.0",
-    "zone.js": "0.12.0"
+    "zone.js": "0.12.0",
+    "exceljs": "^4.4.0"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "15.2.8",
