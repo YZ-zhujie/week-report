@@ -17,7 +17,7 @@ public class Context extends BaseEntity<Long> {
     /*下周的学习计划*/
     private String nextStudyPlan;
     /*上周学习情况的完成情况*/
-    private String finishStatus;
+    private Integer finishStatus;
     /*是否选中需要参与本周汇报*/
     private Boolean random;
     /*考勤*/
@@ -79,11 +79,11 @@ public class Context extends BaseEntity<Long> {
         this.nextStudyPlan = nextStudyPlan;
     }
 
-    public String getFinishStatus() {
+    public Integer getFinishStatus() {
         return finishStatus;
     }
 
-    public void setFinishStatus(String finishStatus) {
+    public void setFinishStatus(Integer finishStatus) {
         this.finishStatus = finishStatus;
     }
 
