@@ -1,5 +1,5 @@
 <form class="form-inline" [formGroup]="formGroup" (ngSubmit)="onQuery()">
-  <input type="text" class="form-control mr-2 mt-3" formControlName="name" placeholder="投票人姓名">
+  <input type="text" class="form-control mr-2 mt-3" formControlName="name" placeholder="周汇报名称">
   <button type="submit" class="btn btn-info mt-3"><i class="bi bi-search"></i>查询</button>
 </form>
 
@@ -25,7 +25,7 @@
     <td>{{ vote?.weekReport?.name }}</td>
     <td>
       <label *ngFor="let voteDetail of vote?.voteDetails; let last = last">
-        <a>{{voteDetail?.rank}}：{{voteDetail?.user?.name}} {{ last ? '' : '、' }}</a>
+        <a>{{voteDetail?.rank}}&nbsp;{{voteDetail?.user?.name}} {{ last ? '' : '、' }}</a>
       </label>
     </td>
     <td>{{ vote?.voteUser?.name }}</td>

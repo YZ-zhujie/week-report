@@ -38,7 +38,7 @@ public class ContextDto {
         /*下周的学习计划*/
         private String nextStudyPlan;
         /*上周学习情况的完成情况*/
-        private String finishStatus;
+        private Integer finishStatus;
         /*考勤*/
         private Boolean attend;
 

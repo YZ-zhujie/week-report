@@ -47,6 +47,33 @@ export class VoteApi implements MockApiInterface{
           });
         }
       },
+      {
+        method: 'GET',
+        url: '/vote/getVoteById/(\\d+)',
+        result: (urlMatcher: any, options: RequestOptions) => {
+          const currentId = urlMatcher['id'] ? +urlMatcher['id'] : randomNumber(10);
+          const params = options.params as HttpParams;
+          const page = +params.get('page');
+          const size = +params.get('size');
+          this.name = params.get('name') ? params.get('name') : '';
+
+          Assert.isInteger(page, 'page类型不正确');
+          Assert.isInteger(size, 'size类型不正确');
+          return generatePage<Vote>(page, size, index => {
+            return {
+              id: randomNumber(),
+              weekReport: {
+                name: randomString('第几次周汇报')
+              } as WeekReport,
+              voteUser: this.getVoter(),
+              voteDetails: [{
+                rank: 1,
+                user: this.getVoter()
+              }]
+            } as Vote
+          });
+        }
+      }
     ];
   }
 

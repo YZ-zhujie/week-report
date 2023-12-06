@@ -27,6 +27,13 @@ const routes: Routes = [
         }
       },
       {
+        path: 'manualSelection',
+        component: DialogEntryComponent,
+        data: {
+          component: ManualSelectionComponent
+        }
+      },
+      {
         path: 'edit/:contextId',
         canActivate: [UserGuard],
         component: DialogEntryComponent,

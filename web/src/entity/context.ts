@@ -11,10 +11,10 @@ export interface Context {
   lastRank: number;
   /*上周的学习计划*/
   lastStudyPlan: string;
-  /*下周的学习计划*/
+  /*本周的学习计划*/
   nextStudyPlan: string;
-  /*上周学习情况的完成情况*/
-  finishStatus: string;
+  /*上周学习情况的完成情况（自我评分）*/
+  finishStatus: number;
   /*是否选中需要参与本周汇报*/
   random: boolean;
   /*考勤*/
