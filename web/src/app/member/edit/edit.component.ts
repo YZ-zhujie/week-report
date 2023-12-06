@@ -46,10 +46,10 @@ export class EditComponent extends BaseComponent implements OnInit {
   }
 
   initFromGroup(): void {
-    this.formGroup =  new FormGroup({
+     this.formGroup = new FormGroup({
       name: new FormControl<string>('', Validators.required),
-      username: new FormControl<string>('', Validators.required),
-      contactPhone: new FormControl<string>('', [Validators.required]),
+      username: new FormControl<string>('', [Validators.required, this.commonValidator.username], [this.commonValidator.userUniqueUsername()]),
+      contactPhone: new FormControl<string>('', [Validators.required, this.commonValidator.phone], this.commonValidator.userUniqueContactPhone()),
       role: new FormControl<Role>(null, Validators.required),
     });
   }

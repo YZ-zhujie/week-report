@@ -113,6 +113,7 @@ export class CommonValidator {
   userUniqueUsername(initValue?: string): (control: AbstractControl) => Observable<ValidationErrors | null> {
     return (control: AbstractControl): Observable<ValidationErrors | null> => {
       const username = control.value;
+      console.log('username', username)
       if (username === '' || username?.trim() === initValue) {
         return of(null);
       }

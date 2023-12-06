@@ -46,7 +46,7 @@ export class ContextService extends Store<ContextStatus>{
   }
 
   @Action()
-  updateAction(id: number, context: {finishStatus: string,nextStudyPlan: string, lastStudyPlan: string, attend: boolean, weekReportId: number}): Observable<Context> {
+  updateAction(id: number, context: {finishStatus: string,nextStudyPlan: string, lastStudyPlan: string, weekReportId: number}): Observable<Context> {
     Assert.isNumber(id, 'id类型不正确');
     Assert.isNotNullOrUndefined(context, 'patient类型不能为空');
 
@@ -59,7 +59,6 @@ export class ContextService extends Store<ContextStatus>{
         newContext.finishStatus = data.finishStatus;
         newContext.nextStudyPlan = data.nextStudyPlan;
         newContext.lastStudyPlan = data.lastStudyPlan;
-        newContext.attend = data.attend;
       }
       this.next(state);
     }));
