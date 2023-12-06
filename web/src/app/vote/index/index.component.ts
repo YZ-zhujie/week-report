@@ -10,6 +10,7 @@ import {UserService} from "../../../service/user.service";
 import {takeUntil} from "rxjs";
 import {Vote} from "../../../entity/vote";
 import {WeekReportService} from "../../../service/week-report.service";
+import {Assert} from "@yunzhi/utils";
 
 
 /**
@@ -22,26 +23,38 @@ import {WeekReportService} from "../../../service/week-report.service";
 })
 export class IndexComponent extends BaseComponent implements OnInit{
   pageData: Page<Vote> = new Page<Vote>();
-
   param = {
     page: 0, size: environment.size, name: ''
   };
-
+  currentUser: User;
   formGroup = new FormGroup({
     name: new FormControl<string>('')
   });
 
   constructor(private voteService: VoteService,
               private commonService: CommonService,
-              private weekReportService: WeekReportService) {
+              private weekReportService: WeekReportService,
+              private userService: UserService) {
     super();
   }
   ngOnInit(): void {
-    this.reload();
-    this.voteService.select(VoteService.pageData).pipe(takeUntil(this.ngOnDestroy$))
-      .subscribe(data => {
-        this.pageData = data;
-      });
+    this.userService.getCurrentLoginUser$().subscribe(user => {
+      Assert.isNotNullOrUndefined(user, '当前登录用户不能为空');
+
+      // 当前登录用户若是管理员或老用户则显示所有的投票记录 否则根据用户id请求用户自己的投票记录
+      if(user.role.name === 'role_admin' || user.role.name === 'role_old_user') {
+        this.reload();
+        this.voteService.select(VoteService.pageData).pipe(takeUntil(this.ngOnDestroy$))
+          .subscribe(data => {
+            this.pageData = data;
+          });
+      } else {
+        this.voteService.getVoteById(user.id).subscribe(data => {
+          this.pageData.content = data;
+          console.log('11', this.pageData.content)
+        })
+      }
+    })
   }
 
   /**
