@@ -11,6 +11,7 @@ import {takeUntil} from "rxjs";
 import {Vote} from "../../../entity/vote";
 import {WeekReportService} from "../../../service/week-report.service";
 import {Assert} from "@yunzhi/utils";
+import {unwrapFirst} from "codelyzer/util/function";
 
 
 /**
@@ -21,7 +22,7 @@ import {Assert} from "@yunzhi/utils";
   templateUrl: './index.component.html',
   styleUrls: ['./index.component.css']
 })
-export class IndexComponent extends BaseComponent implements OnInit{
+export class IndexComponent extends BaseComponent implements OnInit {
   pageData: Page<Vote> = new Page<Vote>();
   param = {
     page: 0, size: environment.size, name: ''
@@ -37,23 +38,18 @@ export class IndexComponent extends BaseComponent implements OnInit{
               private userService: UserService) {
     super();
   }
+
   ngOnInit(): void {
     this.userService.getCurrentLoginUser$().subscribe(user => {
       Assert.isNotNullOrUndefined(user, '当前登录用户不能为空');
+      this.currentUser = user;
+      this.fetchVote();
+    });
 
-      // 当前登录用户若是管理员或老用户则显示所有的投票记录 否则根据用户id请求用户自己的投票记录
-      if(user.role.name === 'role_admin' || user.role.name === 'role_old_user') {
-        this.reload();
-        this.voteService.select(VoteService.pageData).pipe(takeUntil(this.ngOnDestroy$))
-          .subscribe(data => {
-            this.pageData = data;
-          });
-      } else {
-        this.voteService.getVoteById(user.id, this.param).subscribe(data => {
-          this.pageData.content = data;
-        })
-      }
-    })
+    this.voteService.select(VoteService.pageData).pipe(takeUntil(this.ngOnDestroy$))
+      .subscribe(data => {
+        this.pageData = data;
+      });
   }
 
   /**
@@ -68,7 +64,7 @@ export class IndexComponent extends BaseComponent implements OnInit{
    */
   onChangePage(page: number): void {
     this.param.page = page;
-    this.reload();
+    this.selectUserVoteEelsAdmin();
   }
 
   /**
@@ -76,7 +72,7 @@ export class IndexComponent extends BaseComponent implements OnInit{
    */
   onChangeSize(size: number): void {
     this.param.size = size;
-    this.reload();
+    this.selectUserVoteEelsAdmin();
   }
 
   /**
@@ -84,7 +80,27 @@ export class IndexComponent extends BaseComponent implements OnInit{
    */
   onQuery(): void {
     this.param.name = this.formGroup.get('name').value;
-    this.reload();
+    this.selectUserVoteEelsAdmin();
   }
 
+  reloadCurrentUserVote() {
+    this.voteService.getVoteById(this.currentUser?.id, this.param);
+  }
+
+  // 当前登录用户若是管理员或老用户则显示所有的投票记录 否则根据用户id请求用户自己的投票记录
+  fetchVote() {
+    if (this.currentUser.role.name === 'role_admin' || this.currentUser.role.name === 'role_old_user') {
+      this.reload();
+    } else {
+      this.reloadCurrentUserVote();
+    }
+  }
+
+  selectUserVoteEelsAdmin() {
+    if (this.currentUser?.role?.name === 'role_user') {
+      this.fetchVote();
+    } else {
+      this.reload();
+    }
+  }
 }

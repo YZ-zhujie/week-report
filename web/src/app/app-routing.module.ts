@@ -41,7 +41,6 @@ const routes: Routes = [
       {
         path: 'vote',
         loadChildren: () => import('./vote/vote.module').then(m => m.VoteModule),
-        canActivate: [RouteGuard]
       },
       {
         path: 'overallRank',
