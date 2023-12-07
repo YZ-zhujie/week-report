@@ -169,18 +169,15 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     @Override
     public void saveAll(List<UserDto.BatchRequest> request) {
         Role role = this.roleRepository.findName().orElse(null);
-        List<User> users = new ArrayList<>();
         request.forEach(r -> {
             User user = new User();
-            user.setUsername("0" + r.getUsername());
+            user.setUsername("0" + r.getUsername().trim());
             user.setPassword("yunzhi");
-            user.setName(r.getName());
+            user.setName(r.getName().trim());
             user.setStatus(true);
             user.setRole(role);
-            user.setContactPhone(r.getContactPhone());
+            user.setContactPhone(r.getContactPhone().trim());
             this.userRepository.save(user);
         });
-
     }
-
 }
