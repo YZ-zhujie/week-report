@@ -124,7 +124,6 @@ export class IndexComponent extends BaseComponent implements OnInit {
       this.commonService.error(() => {
       }, description + '失败' + error);
     });
-
   }
 
   onImportButtonClick() {

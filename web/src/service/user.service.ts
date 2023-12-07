@@ -269,6 +269,7 @@ export class UserService extends Store<UserStatus> {
 
   existsByUsername(username: string): Observable<boolean> {
     Assert.isString(username, 'username类型不正确');
+    console.log('aaa')
     return this.httpClient.get<boolean>("/user/usernameExist", {params: {username}})
   }
 

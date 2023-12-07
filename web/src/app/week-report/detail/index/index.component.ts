@@ -79,4 +79,19 @@ export class IndexComponent extends BaseComponent implements OnInit {
     }, '生成周排名及总排名，生成后，此操作不可逆');
   }
 
+  /*
+  * 请假开关
+  * */
+  // onChangeState(id: number, status: boolean) {
+  //   const description =  status ? '冻结' : '解冻';
+  //
+  //   this.userService.changeState(id).subscribe((value) => {
+  //     this.commonService.success(() => {
+  //     }, description + '成功');
+  //   }, error => {
+  //     this.commonService.error(() => {
+  //     }, description + '失败' + error);
+  //   });
+  // }
+
 }

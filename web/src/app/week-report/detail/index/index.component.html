@@ -48,15 +48,18 @@
       </span>
     </td>
     <td>{{ context?.nextStudyPlan }}</td>
-    <td bind-innerHTML="context?.attend | isAttend"></td>
+    <td bind-innerHTML="context?.attend | isAttend">
+<!--      <nz-switch nzSize="small" dir="ltr" [ngModel]="user?.status" nzCheckedChildren="正常"-->
+<!--                 nzUnCheckedChildren="请假" (ngModelChange)="onChangeState(user.id, user.status)"></nz-switch>-->
+    </td>
     <td bind-innerHTML="context?.random | trueOrFalse"></td>
     <td><strong>{{ context?.rank }}</strong></td>
     <td>
       <span *ngIf="context?.user?.id === user?.id">
-        <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
+        <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}?{{context.user.id}}"><i class="bi bi-pencil-square"></i></a>
       </span>
       <span *appAnyAuthority="['role_admin', 'role_old_user']">
-        <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
+        <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}?{{context.user.id}}"><i class="bi bi-pencil-square"></i></a>
       </span>
     </td>
   </tr>

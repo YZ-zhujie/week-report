@@ -213,12 +213,20 @@ export class UserApi implements MockApiInterface {
       {
         url: '/user/usernameExist',
         method: 'GET',
-        result: false,
+        result: (urlMatcher: any, options: RequestOptions): boolean => {
+          const param = options.params as HttpParams;
+          const username = param.get('username');
+          return username === '0304210123';
+        },
       },
       {
         url: '/user/contactPhoneExist',
         method: 'GET',
-        result: false,
+        result: (urlMatcher: any, options: RequestOptions): boolean => {
+          const param = options.params as HttpParams;
+          const contactPhone = param.get('contactPhone');
+          return contactPhone === '18184455760';
+        },
       }
     ];
   }
