@@ -195,7 +195,7 @@ export class UserService extends Store<UserStatus> {
   changeState(id: number): Observable<boolean> {
     Assert.isNumber(id, 'id类型不正确');
 
-    return  this.httpClient.put<boolean>(`/user/changeStatus/${id}`, {}).pipe(tap(v => {
+    return this.httpClient.put<boolean>(`/user/changeStatus/${id}`, {}).pipe(tap(v => {
       const state = this.getState();
        state.pageData.content.forEach((value => {
         if (value.id === id) {
@@ -269,7 +269,6 @@ export class UserService extends Store<UserStatus> {
 
   existsByUsername(username: string): Observable<boolean> {
     Assert.isString(username, 'username类型不正确');
-    console.log('aaa')
     return this.httpClient.get<boolean>("/user/usernameExist", {params: {username}})
   }
 

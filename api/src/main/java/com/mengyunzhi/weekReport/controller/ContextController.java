@@ -23,4 +23,9 @@ public class ContextController {
     public Context getById(@PathVariable Long id) {
         return this.contextService.getById(id);
     }
+
+    @PutMapping("changeAttendState/{id}")
+    public boolean changeAttendState(@PathVariable Long id) {
+        return this.contextService.changeAttendState(id);
+    }
 }
