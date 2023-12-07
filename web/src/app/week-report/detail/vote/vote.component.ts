@@ -73,6 +73,7 @@ export class VoteComponent implements OnInit {
   onSubmit() {
     //过滤出用户的id
     const userIds = [];
+
     for (let i = 0; i < this.users.length; i++) {
       userIds[i] = this.form.get(`${i + 1}`)?.value?.id;
     }
@@ -90,7 +91,7 @@ export class VoteComponent implements OnInit {
               this.onClose();
             }, '投票成功');
           }
-          
+
         },
         error: () => {
           this.commonService.error(() => {

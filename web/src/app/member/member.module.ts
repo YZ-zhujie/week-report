@@ -15,6 +15,7 @@ import {NzSelectModule} from "ng-zorro-antd/select";
 import {MatTooltipModule} from "@angular/material/tooltip";
 import {PersonalModule} from "../personal/personal.module";
 import {YzUploaderModule} from "../../common/component/yz-uploader/yz-uploader.module";
+import { MemberSelectMultipleComponent } from './member-select-multiple/member-select-multiple.component';
 
 /**
  * 成员模块
@@ -24,11 +25,13 @@ import {YzUploaderModule} from "../../common/component/yz-uploader/yz-uploader.m
     IndexComponent,
     AddComponent,
     EditComponent,
-    MemberSelectComponent
+    MemberSelectComponent,
+    MemberSelectMultipleComponent
   ],
-  exports: [
-    MemberSelectComponent
-  ],
+    exports: [
+        MemberSelectComponent,
+        MemberSelectMultipleComponent
+    ],
   imports: [
     CommonModule,
     MemberRoutingModule,

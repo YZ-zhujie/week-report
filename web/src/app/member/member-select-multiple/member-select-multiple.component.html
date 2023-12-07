@@ -1,0 +1,5 @@
+<nz-select nzSize="large" nzShowSearch nzAllowClear nzPlaceHolder="请选择成员" [compareWith]="compareFn" nzMode="multiple" [formControl]="membersSelect" (nzOnSearch)="onSearch($event)">
+  <nz-option nzCustomContent *ngFor="let member of members" [nzLabel]="member.name" [nzValue]="member">
+    {{member?.name}}
+  </nz-option>
+</nz-select>

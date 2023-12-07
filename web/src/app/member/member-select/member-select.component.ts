@@ -15,30 +15,19 @@ import {Assert} from "@yunzhi/utils";
     provide: NG_VALUE_ACCESSOR, multi: true, useExisting: forwardRef(() => MemberSelectComponent)
   }]
 })
-export class MemberSelectComponent  implements OnInit, ControlValueAccessor{
+export class MemberSelectComponent implements OnInit, ControlValueAccessor {
   @Input()
   members: User[] = [];
 
-  // @Output() userSelected = new EventEmitter();
 
   memberSelect = new FormControl<User>(null);
-  searchOnChange = new BehaviorSubject<string>('');
-
-  constructor(private userService: UserService) {
-  }
 
   ngOnInit(): void {
-    this.userService.getAll().subscribe(data => {
-      Assert.isNotNullOrUndefined(data);
-      
-      this.members = data as User[];
-    })
   }
 
   registerOnChange(fn: (user: User) => void): void {
     this.memberSelect.valueChanges.subscribe((data => {
       fn(data);
-      // this.userSelected.emit(data.id.toString());
     }));
   }
 
@@ -49,12 +38,7 @@ export class MemberSelectComponent  implements OnInit, ControlValueAccessor{
     if (user === null) {
       return;
     }
-
     this.memberSelect.setValue(user);
-  }
-
-  onSearch(name: string): void {
-    this.searchOnChange.next(name);
   }
 
   compareFn(t1: { id: number }, t2: { id: number }): boolean {
