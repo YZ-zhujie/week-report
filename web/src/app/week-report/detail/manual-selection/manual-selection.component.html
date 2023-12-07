@@ -8,7 +8,7 @@
   <div class="form-group row">
     <label class="col-4 text-right col-form-label"><code>*</code>选择成员：</label>
     <div class="col-sm-4 ">
-      <app-member-select formControlName="members"></app-member-select>
+      <app-member-select-multiple *ngIf="users" [members]="users" formControlName="members"></app-member-select-multiple>
     </div>
   </div>
   <div class="form-group row ">

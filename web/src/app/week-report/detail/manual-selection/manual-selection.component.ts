@@ -13,16 +13,17 @@ import {Assert} from "@yunzhi/utils";
   templateUrl: './manual-selection.component.html',
   styleUrls: ['./manual-selection.component.css']
 })
-export class ManualSelectionComponent extends BaseComponent implements OnInit{
+export class ManualSelectionComponent extends BaseComponent implements OnInit {
 
   weekReportId: number;
+  users: User[];
 
   formGroup = new FormGroup({
     members: new FormControl<User[]>(null)
   });
+
   constructor(private router: Router,
               private route: ActivatedRoute,
-              private userService: UserService,
               private commonService: CommonService,
               private weekReportService: WeekReportService) {
     super();
@@ -32,6 +33,12 @@ export class ManualSelectionComponent extends BaseComponent implements OnInit{
     const parentRoute = this.route.parent; // 获取父级路由
     parentRoute?.params.subscribe(params => {
       this.weekReportId = params['id']; // 获取父级路由中的 id 参数
+    });
+
+    this.weekReportService.select(WeekReportService.getContextById).subscribe(v => {
+      if (v) {
+        this.users = v.map(value => value.user);
+      }
     });
   }
 
