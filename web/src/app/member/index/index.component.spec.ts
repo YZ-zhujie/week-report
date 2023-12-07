@@ -8,6 +8,7 @@ import {ReactiveFormsModule} from "@angular/forms";
 import {PipeModule} from "../../../share/pipe/pipe.module";
 import {NzSwitchModule} from "ng-zorro-antd/switch";
 import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
+import {YzUploaderModule} from "../../../common/component/yz-uploader/yz-uploader.module";
 
 describe('member->IndexComponent', () => {
   let component: IndexComponent;
@@ -24,7 +25,8 @@ describe('member->IndexComponent', () => {
         ReactiveFormsModule,
         PipeModule,
         NzSwitchModule,
-        BrowserAnimationsModule
+        BrowserAnimationsModule,
+        YzUploaderModule,
       ]
     })
     .compileComponents();

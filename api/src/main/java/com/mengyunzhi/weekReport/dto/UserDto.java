@@ -33,4 +33,16 @@ public class UserDto {
         private String oldPassword;
         private String newPassword;
     }
+
+    @Data
+    public static class BatchRequest {
+        @NotBlank(message = "name must not be Blank")
+        private String name;
+
+        @NotBlank(message = "username must not be Blank")
+        private String username;
+
+        @NotBlank(message = "contactPhone must not be Blank")
+        private String contactPhone;
+    }
 }

@@ -16,8 +16,11 @@ import org.springframework.web.bind.annotation.*;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.validation.Valid;
 import java.security.Principal;
 import java.util.Optional;
+
+import java.util.*;
 
 @RestController
 @RequestMapping("user")
@@ -116,6 +119,11 @@ public class UserController {
     @GetMapping("contactPhoneExist")
     public boolean contactPhoneExist(@RequestParam String contactPhone) {
         return this.userService.contactPhoneExist(contactPhone);
+    }
+
+    @PostMapping("batchSave")
+    public void batchSave(@Valid @RequestBody List<UserDto.BatchRequest> request) {
+        this.userService.saveAll(request);
     }
 
     interface PageJsonView {

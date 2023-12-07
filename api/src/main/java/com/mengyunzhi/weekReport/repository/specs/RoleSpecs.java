@@ -9,4 +9,9 @@ public class RoleSpecs {
         return (root, criteriaQuery, criteriaBuilder) ->
                 criteriaBuilder.notEqual(root.get("name"), Role.ROLE_ADMIN);
     }
+
+    static public Specification<Role> equalUser() {
+        return (root, criteriaQuery, criteriaBuilder) ->
+                criteriaBuilder.equal(root.get("name"), Role.ROLE_USER);
+    }
 }

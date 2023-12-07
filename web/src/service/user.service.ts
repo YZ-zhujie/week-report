@@ -1,14 +1,17 @@
 import {Injectable} from '@angular/core';
-import {HttpClient, HttpHeaders, HttpParams} from "@angular/common/http";
+import {HttpClient, HttpEvent, HttpHeaders, HttpParams} from "@angular/common/http";
 import {Router} from "@angular/router";
-import {map, Observable, ReplaySubject, tap} from "rxjs";
+import {from, map, Observable, ReplaySubject, tap} from "rxjs";
 import {User} from "../entity/user";
 import {Action, Store} from "@tethys/store";
 import {Page} from "@yunzhi/ng-common";
 import {Assert} from '@yunzhi/utils';
 import {Role} from "../entity/role";
 import * as _ from "lodash";
+import {CommonService} from "./common-service";
+import {Row, Worksheet} from 'exceljs';
 
+const ExcelJS = require('exceljs');
 
 /**
  * 用户管理存储状态
@@ -37,7 +40,8 @@ export class UserService extends Store<UserStatus> {
   }
 
   constructor(private httpClient: HttpClient,
-              private router: Router) {
+              private router: Router,
+              private commonService: CommonService) {
     super({
       pageData: new Page<User>(),
       httpParams: {page: 0, size: 0, name: ''}
@@ -267,5 +271,45 @@ export class UserService extends Store<UserStatus> {
     Assert.isString(username, 'username类型不正确');
     console.log('aaa')
     return this.httpClient.get<boolean>("/user/usernameExist", {params: {username}})
+  }
+
+  import(file: File): Observable<HttpEvent<object>> {
+    return new Observable<HttpEvent<object>>(subscriber => {
+      const workbook = new ExcelJS.Workbook();
+      file.arrayBuffer().then((fileBuffer: ArrayBuffer) => {
+        from(workbook.xlsx.load(fileBuffer)).subscribe({
+          next: () => {
+            if (workbook.worksheets.length === 0) {
+              this.commonService.error(() => {
+                subscriber.error();
+              }, '上传的EXCEL未检测到工作薄', '校验错误');
+            }
+            const worksheet = workbook.getWorksheet() as Worksheet;
+            const users = [] as User[];
+            let index = 2;
+            let nameIndex = index++;
+            let usernameIndex = index++;
+            let contactPhoneIndex = index++;
+
+            worksheet.eachRow((row: Row, index: number ) => {
+              if (Number.isNaN(Number.parseInt(row.getCell(1).text))) {
+                return ;
+              } else {
+                const user = {
+                  name: row.getCell(nameIndex).text,
+                  contactPhone: row.getCell(contactPhoneIndex).text,
+                  username: row.getCell(usernameIndex).text,
+                } as User;
+                users.push(user);
+              }
+            });
+            this.httpClient.post(`/user/batchSave`, users.filter(v => !!v.name), {reportProgress: true, observe: 'events'}).subscribe({
+              next: value => subscriber.next(value),
+              complete: () => subscriber.complete()
+            })
+          }
+        })
+      })
+    })
   }
 }
