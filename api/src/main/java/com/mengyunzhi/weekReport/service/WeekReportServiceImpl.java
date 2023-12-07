@@ -341,23 +341,15 @@ public class WeekReportServiceImpl implements WeekReportService {
             }
             System.out.println("size: " + size);
             System.out.println("allRanks:  " + allRanks.size());
-            for (int z = 0; z < size; z++) {
-                Rank rank1 = allRanks.get(z);
-                for (Detail detail1 : rank1.getDetail()) {
-                    for (int i = 0; i < contexts.size(); i++) {
-                        if (detail1.getUser().getId().equals(ids[i][0])) {
-                            ids[i][1] += detail1.getRank();
-                            break;
-                        }
-                    }
-                }
-            }
+
 
             for (int z = 0; z < size; z++) {
                 Rank rank1 = allRanks.get(z);
                 for (Detail detail1 : rank1.getDetail()) {
                     for (int i = 0; i < contexts.size(); i++) {
-                        if (detail1.getUser().getId().equals(ids[i][0])) {
+                        if (detail1.getUser().getId() == ids[i][0]) {
+                            System.out.println("判断有相等了，ids的第一例是"+ids[i][0]+ "detail1的id是：" + detail1.getUser().getId());
+                            System.out.println("判断有相等了，ids的第二例是"+ids[i][1]+ "detail1的排名是：" + detail1.getRank());
                             ids[i][1] += detail1.getRank();
                             break;
                         }

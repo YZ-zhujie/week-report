@@ -24,7 +24,6 @@ export class MemberSelectMultipleComponent  implements OnInit, ControlValueAcces
   }
 
   ngOnInit(): void {
-    console.log(this.members, '进来类');
   }
 
   registerOnChange(fn: (users: User[]) => void): void {
