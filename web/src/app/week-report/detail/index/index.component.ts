@@ -7,6 +7,7 @@ import {Context} from "../../../../entity/context";
 import {User} from "../../../../entity/user";
 import {UserService} from "../../../../service/user.service";
 import {CommonService} from "../../../../service/common-service";
+import {ContextService} from "../../../../service/context-service";
 
 /**
  * 内容index组件
@@ -17,7 +18,7 @@ import {CommonService} from "../../../../service/common-service";
   styleUrls: ['./index.component.css']
 })
 export class IndexComponent extends BaseComponent implements OnInit {
-  user: User;
+  currentUser: User;
   contexts: Context[];
   weekReportId: number;
 
@@ -25,17 +26,20 @@ export class IndexComponent extends BaseComponent implements OnInit {
               private router: Router,
               private weekReportService: WeekReportService,
               private userService: UserService,
-              private commonService: CommonService) {
+              private commonService: CommonService,
+              private contextService: ContextService) {
     super();
   }
 
   ngOnInit(): void {
+    // 获取当前登录用户
     this.userService.getCurrentLoginUser$().subscribe(user => {
       if(user) {
-        this.user = user as User
+        this.currentUser = user as User
       }
     });
 
+    // 获取周汇报Id, 根据id获取汇报内容
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
       .subscribe(id => {
         this.weekReportId = id;
@@ -51,6 +55,10 @@ export class IndexComponent extends BaseComponent implements OnInit {
       });
   }
 
+  /**
+   * 生成周排名
+   * @constructor
+   */
   OgCreateRanking() {
     // 获取周汇报id
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
@@ -82,16 +90,18 @@ export class IndexComponent extends BaseComponent implements OnInit {
   /*
   * 请假开关
   * */
-  // onChangeState(id: number, status: boolean) {
-  //   const description =  status ? '冻结' : '解冻';
-  //
-  //   this.userService.changeState(id).subscribe((value) => {
-  //     this.commonService.success(() => {
-  //     }, description + '成功');
-  //   }, error => {
-  //     this.commonService.error(() => {
-  //     }, description + '失败' + error);
-  //   });
-  // }
+  onChangeState(contextId: number, attend: boolean) {
+    const description =  attend ? '请假' : '取消请假';
+
+    this.contextService.changeAttendState(contextId, attend)
+      .subscribe((value) => {
+      this.commonService.success(() => {
+      }, description + '成功');
+    }, error => {
+      this.commonService.error(() => {
+      }, description + '失败' + error);
+    });
+
+  }
 
 }

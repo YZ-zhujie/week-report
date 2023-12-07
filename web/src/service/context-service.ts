@@ -63,4 +63,20 @@ export class ContextService extends Store<ContextStatus>{
       this.next(state);
     }));
   }
+
+  @Action()
+  changeAttendState(id: number, attent: boolean): Observable<boolean>{
+    Assert.isNumber(id, 'id类型不正确');
+
+    return  this.httpClient.put<boolean>(`/context/changeAttendState/${id}`, {}).pipe(tap(v => {
+      this.getById(id).subscribe(data => {
+        Assert.isNotNullOrUndefined(data);
+
+        const state = this.getState();
+        data.attend = v;
+        this.next(state);
+      })
+    }));
+  }
+
 }
