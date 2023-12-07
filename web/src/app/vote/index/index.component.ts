@@ -5,13 +5,10 @@ import {User} from "../../../entity/user";
 import {environment} from "../../../environments/environment";
 import {FormControl, FormGroup} from "@angular/forms";
 import {VoteService} from "../../../service/vote-service";
-import {CommonService} from "../../../service/common-service";
 import {UserService} from "../../../service/user.service";
-import {takeUntil} from "rxjs";
+import {filter, takeUntil} from "rxjs";
 import {Vote} from "../../../entity/vote";
-import {WeekReportService} from "../../../service/week-report.service";
 import {Assert} from "@yunzhi/utils";
-import {unwrapFirst} from "codelyzer/util/function";
 
 
 /**
@@ -24,17 +21,17 @@ import {unwrapFirst} from "codelyzer/util/function";
 })
 export class IndexComponent extends BaseComponent implements OnInit {
   pageData: Page<Vote> = new Page<Vote>();
+  currentUser: User;
+
   param = {
     page: 0, size: environment.size, name: ''
   };
-  currentUser: User;
+
   formGroup = new FormGroup({
     name: new FormControl<string>('')
   });
 
   constructor(private voteService: VoteService,
-              private commonService: CommonService,
-              private weekReportService: WeekReportService,
               private userService: UserService) {
     super();
   }
@@ -46,10 +43,31 @@ export class IndexComponent extends BaseComponent implements OnInit {
       this.fetchVote();
     });
 
-    this.voteService.select(VoteService.pageData).pipe(takeUntil(this.ngOnDestroy$))
-      .subscribe(data => {
-        this.pageData = data;
-      });
+    this.initData();
+  }
+
+  /**
+   * 根据页数进行查询
+   */
+  onChangePage(page: number): void {
+    this.param.page = page;
+    this.fetchVote();
+  }
+
+  /**
+   * 根据大小进行查询
+   */
+  onChangeSize(size: number): void {
+    this.param.size = size;
+    this.fetchVote();
+  }
+
+  /**
+   * 根据名字进行查询
+   */
+  onQuery(): void {
+    this.param.name = this.formGroup.get('name').value;
+    this.fetchVote();
   }
 
   /**
@@ -60,34 +78,15 @@ export class IndexComponent extends BaseComponent implements OnInit {
   }
 
   /**
-   * 根据页数进行查询
+   * 获取当前登陆用户的数据
    */
-  onChangePage(page: number): void {
-    this.param.page = page;
-    this.selectUserVoteEelsAdmin();
-  }
-
-  /**
-   * 根据大小进行查询
-   */
-  onChangeSize(size: number): void {
-    this.param.size = size;
-    this.selectUserVoteEelsAdmin();
-  }
-
-  /**
-   * 根据名字进行查询
-   */
-  onQuery(): void {
-    this.param.name = this.formGroup.get('name').value;
-    this.selectUserVoteEelsAdmin();
-  }
-
   reloadCurrentUserVote() {
     this.voteService.getVoteById(this.currentUser?.id, this.param);
   }
 
-  // 当前登录用户若是管理员或老用户则显示所有的投票记录 否则根据用户id请求用户自己的投票记录
+  /**
+   * 当前登录用户若是管理员或老用户则显示所有的投票记录 否则根据用户id请求用户自己的投票记录
+   */
   fetchVote() {
     if (this.currentUser.role.name === 'role_admin' || this.currentUser.role.name === 'role_old_user') {
       this.reload();
@@ -96,11 +95,13 @@ export class IndexComponent extends BaseComponent implements OnInit {
     }
   }
 
-  selectUserVoteEelsAdmin() {
-    if (this.currentUser?.role?.name === 'role_user') {
-      this.fetchVote();
-    } else {
-      this.reload();
-    }
+  /**
+   * 状态管理中订阅数据
+   */
+  initData() {
+    this.voteService.select(VoteService.pageData).pipe(filter(v => !!v), takeUntil(this.ngOnDestroy$))
+      .subscribe(data => {
+        this.pageData = data;
+      });
   }
 }
