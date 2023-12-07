@@ -51,7 +51,6 @@ export class IndexComponent extends BaseComponent implements OnInit{
       } else {
         this.voteService.getVoteById(user.id, this.param).subscribe(data => {
           this.pageData.content = data;
-          console.log('11', this.pageData.content)
         })
       }
     })
