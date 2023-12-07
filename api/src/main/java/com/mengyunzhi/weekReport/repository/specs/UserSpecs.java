@@ -30,4 +30,8 @@ public class UserSpecs {
         return (root, criteriaQuery, criteriaBuilder) -> criteriaBuilder.equal(root.get("deleted"), false);
     }
 
+    static public Specification<User> statusIsTrue() {
+        return (root, criteriaQuery, criteriaBuilder) -> criteriaBuilder.equal(root.get("status"), true);
+    }
+
 }

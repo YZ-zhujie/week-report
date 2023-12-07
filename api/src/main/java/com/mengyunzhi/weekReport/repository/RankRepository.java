@@ -9,4 +9,7 @@ import java.util.List;
 
 public interface RankRepository extends PagingAndSortingRepository<Rank, Long>, JpaRepository<Rank, Long> {
  List<Rank> findByWeekReportId(Long weekReportId);
+
+
+ List<Rank> findTop3ByOrderByIdDesc();
 }

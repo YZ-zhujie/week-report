@@ -301,12 +301,11 @@ public class WeekReportServiceImpl implements WeekReportService {
         List<Context> contexts = weekReport.getContents();
 
         // 创建一个 Sort 对象，表示按照 ID 降序排列
-        Sort sort = Sort.by(Sort.Direction.DESC, "id");
-        List<Rank> allRanks = this.rankRepository.findAll(sort);
+        List<Rank> allRanks = this.rankRepository.findTop3ByOrderByIdDesc();
         int size = allRanks.size();
-        if (size > 3) {
-            allRanks = allRanks.subList(size - 3, size);
-        }
+//        if (size > 3) {
+//            allRanks = allRanks.subList(0, 3);
+//        }
 
         Rank rank = new Rank();
         List<Detail> details = new ArrayList<Detail>();
@@ -345,17 +344,23 @@ public class WeekReportServiceImpl implements WeekReportService {
 
             for (int z = 0; z < size; z++) {
                 Rank rank1 = allRanks.get(z);
-                for (Detail detail1 : rank1.getDetail()) {
-                    for (int i = 0; i < contexts.size(); i++) {
-                        if (detail1.getUser().getId() == ids[i][0]) {
-                            System.out.println("判断有相等了，ids的第一例是"+ids[i][0]+ "detail1的id是：" + detail1.getUser().getId());
-                            System.out.println("判断有相等了，ids的第二例是"+ids[i][1]+ "detail1的排名是：" + detail1.getRank());
-                            ids[i][1] += detail1.getRank();
+                for (int i = 0; i < contexts.size(); i++) {// 本周的排名
+                    int x = 0;//用来确定本周的人 有没有在上次出现；
+                    for (int j = 0 ; j < rank1.getDetail().size() ; j++, x=j) {//上周的总排名
+
+                        if (rank1.getDetail().get(j).getUser().getId().equals(ids[i][0])) {
+                            System.out.println("判断有相等了，ids的第一例是" + ids[i][0] + "detail1的id是：" + rank1.getDetail().get(j).getUser().getId());
+                            System.out.println("判断有相等了，ids的第二例是" + ids[i][1] + "detail1的排名是：" + rank1.getDetail().get(j).getRank());
+                            ids[i][1] += rank1.getDetail().get(j).getRank();
                             break;
                         }
                     }
+                    if (x == rank1.getDetail().size() && z == 0) {
+                        ids[i][1] = ids[i][1] * (size+1);
+                    }
                 }
             }
+
             System.out.println("----排除前-----");
             for (int i = 0; i < contexts.size(); i++) {
                 for (int j = 0; j <= 2; j++) {
