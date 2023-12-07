@@ -7,6 +7,7 @@ import {ReactiveFormsModule} from "@angular/forms";
 import {YzPageModule, YzSizeModule} from "@yunzhi/ng-common";
 import {NzSwitchModule} from "ng-zorro-antd/switch";
 import {PipeModule} from "../../share/pipe/pipe.module";
+import {AuthorityModule} from "../../common/authority/authority.module";
 
 /**
  * 投票记录的模块
@@ -15,14 +16,15 @@ import {PipeModule} from "../../share/pipe/pipe.module";
   declarations: [
     IndexComponent
   ],
-  imports: [
-    CommonModule,
-    VoteRoutingModule,
-    ReactiveFormsModule,
-    YzSizeModule,
-    NzSwitchModule,
-    PipeModule,
-    YzPageModule
-  ]
+    imports: [
+        CommonModule,
+        VoteRoutingModule,
+        ReactiveFormsModule,
+        YzSizeModule,
+        NzSwitchModule,
+        PipeModule,
+        YzPageModule,
+        AuthorityModule
+    ]
 })
 export class VoteModule { }

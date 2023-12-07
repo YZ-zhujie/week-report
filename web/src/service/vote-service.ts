@@ -58,14 +58,21 @@ export class VoteService extends Store<VoteStatus>{
   * 根据id获取用户的投票记录
   * */
   @Action()
-  getVoteById(id: number, param: { page: number; size: number; name?: string }): Observable<Vote[]>{
+  getVoteById(id: number, param: { page: number; size: number; name?: string }): Observable<Page<Vote>>{
     Assert.isNumber(id, 'id 类型不正确');
     Assert.isNumber(param.size, 'size 类型不正确');
     Assert.isNumber(param.page, 'page 类型不正确');
 
     const state = this.getState();
     state.httpParams = param;
-    return this.httpClient.get<Vote[]>(`/vote/getVoteById/${id}`, {params: param});
+    return this.httpClient.get<Page<Vote>>(`/vote/getVoteById/${id}`, {params: param}) .pipe(tap(data => {
+      // 进行断言，数据不能为空
+      Assert.isNotNullOrUndefined(data, '数据不能为空');
+
+      state.pageData = data as Page<Vote>;
+      // 更新最新数据
+      this.next(state);
+    }));
   }
 
 }
