@@ -88,7 +88,7 @@ export class IndexComponent extends BaseComponent implements OnInit {
    * 当前登录用户若是管理员或老用户则显示所有的投票记录 否则根据用户id请求用户自己的投票记录
    */
   fetchVote() {
-    if (this.currentUser.role.name === 'role_admin' || this.currentUser.role.name === 'role_old_user') {
+    if (this.currentUser?.role?.name === 'role_admin' || this.currentUser?.role?.name === 'role_old_user') {
       this.reload();
     } else {
       this.reloadCurrentUserVote();
