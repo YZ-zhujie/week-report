@@ -48,8 +48,8 @@ export class EditComponent extends BaseComponent implements OnInit {
   initFromGroup(): void {
      this.formGroup = new FormGroup({
       name: new FormControl<string>('', Validators.required),
-      username: new FormControl<string>('', [Validators.required, this.commonValidator.username], [this.commonValidator.userUniqueUsername()]),
-      contactPhone: new FormControl<string>('', [Validators.required, this.commonValidator.phone], this.commonValidator.userUniqueContactPhone()),
+      username: new FormControl<string>('', [Validators.required, this.commonValidator.username]),
+      contactPhone: new FormControl<string>('', [Validators.required, this.commonValidator.phone]),
       role: new FormControl<Role>(null, Validators.required),
     });
   }
@@ -89,6 +89,9 @@ export class EditComponent extends BaseComponent implements OnInit {
     this.formGroup.get(this.key.username).setValue(this.user.username);
     this.formGroup.get(this.key.role).setValue(this.user.role);
     this.formGroup.get(this.key.contactPhone).setValue(this.user.contactPhone);
+
+    this.formGroup.get(this.key.username).addAsyncValidators(this.commonValidator.userUniqueUsername(this.user.username));
+    this.formGroup.get(this.key.contactPhone).addAsyncValidators(this.commonValidator.userUniqueContactPhone(this.user.contactPhone));
   }
 
 }

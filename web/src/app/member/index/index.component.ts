@@ -136,6 +136,7 @@ export class IndexComponent extends BaseComponent implements OnInit {
   onImported(): void {
     this.showImportComponent = false;
     this.commonService.success(() => {
+      this.userService.pageDataAction(this.param);
     }, '', '上传成功');
   }
 

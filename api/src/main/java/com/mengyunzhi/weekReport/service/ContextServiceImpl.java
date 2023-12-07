@@ -21,7 +21,6 @@ public class ContextServiceImpl implements ContextService {
         context.setFinishStatus(update.getFinishStatus());
         context.setLastStudyPlan(update.getLastStudyPlan());
         context.setNextStudyPlan(update.getNextStudyPlan());
-        context.setAttend(update.getAttend());
         return this.contextRepository.save(context);
     }
 
