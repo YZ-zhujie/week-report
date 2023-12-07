@@ -42,8 +42,12 @@ export class EditComponent extends BaseComponent implements OnInit {
               private userService: UserService) {
     super()
   }
+  
+  
 
   ngOnInit(): void {
+   
+    
     this.userService.getCurrentLoginUser$().subscribe((user) => {
       this.user1 = user;
     })
@@ -54,23 +58,27 @@ export class EditComponent extends BaseComponent implements OnInit {
       this.contextService.getById(this.id).subscribe(data => {
         Assert.isNotNullOrUndefined(data, '返回的数据不能为空');
         this.context = data as Context;
+        this.showView();
       });
     });
     this.initFormGroup();
     this.initDetail();
   }
-
+  
+  showView(): void {
+    if (this.user1?.role?.name === 'role_user' && this.context.user.id !== this.user1.id) {
+      this.commonService.error(() => {
+        this.router.navigate(['../../'], {relativeTo: this.route})
+      }, '无权限更改他人信息');
+      this.ngOnDestroy$.complete();
+    }
+  }
+  
   onClose() {
     this.router.navigate(['../../'], {relativeTo: this.route});
   }
 
   onSubmit() {
-    if (this.context.user.id !== this.user1.id) {
-      this.commonService.error(() => {
-        this.router.navigate(['../../'], {relativeTo: this.route})
-      }, '无权限更改他人信息');
-      return ;
-    }
     const context = this.formGroup.value;
     const weekReportId = this.weekReportId;
     this.contextService.updateAction(this.id, { ...context, weekReportId}).subscribe({
