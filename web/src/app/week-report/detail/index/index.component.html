@@ -37,10 +37,10 @@
     <td>{{ context?.lastRank }}</td>
     <td>{{ context?.lastStudyPlan }}</td>
     <td>
-      <span *ngIf="context?.user?.id === user?.id">
+      <span *ngIf="context?.user?.id === currentUser?.id">
         {{ context?.finishStatus }}
       </span>
-      <span *ngIf="context?.user?.id !== user?.id">
+      <span *ngIf="context?.user?.id !== currentUser?.id">
         *
       </span>
       <span *appAnyAuthority="['role_admin', 'role_old_user']">
@@ -49,13 +49,13 @@
     </td>
     <td>{{ context?.nextStudyPlan }}</td>
     <td>
-      <nz-switch nzSize="small" dir="ltr" [ngModel]="context?.attend" nzCheckedChildren="正常"
+      <nz-switch nzSize="small" dir="ltr" [nzDisabled]="this.currentUser.role.name === 'role_user'"  [ngModel]="context?.attend" nzCheckedChildren="正常"
                  nzUnCheckedChildren="请假" (ngModelChange)="onChangeState(context?.id, context?.attend)"></nz-switch>
     </td>
     <td bind-innerHTML="context?.random | trueOrFalse"></td>
     <td><strong>{{ context?.rank }}</strong></td>
     <td>
-      <span *ngIf="context?.user?.id === user?.id">
+      <span *ngIf="context?.user?.id === currentUser?.id">
         <a class="text-primary mr-3" matTooltip="编辑" routerLink="edit/{{ context.id }}"><i class="bi bi-pencil-square"></i></a>
       </span>
       <span *appAnyAuthority="['role_admin', 'role_old_user']">

@@ -18,7 +18,7 @@ import {ContextService} from "../../../../service/context-service";
   styleUrls: ['./index.component.css']
 })
 export class IndexComponent extends BaseComponent implements OnInit {
-  user: User;
+  currentUser: User;
   contexts: Context[];
   weekReportId: number;
 
@@ -32,12 +32,14 @@ export class IndexComponent extends BaseComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    // 获取当前登录用户
     this.userService.getCurrentLoginUser$().subscribe(user => {
       if(user) {
-        this.user = user as User
+        this.currentUser = user as User
       }
     });
 
+    // 获取周汇报Id, 根据id获取汇报内容
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
       .subscribe(id => {
         this.weekReportId = id;
@@ -53,6 +55,10 @@ export class IndexComponent extends BaseComponent implements OnInit {
       });
   }
 
+  /**
+   * 生成周排名
+   * @constructor
+   */
   OgCreateRanking() {
     // 获取周汇报id
     this.route.params.pipe(filter(v => !!v['id']), map(v => +v['id']))
@@ -87,13 +93,15 @@ export class IndexComponent extends BaseComponent implements OnInit {
   onChangeState(contextId: number, attend: boolean) {
     const description =  attend ? '请假' : '取消请假';
 
-    this.contextService.changeAttendState(contextId, attend).subscribe((value) => {
+    this.contextService.changeAttendState(contextId, attend)
+      .subscribe((value) => {
       this.commonService.success(() => {
       }, description + '成功');
     }, error => {
       this.commonService.error(() => {
       }, description + '失败' + error);
     });
+
   }
 
 }
