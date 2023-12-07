@@ -1,7 +1,7 @@
 import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from "../../../../share/component/base-component";
 import {ActivatedRoute, Router} from "@angular/router";
-import {filter, map, skip, takeUntil} from "rxjs";
+import {filter, map, skip, takeUntil, tap} from "rxjs";
 import {ContextService} from "../../../../service/context-service";
 import {Assert, randomString} from "@yunzhi/utils";
 import {Context} from "../../../../entity/context";
@@ -9,6 +9,8 @@ import {FormControl, FormGroup, Validators} from "@angular/forms";
 import * as _ from "lodash";
 import {CommonService} from "../../../../service/common-service";
 import {WeekReportService} from "../../../../service/week-report.service";
+import {UserService} from "../../../../service/user.service";
+import {User} from "../../../../entity/user";
 
 /**
  * 编辑汇报内容组件
@@ -23,7 +25,7 @@ export class EditComponent extends BaseComponent implements OnInit {
   formGroup: FormGroup;
   id: number;
   weekReportId: number;
-
+  user1: User;
 
   key = {
     lastStudyPlan: 'lastStudyPlan',
@@ -36,13 +38,17 @@ export class EditComponent extends BaseComponent implements OnInit {
               private route: ActivatedRoute,
               private contextService: ContextService,
               private weekReportService: WeekReportService,
-              private commonService: CommonService) {
+              private commonService: CommonService,
+              private userService: UserService) {
     super()
   }
 
   ngOnInit(): void {
+    this.userService.getCurrentLoginUser$().subscribe((user) => {
+      this.user1 = user;
+    })
+    
     this.getParentRoute();
-
     this.route.params.subscribe(params => {
       this.id = params['contextId'];
       this.contextService.getById(this.id).subscribe(data => {
@@ -59,6 +65,12 @@ export class EditComponent extends BaseComponent implements OnInit {
   }
 
   onSubmit() {
+    if (this.context.user.id !== this.user1.id) {
+      this.commonService.error(() => {
+        this.router.navigate(['../../'], {relativeTo: this.route})
+      }, '无权限更改他人信息');
+      return ;
+    }
     const context = this.formGroup.value;
     const weekReportId = this.weekReportId;
     this.contextService.updateAction(this.id, { ...context, weekReportId}).subscribe({
