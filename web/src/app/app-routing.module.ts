@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import {LayoutComponent} from "./part/layout/layout.component";
+import {RouteGuard} from "./auth/route-guard/route-guard";
 
 const routes: Routes = [
   {
@@ -34,11 +35,13 @@ const routes: Routes = [
       },
       {
         path: 'member',
-        loadChildren: () => import('./member/member.module').then(m => m.MemberModule)
+        canActivate: [RouteGuard],
+        loadChildren: () => import('./member/member.module').then(m => m.MemberModule),
       },
       {
         path: 'vote',
-        loadChildren: () => import('./vote/vote.module').then(m => m.VoteModule)
+        loadChildren: () => import('./vote/vote.module').then(m => m.VoteModule),
+        canActivate: [RouteGuard]
       },
       {
         path: 'overallRank',
