@@ -89,7 +89,7 @@ export class IndexComponent extends BaseComponent implements OnInit {
         this.contextService.changeAttendState(contextId)
             .subscribe((value) => {
                 this.commonService.success(() => {
-                    this.weekReportService.getById(this.weekReportId);
+                    this.weekReportService.getContextById(this.weekReportId);
                 }, description + '成功');
             }, error => {
                 this.commonService.error(() => {
