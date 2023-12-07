@@ -93,7 +93,7 @@ export class IndexComponent extends BaseComponent implements OnInit {
   onChangeState(contextId: number, attend: boolean) {
     const description =  attend ? '请假' : '取消请假';
 
-    this.contextService.changeAttendState(contextId, attend)
+    this.contextService.changeAttendState(contextId)
       .subscribe((value) => {
       this.commonService.success(() => {
       }, description + '成功');

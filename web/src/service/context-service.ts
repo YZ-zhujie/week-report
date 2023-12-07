@@ -32,6 +32,7 @@ export class ContextService extends Store<ContextStatus>{
   static getById(state: ContextStatus ): Context {
     return state.getById;
   }
+
   @Action()
   getById(id: number): Observable<Context>{
     Assert.isNumber(id, 'id 类型不正确');
@@ -65,7 +66,7 @@ export class ContextService extends Store<ContextStatus>{
   }
 
   @Action()
-  changeAttendState(id: number, attent: boolean): Observable<boolean>{
+  changeAttendState(id: number): Observable<boolean>{
     Assert.isNumber(id, 'id类型不正确');
 
     return  this.httpClient.put<boolean>(`/context/changeAttendState/${id}`, {}).pipe(tap(v => {
@@ -78,5 +79,4 @@ export class ContextService extends Store<ContextStatus>{
       })
     }));
   }
-
 }

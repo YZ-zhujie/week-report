@@ -29,4 +29,18 @@ public class ContextServiceImpl implements ContextService {
     public Context getById(Long id) {
         return this.contextRepository.findById(id).orElseThrow(EntityNotFoundException::new);
     }
+
+    /**
+     * 请假状态
+     *
+     *  @param id
+     * return true为正常考勤， false为请假
+     */
+    @Override
+    public boolean changeAttendState(Long id) {
+        Context context = this.getById(id);
+        Boolean attend = context.getAttend();
+        context.setAttend(!attend);
+        return this.contextRepository.save(context).getAttend();
+    }
 }
