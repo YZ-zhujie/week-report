@@ -64,11 +64,7 @@ export class IndexComponent extends BaseComponent implements OnInit {
    */
   onChangePage(page: number): void {
     this.param.page = page;
-    if (this.currentUser?.role?.name === 'role_user') {
-      this.fetchVote();
-    } else {
-      this.reload();
-    }
+    this.selectUserVoteEelsAdmin();
   }
 
   /**
@@ -76,11 +72,7 @@ export class IndexComponent extends BaseComponent implements OnInit {
    */
   onChangeSize(size: number): void {
     this.param.size = size;
-    if (this.currentUser?.role?.name === 'role_user') {
-      this.fetchVote();
-    } else {
-      this.reload();
-    }
+    this.selectUserVoteEelsAdmin();
   }
 
   /**
@@ -88,11 +80,10 @@ export class IndexComponent extends BaseComponent implements OnInit {
    */
   onQuery(): void {
     this.param.name = this.formGroup.get('name').value;
-    this.reload();
+    this.selectUserVoteEelsAdmin();
   }
 
   reloadCurrentUserVote() {
-    console.log(this.currentUser.id);
     this.voteService.getVoteById(this.currentUser?.id, this.param);
   }
 
@@ -102,6 +93,14 @@ export class IndexComponent extends BaseComponent implements OnInit {
       this.reload();
     } else {
       this.reloadCurrentUserVote();
+    }
+  }
+
+  selectUserVoteEelsAdmin() {
+    if (this.currentUser?.role?.name === 'role_user') {
+      this.fetchVote();
+    } else {
+      this.reload();
     }
   }
 }
