@@ -97,8 +97,12 @@ public class WeekReportServiceImpl implements WeekReportService {
                     contexts.stream()
                             .filter(context -> context.getUser().getId().equals(lastContext.getUser().getId()))
                             .findFirst()
-                            .ifPresent(context -> context.setLastStudyPlan(lastContext.getNextStudyPlan()))
-            );
+                            .ifPresent(context -> {
+                                if (lastContext.getRank() != null) {
+                                    context.setLastRank(lastContext.getRank());
+                                }
+                                context.setLastStudyPlan(lastContext.getNextStudyPlan());
+                            }));
         }
         return contexts;
     }
@@ -112,13 +116,7 @@ public class WeekReportServiceImpl implements WeekReportService {
     @Override
     public List<Context> getWeekReportContextsById(Long id) {
         List<Context> contexts = this.weekReportRepository.findById(id).orElseThrow(EntityNotFoundException::new).getContents();
-
-        Collections.sort(contexts, new Comparator<Context>() {
-            @Override
-            public int compare(Context c1, Context c2) {
-                return Integer.compare(c1.getRank(), c2.getRank());
-            }
-        });
+        Collections.sort(contexts, Comparator.comparing(Context::getLastRank, Comparator.nullsLast(Integer::compareTo)));
         return contexts;
     }
 
@@ -177,7 +175,7 @@ public class WeekReportServiceImpl implements WeekReportService {
     @Override
     public Boolean updateVote(Long id, VoteDto.UpdateVote updateVote) {
         User user = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        List<Vote> votes = voteRepository.findByWeekReportIdAndVoteUserId(id, user.getId());
+        List<Vote> votes = voteRepository.findByWeekReportIdAndVoteUserIdAndDeletedIsFalse(id, user.getId());
 
         List<Rank> ranks = this.rankRepository.findByWeekReportId(id);
         if (votes.size() > 0 || ranks.size() > 0) {

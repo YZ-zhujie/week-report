@@ -19,4 +19,9 @@ public class VoteServiceImpl implements VoteService {
     public Page<Vote> page(String name, Pageable pageable) {
         return this.voteRepository.getAll(name, pageable);
     }
+
+    @Override
+    public Page<Vote> getVoteById(Long id, Pageable pageable, String name) {
+        return this.voteRepository.getVoteById(id, name, pageable);
+    }
 }

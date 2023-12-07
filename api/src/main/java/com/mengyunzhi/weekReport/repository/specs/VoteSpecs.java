@@ -7,10 +7,20 @@ import javax.persistence.criteria.JoinType;
 
 public class VoteSpecs {
 
-    static public Specification<Vote> containingVotorUserName(String name) {
+    static public Specification<Vote> containingWeekReportName(String name) {
         if (name != null) {
             return (root, criteriaQuery, criteriaBuilder) ->
-                    criteriaBuilder.notEqual(root.join("voteUser", JoinType.LEFT).get("name"), String.format("%s%%", name));
+                    criteriaBuilder.like(root.join("weekReport", JoinType.LEFT).get("name"), String.format("%s%%", name));
+        } else {
+            return Specification.where(null);
+        }
+    }
+
+
+    static public Specification<Vote> beLongUser(Long id) {
+        if (id != null) {
+            return (root, criteriaQuery, criteriaBuilder) ->
+                    criteriaBuilder.equal(root.join("voteUser", JoinType.LEFT).get("id"), id);
         } else {
             return Specification.where(null);
         }

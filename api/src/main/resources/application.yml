@@ -15,8 +15,8 @@ spring:
     properties:
       hibernate:
         dialect: "org.hibernate.dialect.MySQL57Dialect"
-        hibernate:
-          ddl-auto: update
+    hibernate:
+      ddl-auto: update
 
 logging:
   level:
