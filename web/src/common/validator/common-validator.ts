@@ -36,28 +36,18 @@ export class CommonValidator {
   }
 
   /**
-   * 指定长度
+   * 指定大小
    */
-  exactLengthValidator(exactLength: number): ValidatorFn {
+  exactSizeValidator(exactSize?: number): ValidatorFn {
     return (control: AbstractControl): { [key: string]: boolean } | null => {
-      const value = control.value as string;
-
-      if (value && value.length !== exactLength) {
-        return { 'exactLength': true };
+      const value = control.value as number;
+      if (value && value > exactSize) {
+        return { 'exactSize': true};
       }
-
       return null;
     };
   }
-
-
-
-
-
-
-
-
-
+  
   /**
    * 同步验证
    * 验证 电话号码 的格式
@@ -69,6 +59,7 @@ export class CommonValidator {
     }
     return phone === '' ? {required: '电话号码为空'} : {phone: '电话号码格式不符合'};
   }
+  
 
   /**
    * 同步验证
