@@ -58,7 +58,7 @@ public class WeekReportServiceImpl implements WeekReportService {
         weekReport.setCreateUser(user);
         weekReport.setReportTime(request.getReportTime());
 
-        weekReport.setName("第" + ((int) this.weekReportRepository.countByDeletedIsNotNull() + 1) + "次周汇报");
+        weekReport.setName("第" + ((int) this.weekReportRepository.countByDeletedIsFalse() + 1) + "次周汇报");
 
         /***
          * 1，有多少用户，创建多少内容数据
@@ -90,7 +90,7 @@ public class WeekReportServiceImpl implements WeekReportService {
      * 设置上次汇报的本周计划
      */
     private List<Context> setLastStudyPlan(List<Context> contexts) {
-        WeekReport topByOrderByIdDesc = this.weekReportRepository.findTopByOrderByIdDesc();
+        WeekReport topByOrderByIdDesc = this.weekReportRepository.findTopByAndDeletedIsFalseOrderByIdDesc();
         if (topByOrderByIdDesc != null) {
             List<Context> lastContexts = topByOrderByIdDesc.getContents();
             lastContexts.forEach(lastContext ->

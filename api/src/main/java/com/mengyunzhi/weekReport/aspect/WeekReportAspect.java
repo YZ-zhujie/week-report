@@ -14,6 +14,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.*;
 
+/**
+ * @author kexiaobin
+ */
 @Aspect
 @Component
 public class WeekReportAspect {
@@ -35,7 +38,7 @@ public class WeekReportAspect {
         if (args.length > 1 && args[1] instanceof ContextDto.Update) {
             ContextDto.Update update = (ContextDto.Update) args[1];
             Long weekReportId = update.getWeekReportId();
-            WeekReport weekReport = this.weekReportRepository.findTop1ByIdGreaterThanOrderByIdAsc(weekReportId).orElse(null);
+            WeekReport weekReport = this.weekReportRepository.findFirstByIdGreaterThanAndDeletedIsFalseOrderByIdDesc(weekReportId).orElse(null);
             if (weekReport != null) {
                 List<Context> contexts = weekReport.getContents();
                 contexts.stream().filter(v -> context.getUser().getId().equals(v.getUser().getId())).findFirst().ifPresent(v -> {
