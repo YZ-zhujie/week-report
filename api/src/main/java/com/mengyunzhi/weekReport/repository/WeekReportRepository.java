@@ -10,6 +10,9 @@ import org.springframework.data.repository.PagingAndSortingRepository;
 
 import java.util.Optional;
 
+/**
+ * @author kexiaobin
+ */
 public interface WeekReportRepository extends PagingAndSortingRepository<WeekReport, Long>, JpaSpecificationExecutor<WeekReport> {
 
     default Page<WeekReport> getAll(String name, Pageable pageable) {
@@ -17,10 +20,10 @@ public interface WeekReportRepository extends PagingAndSortingRepository<WeekRep
         return this.findAll(specification, pageable);
     }
 
-    WeekReport findTopByOrderByIdDesc();
+    WeekReport findTopByAndDeletedIsFalseOrderByIdDesc();
 
-    Optional<WeekReport> findTop1ByIdGreaterThanOrderByIdAsc(Long weekReportId);
+    Optional<WeekReport> findFirstByIdGreaterThanAndDeletedIsFalseOrderByIdDesc(Long weekReportId);
 
-    long countByDeletedIsNotNull();
+    long countByDeletedIsFalse();
 
 }
