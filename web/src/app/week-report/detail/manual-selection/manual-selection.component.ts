@@ -37,7 +37,7 @@ export class ManualSelectionComponent extends BaseComponent implements OnInit {
 
     this.weekReportService.select(WeekReportService.getContextById).subscribe(v => {
       if (v) {
-        this.users = v.map(value => value.user);
+        this.users = v.filter(value => value.user.status).map(value => value.user);
       }
     });
   }
