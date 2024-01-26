@@ -50,8 +50,6 @@ export class EditComponent extends BaseComponent implements OnInit{
 
   onSubmit() {
     const weekReport = this.formGroup.value as WeekReport;
-
-    console.log(weekReport, 'value');
     this.weekReportService.updateAction(this.id, weekReport).subscribe({
       next: () => {
         this.commonService.success(() => {
