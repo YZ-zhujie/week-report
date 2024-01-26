@@ -1,6 +1,6 @@
 import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from "../../../share/component/base-component";
-import {FormControl, Validators} from "@angular/forms";
+import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {ActivatedRoute, Router} from "@angular/router";
 import {WeekReportService} from "../../../service/week-report.service";
 import {CommonService} from "../../../service/common-service";
@@ -19,6 +19,11 @@ export class EditComponent extends BaseComponent implements OnInit{
   reportTime = new FormControl<number>(null, Validators.required);
   private weekReport: WeekReport;
   id: number;
+
+  formGroup: FormGroup = new FormGroup({
+    reportTime: new FormControl<number>(null, Validators.required),
+    name: new FormControl<string>('', Validators.required)
+  });
 
   // disabledDate = (reportTime: Date): boolean => reportTime.getTime() < new Date().getTime();
 
@@ -44,9 +49,9 @@ export class EditComponent extends BaseComponent implements OnInit{
   }
 
   onSubmit() {
-    const weekReport = {
-      reportTime: this.reportTime.value as number
-    } as WeekReport;
+    const weekReport = this.formGroup.value as WeekReport;
+
+    console.log(weekReport, 'value');
     this.weekReportService.updateAction(this.id, weekReport).subscribe({
       next: () => {
         this.commonService.success(() => {
@@ -65,7 +70,8 @@ export class EditComponent extends BaseComponent implements OnInit{
       next: (weekReport) => {
         if (weekReport) {
           this.weekReport = weekReport;
-          this.reportTime.setValue(this.weekReport.reportTime as number);
+          this.formGroup.get('reportTime')?.setValue(this.weekReport?.reportTime);
+          this.formGroup.get('name')?.setValue(this.weekReport?.name);
         }
       }
     });
