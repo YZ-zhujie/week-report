@@ -140,9 +140,11 @@ public class WeekReportServiceImpl implements WeekReportService {
     @Override
     public WeekReport update(Long id, WeekReportDto.UpdateRequest updateRequest) {
         Assert.notNull(updateRequest.getReportTime(), "reportTime不能为空");
+        Assert.notNull(updateRequest.getName(), "name不能为空");
 
         WeekReport weekReport = this.getById(id);
         weekReport.setReportTime(updateRequest.getReportTime());
+        weekReport.setName(updateRequest.getName());
         return this.weekReportRepository.save(weekReport);
     }
 
