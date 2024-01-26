@@ -2,6 +2,7 @@ package com.mengyunzhi.weekReport.entity;
 
 import com.fasterxml.jackson.annotation.JsonView;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import org.hibernate.annotations.SQLDelete;
 
 import javax.persistence.Column;
@@ -13,7 +14,9 @@ import java.util.List;
 
 /**
  * 周汇报实体
+ * @author kexiaobin
  */
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @Data
 @SQLDelete(sql = "update `week_report` set deleted = 1, delete_at = UNIX_TIMESTAMP() where id = ?")
