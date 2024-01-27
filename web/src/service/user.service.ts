@@ -30,7 +30,7 @@ interface UserStatus extends Store<User> {
 })
 export class UserService extends Store<UserStatus> {
   public currentLoginUser: User;
-
+  
   static pageData(status: UserStatus): Page<User> {
     return status.pageData;
   }
@@ -207,7 +207,14 @@ export class UserService extends Store<UserStatus> {
       this.pageDataAction(state.httpParams);
     }));
   }
-
+  
+  /**
+   * 获取冻结的用户
+   */
+  getFrozen():Observable<User[]> {
+    return this.httpClient.get<User[]>(`/user/getFrozen`);
+  }
+  
   /**
    * 获取电话号码
    * @param id

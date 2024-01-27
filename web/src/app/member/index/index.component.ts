@@ -28,7 +28,7 @@ export class IndexComponent extends BaseComponent implements OnInit {
   showImportComponent = false;
 
   excelIMME = IMMETypes.xlsx;
-
+  
   /**
    * 导入函数.
    */
