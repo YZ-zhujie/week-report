@@ -64,4 +64,9 @@ export class RankService extends Store<RankStatus>{
   getByRankDetail(id: number): Observable<Detail[]> {
     return this.httpClient.get<Detail[]>(`/rank/getByRankDetail/${id}`);
   }
+  
+  getTop1Rank(): Observable<Rank> {
+    return this.httpClient.get<Rank>(`/rank/top1Rank`);
+  }
+  
 }

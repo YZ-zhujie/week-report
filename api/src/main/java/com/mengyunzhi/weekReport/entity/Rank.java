@@ -3,9 +3,11 @@ package com.mengyunzhi.weekReport.entity;
 import javax.persistence.*;
 import java.util.List;
 
+/**
+ * 总排名实体
+ */
 @Entity
 public class Rank extends BaseEntity<Long> {
-
 
     @OneToMany
     private List<Detail> detail;

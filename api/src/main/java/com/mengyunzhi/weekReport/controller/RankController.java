@@ -32,6 +32,11 @@ public class RankController {
         return this.rankService.getAll(name, pageable);
     }
 
+    @GetMapping("top1Rank")
+    public Rank getTop1Rank() {
+        return this.rankService.getTop1Rank();
+    }
+
     @GetMapping("{id}")
     public Rank getById(@PathVariable Long id) {
         return this.rankService.getById(id);
