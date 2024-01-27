@@ -96,6 +96,12 @@ export class WeekReportService extends Store<WeekReportStatus> {
       this.next(state);
     }))
   }
+  
+  
+  getLastContextById(id: number): Observable<Context[]> {
+    return this.httpClient.get<Context[]>(`/weekReport/getContexts/${id}`);
+   
+  }
 
   /**
    * 内容里面被选中的用户
@@ -174,4 +180,5 @@ export class WeekReportService extends Store<WeekReportStatus> {
     Assert.isNumber(id, 'id类型不正确');
     return null;
   }
+  
 }

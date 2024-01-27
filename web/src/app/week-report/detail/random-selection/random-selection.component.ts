@@ -7,6 +7,11 @@ import {Context} from "../../../../entity/context";
 import {FormControl, FormGroup} from "@angular/forms";
 import {CommonService} from "../../../../service/common-service";
 import {CommonValidator} from "../../../../common/validator/common-validator";
+import {User} from "../../../../entity/user";
+import {RankService} from "../../../../service/rank-service";
+import {Detail} from "../../../../entity/detail";
+import {IndexComponent} from "../index/index.component";
+import {UserService} from "../../../../service/user.service";
 
 /**
  * 随机选人参与本周汇报组件
@@ -21,19 +26,29 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   //全部的，没有包括请假以及参加汇报的
   contexts: Context[];
   showYzModal = false;
-  rolesMember: Context[];
+  rolesMember: User[];
   //请假的
   attendMember: Context[];
-  newMember: Context[];
-
+  //冻结的
+  frozenMember: User[];
+  //最终的
+  finallyMember = [] as User[];
+  
   weekReportId: number;
 
   formGroup: FormGroup;
-
-
+  
+  //最新一次排名的信息
+  ranDetail: Detail[];
+  
+  // 上一次汇报的内容
+  lastMember: Context[];
+  
   constructor(private router: Router,
               private route: ActivatedRoute,
               private weekReportService: WeekReportService,
+              private rankService : RankService,
+              private userService: UserService,
               private commonService: CommonService,
               private commonValidator: CommonValidator) {
     super();
@@ -43,8 +58,19 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
     const parentRoute = this.route.parent; // 获取父级路由
     parentRoute?.params.subscribe(params => {
       this.weekReportId = params['id']; // 获取父级路由中的 id 参数
+      
+      //获取到上次汇报的内容，并且过滤出在上次汇报中人员
+      if (this.weekReportId && this.weekReportId !== 1) {
+        this.onGetLastContextById();
+      }
     });
-
+    
+    //获取冻结用户
+    this.onGetFrozenMember();
+    
+    //获取最进排名的数据
+    this.onGetTop1Rank();
+    
     this.weekReportService.select(WeekReportService.getContextById)
       .pipe(filter(v => !!v), takeUntil(this.ngOnDestroy$))
       .subscribe({
@@ -52,8 +78,10 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
           if (contexts) {
             this.contexts = contexts.filter((value => value.attend === true && value.random === false && value.user.status === true));
             this.attendMember = contexts.filter((value => value.attend === false));
-            this.newMember = this.contexts.filter((value => value.user.role.id === 3));
-
+            this.finallyMember.push(
+              ...this.contexts.filter((context) => context.user !== undefined).map((context) => context.user
+              )
+            );
             this.formGroup = new FormGroup({
               numbers: new FormControl<number>(null, this.commonValidator.exactSizeValidator(this.contexts.length))
             });
@@ -61,9 +89,9 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
         }
       });
   }
-
+  
   onSubmit() {
-    this.weekReportService.updateContextAction(this.weekReportId, this.rolesMember.map((v => v.user.id)))
+    this.weekReportService.updateContextAction(this.weekReportId, this.rolesMember.map((v => v.id)))
       .subscribe({
         next: () => {
           this.commonService.success(() => {
@@ -80,43 +108,99 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   onClose(): void {
     this.router.navigate(['../'], {relativeTo: this.route});
   }
+  
+  /**
+   * 冻结的成员
+   */
+  onGetFrozenMember() {
+    this.userService.getFrozen().subscribe(value => {
+      this.frozenMember = value;
+    })
+  }
+  
+  /**
+   * 最进一次的排名信息
+   */
+  onGetTop1Rank() {
+    this.rankService.getTop1Rank().subscribe(rank => {
+      if (rank) {
+        // 这里得到数据已经是排名好了数据，所有数据在最后一个的就是最后一名
+        this.ranDetail = rank.detail;
+        let length = this.ranDetail.length;
+        // 这条数据肯定是最后一名，现在就是找出相同最后一名的。
+        let detail1 = this.ranDetail[length - 1];
+        let detail2 = this.ranDetail[length - 1];
+        
+        do {
+          length -= 1;
+          detail2 = this.ranDetail[length];
+          if (detail1.rank === detail2.rank) {
+            this.finallyMember.push(detail2.user);
+            this.finallyMember.push(detail2.user);
+          } else {
+            break;
+          }
+        } while (detail1.rank === detail2.rank)
+      }
+    });
+  }
+  
+  //上一次汇报内容
+  onGetLastContextById() {
+    this.weekReportService.getLastContextById(this.weekReportId - 1)
+      .subscribe(data => {
+        if (data) {
+          this.lastMember = data.filter((value => value.random === false))
+          //增加两次，使抽中的概率更高
+          this.finallyMember.push(
+            ...this.lastMember.filter((context) => context.user !== undefined).map((context) => context.user)
+          );
+          this.finallyMember.push(
+            ...this.lastMember.filter((context) => context.user !== undefined).map((context) => context.user)
+          );
+        }
+      });
+  }
+  
 
   /**
    * 抽查人数
    */
   spotCheck() {
-    this.rolesMember = this.getRandomSelection(this.formGroup.get("numbers").value, this.contexts);
+    this.rolesMember = this.getRandomSelection(this.formGroup.get("numbers").value, this.finallyMember);
     this.showYzModal = true;
   }
 
   /**
-   *
+   * 获取到随机选中的人员
+   * number: 选取的人数
+   * members： 用户
    */
-  getRandomSelection(number: number, contexts: Context[]) {
-    if (contexts.length < number) {
+  getRandomSelection(number: number, members: User[]) {
+    //过滤掉请假的
+    members = members.filter(member => !this.attendMember.some(attendMember => attendMember.user.id === member.id));
+    if (this.frozenMember) {
+      members = members.filter(member => !this.frozenMember.some(frozenMember => frozenMember.id === member.id));
+
+    }
+    if (members.length < number) {
       this.commonService.error(() => {
       }, '超过最大人数, 请重新选择');
       throw new Error('选取的人数超过最大人数');
     }
-
-    // 洗牌算法（Fisher-Yates）来打乱数组
-    for (let i = contexts.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [contexts[i], contexts[j]] = [contexts[j], contexts[i]];
+    //最终选中的人，进行汇总的
+    const selectMembers: User[] = [];
+    
+    for (; number > 0 ; number--) {
+      //随机数
+      let randomIndex = Math.floor(Math.random() * members.length);
+      // 选中的人
+      let selectMember = members[randomIndex];
+      selectMembers.push(selectMember);
+      members = members.filter(value => value.id !== selectMember.id)
     }
-    return contexts.slice(0, number);
+    
+    return selectMembers;
   }
-
-  // RoleValueChange() {
-  //   this.formGroup.valueChanges.subscribe(v => {
-  //     if (this.formGroup.get('roles').value) {
-  //       this.rolesMember = this.contexts.filter((value => {
-  //         return this.formGroup.get('roles').value.some(role => role.id === value.user.role.id);
-  //       }));
-  //     } else {
-  //       this.rolesMember = this.contexts;
-  //     }
-  //   });
-  // }
 
 }

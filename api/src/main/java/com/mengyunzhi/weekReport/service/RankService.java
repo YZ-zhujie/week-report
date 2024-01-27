@@ -13,4 +13,7 @@ public interface RankService {
     Rank getById(Long id);
 
     List<Detail> getByRankDetail(Long id);
+
+
+    Rank getTop1Rank();
 }

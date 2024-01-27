@@ -64,6 +64,11 @@ public class UserController {
         return this.userService.page(name, pageable);
     }
 
+    @GetMapping("getFrozen")
+    List<User> getFrozen() {
+        return this.userService.getFrozen();
+    }
+
     @PostMapping()
     User save(@RequestBody UserDto.SaveRequest request) {
         return this.userService.save(request);

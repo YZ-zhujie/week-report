@@ -22,8 +22,11 @@ import org.springframework.util.SocketUtils;
 
 import javax.persistence.EntityNotFoundException;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+import java.util.stream.StreamSupport;
 
 @Service
 public class UserServiceImpl implements UserService, UserDetailsService {
@@ -179,5 +182,11 @@ public class UserServiceImpl implements UserService, UserDetailsService {
             user.setContactPhone(r.getContactPhone().trim());
             this.userRepository.save(user);
         });
+    }
+
+    @Override
+    public List<User> getFrozen() {
+        List<User> users = StreamSupport.stream(this.userRepository.findAll().spliterator(), false).collect(Collectors.toList());
+        return users.stream().filter(user -> !user.getStatus()).collect(Collectors.toList());
     }
 }

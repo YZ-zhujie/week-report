@@ -2,7 +2,6 @@ import {Component, OnInit} from '@angular/core';
 import {RankService} from "../../../service/rank-service";
 import {ActivatedRoute} from "@angular/router";
 import {filter, map} from "rxjs";
-import {Rank} from "../../../entity/rank";
 import {Detail} from "../../../entity/detail";
 
 /**

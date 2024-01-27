@@ -39,4 +39,6 @@ public interface UserService {
     boolean contactPhoneExist(String contactPhone);
 
     void saveAll(List<UserDto.BatchRequest> request);
+
+    List<User> getFrozen();
 }
