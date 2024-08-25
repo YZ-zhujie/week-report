@@ -29,9 +29,6 @@ export class AddComponent extends BaseComponent implements OnInit{
       reportTime: new FormControl<number>(null, Validators.required),
       roles: new FormControl<Role[]>(null, Validators.required),
     });
-    this.formGroup.valueChanges.subscribe(() => {
-      console.log(this.formGroup);
-    })
   }
 
   onClose() {
