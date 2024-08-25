@@ -8,6 +8,8 @@ import {HttpClient, HttpParams} from "@angular/common/http";
 import {Context} from "../entity/context";
 import * as _ from 'lodash';
 import {User} from "../entity/user";
+import {Role} from "../entity/role";
+import {WeekReportModel} from "../app/model/week-report-model";
 
 
 /**
@@ -96,11 +98,11 @@ export class WeekReportService extends Store<WeekReportStatus> {
       this.next(state);
     }))
   }
-  
-  
+
+
   getLastContextById(id: number): Observable<Context[]> {
     return this.httpClient.get<Context[]>(`/weekReport/getContexts/${id}`);
-   
+
   }
 
   /**
@@ -113,9 +115,9 @@ export class WeekReportService extends Store<WeekReportStatus> {
   }
 
   @Action()
-  addAction(weekReport: { reportTime: number }): Observable<WeekReport> {
-    weekReport = weekReport as WeekReport;
-    return this.httpClient.post<WeekReport>('/weekReport', weekReport).pipe(tap((data: WeekReport) => {
+  addAction(weekReportModel: { reportTime: number, roles: Role[] }): Observable<WeekReport> {
+    weekReportModel = weekReportModel as WeekReportModel;
+    return this.httpClient.post<WeekReport>('/weekReport', weekReportModel).pipe(tap((data: WeekReport) => {
       const state = this.snapshot;
       if (state.pageData) {
         state.pageData.content.unshift(data);
@@ -180,5 +182,5 @@ export class WeekReportService extends Store<WeekReportStatus> {
     Assert.isNumber(id, 'id类型不正确');
     return null;
   }
-  
+
 }

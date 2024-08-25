@@ -1,10 +1,12 @@
 import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from "../../../share/component/base-component";
 import {ActivatedRoute, Router} from "@angular/router";
-import {FormControl, Validators} from "@angular/forms";
+import {FormControl, FormGroup, Validators} from "@angular/forms";
 import {WeekReport} from "../../../entity/week-report";
 import {WeekReportService} from "../../../service/week-report.service";
 import {CommonService} from "../../../service/common-service";
+import {Role} from "../../../entity/role";
+import {WeekReportModel} from "../../model/week-report-model";
 
 @Component({
   selector: 'app-add',
@@ -13,10 +15,7 @@ import {CommonService} from "../../../service/common-service";
 })
 export class AddComponent extends BaseComponent implements OnInit{
 
-  reportTime  = new FormControl<number>(null, Validators.required);
-
-  // disabledDate = (reportTime: Date): boolean => reportTime.getTime() < (new Date().getTime() - 24*60*60*1000)
-
+  formGroup: FormGroup;
 
   constructor(private route: ActivatedRoute,
               private router: Router,
@@ -26,6 +25,10 @@ export class AddComponent extends BaseComponent implements OnInit{
   }
 
   ngOnInit(): void {
+    this.formGroup = new FormGroup({
+      reportTime: new FormControl<number>(null, Validators.required),
+      roles: new FormControl<Role[]>(null, Validators.required),
+    });
   }
 
   onClose() {
@@ -33,9 +36,11 @@ export class AddComponent extends BaseComponent implements OnInit{
   }
 
   onSubmit() {
-    const weekReport = {} as WeekReport;
-    weekReport.reportTime = this.reportTime.value;
-    this.weekReportService.addAction(weekReport).subscribe({
+    const weekReportModel = {} as WeekReportModel;
+    weekReportModel.reportTime = this.formGroup.get('reportTime').value;
+    weekReportModel.roles = this.formGroup.get('roles').value;
+
+    this.weekReportService.addAction(weekReportModel).subscribe({
       next: () => {
         this.commonService.success(() => {
           this.onClose();

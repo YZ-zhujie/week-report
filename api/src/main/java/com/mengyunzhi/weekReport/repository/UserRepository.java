@@ -1,5 +1,6 @@
 package com.mengyunzhi.weekReport.repository;
 
+import com.mengyunzhi.weekReport.entity.Role;
 import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.repository.specs.UserSpecs;
 import org.springframework.data.domain.Page;
@@ -35,4 +36,6 @@ public interface UserRepository extends PagingAndSortingRepository<User, Long>, 
     }
 
     List<User> findByIdIn(List<Long> userIds);
+
+    Optional<List<User>> findAllByRoleIn(List<Role> roles);
 }

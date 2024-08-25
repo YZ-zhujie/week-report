@@ -33,17 +33,17 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   frozenMember: User[];
   //最终的
   finallyMember = [] as User[];
-  
+
   weekReportId: number;
 
   formGroup: FormGroup;
-  
+
   //最新一次排名的信息
   ranDetail: Detail[];
-  
+
   // 上一次汇报的内容
   lastMember: Context[];
-  
+
   constructor(private router: Router,
               private route: ActivatedRoute,
               private weekReportService: WeekReportService,
@@ -58,19 +58,19 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
     const parentRoute = this.route.parent; // 获取父级路由
     parentRoute?.params.subscribe(params => {
       this.weekReportId = params['id']; // 获取父级路由中的 id 参数
-      
+
       //获取到上次汇报的内容，并且过滤出在上次汇报中人员
       if (this.weekReportId && this.weekReportId !== 1) {
         this.onGetLastContextById();
       }
     });
-    
+
     //获取冻结用户
     this.onGetFrozenMember();
-    
+
     //获取最进排名的数据
     this.onGetTop1Rank();
-    
+
     this.weekReportService.select(WeekReportService.getContextById)
       .pipe(filter(v => !!v), takeUntil(this.ngOnDestroy$))
       .subscribe({
@@ -89,7 +89,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
         }
       });
   }
-  
+
   onSubmit() {
     this.weekReportService.updateContextAction(this.weekReportId, this.rolesMember.map((v => v.id)))
       .subscribe({
@@ -108,7 +108,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
   onClose(): void {
     this.router.navigate(['../'], {relativeTo: this.route});
   }
-  
+
   /**
    * 冻结的成员
    */
@@ -117,7 +117,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
       this.frozenMember = value;
     })
   }
-  
+
   /**
    * 最进一次的排名信息
    */
@@ -130,7 +130,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
         // 这条数据肯定是最后一名，现在就是找出相同最后一名的。
         let detail1 = this.ranDetail[length - 1];
         let detail2 = this.ranDetail[length - 1];
-        
+
         do {
           length -= 1;
           detail2 = this.ranDetail[length];
@@ -144,7 +144,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
       }
     });
   }
-  
+
   //上一次汇报内容
   onGetLastContextById() {
     this.weekReportService.getLastContextById(this.weekReportId - 1)
@@ -161,7 +161,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
         }
       });
   }
-  
+
 
   /**
    * 抽查人数
@@ -190,7 +190,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
     }
     //最终选中的人，进行汇总的
     const selectMembers: User[] = [];
-    
+
     for (; number > 0 ; number--) {
       //随机数
       let randomIndex = Math.floor(Math.random() * members.length);
@@ -199,7 +199,7 @@ export class RandomSelectionComponent extends BaseComponent implements OnInit {
       selectMembers.push(selectMember);
       members = members.filter(value => value.id !== selectMember.id)
     }
-    
+
     return selectMembers;
   }
 

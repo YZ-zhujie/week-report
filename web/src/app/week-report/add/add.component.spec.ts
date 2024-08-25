@@ -6,6 +6,9 @@ import {HttpClientTestingModule} from "@angular/common/http/testing";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {NzDatePickerModule} from "ng-zorro-antd/date-picker";
 import {PipeModule} from "../../../share/pipe/pipe.module";
+import {AuthorityModule} from "../../../common/authority/authority.module";
+import {RoleModule} from "../../role/role.module";
+import {BrowserAnimationsModule} from "@angular/platform-browser/animations";
 
 describe('weekReport->AddComponent', () => {
   let component: AddComponent;
@@ -20,7 +23,9 @@ describe('weekReport->AddComponent', () => {
         ReactiveFormsModule,
         FormsModule,
         NzDatePickerModule,
-        PipeModule
+        PipeModule,
+        RoleModule,
+        BrowserAnimationsModule
       ]
     })
     .compileComponents();

@@ -5,6 +5,7 @@ import com.mengyunzhi.weekReport.dto.WeekReportDto;
 import com.mengyunzhi.weekReport.entity.Context;
 import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.entity.WeekReport;
+import com.mengyunzhi.weekReport.model.WeekReportModel;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -14,7 +15,7 @@ public interface WeekReportService {
 
     Page<WeekReport> getAll(String name, Pageable pageable);
 
-    WeekReport save(WeekReportDto.SaveRequest request);
+    WeekReport save(WeekReportModel request);
 
     List<Context> getWeekReportContextsById(Long id);
 
