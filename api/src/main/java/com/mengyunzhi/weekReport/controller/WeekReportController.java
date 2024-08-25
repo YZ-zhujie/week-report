@@ -7,6 +7,7 @@ import com.mengyunzhi.weekReport.dto.WeekReportDto;
 import com.mengyunzhi.weekReport.entity.Context;
 import com.mengyunzhi.weekReport.entity.User;
 import com.mengyunzhi.weekReport.entity.WeekReport;
+import com.mengyunzhi.weekReport.model.WeekReportModel;
 import com.mengyunzhi.weekReport.service.WeekReportService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -63,8 +64,8 @@ public class WeekReportController {
     }
 
     @PostMapping
-    public WeekReport save(@RequestBody WeekReportDto.SaveRequest request) {
-        return this.weekReportService.save(request);
+    public WeekReport save(@RequestBody WeekReportModel weekReportModel) {
+        return this.weekReportService.save(weekReportModel);
     }
 
     @PutMapping("{id}")

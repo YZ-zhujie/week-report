@@ -59,7 +59,9 @@ export class EditComponent extends BaseComponent implements OnInit {
       .subscribe((value => {
         if (value !== null) {
           this.user = value;
-          this.setFormGroup();
+          if (this.user) {
+            this.setFormGroup();
+          }
         }
       }))
   }

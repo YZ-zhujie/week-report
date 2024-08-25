@@ -1,7 +1,6 @@
 import {Component, forwardRef, OnInit} from '@angular/core';
 import {ControlValueAccessor, FormControl, NG_VALUE_ACCESSOR} from "@angular/forms";
 import {Role} from "../../../entity/role";
-import {BehaviorSubject} from "rxjs";
 import {RoleService} from "../../../service/role.service";
 
 /**
